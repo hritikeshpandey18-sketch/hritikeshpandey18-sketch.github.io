@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hritikesh Pandey · AI/ML Researcher &amp; Software Developer</title>
-<meta name="description" content="Hritikesh Pandey: M.Sc. IT student and Software Developer Intern in Mumbai. AI and machine-learning research, data analysis, Java and Power BI projects, leadership and public speaking.">
+<meta name="description" content="Hritikesh Pandey: M.Sc. IT student and Software Developer Intern in Mumbai. Live full-stack web apps (React, TypeScript, Python), AI and machine-learning research, published work, leadership and public speaking.">
 <meta name="author" content="Hritikesh Pandey">
 <link rel="canonical" href="https://hritikeshpandey18-sketch.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://hritikeshpandey18-sketch.github.io/">
 <meta property="og:title" content="Hritikesh Pandey · AI/ML Researcher & Software Developer">
-<meta property="og:description" content="M.Sc. IT student and Software Developer Intern at SNSS Global Services. Machine-learning research, data analysis, leadership and TV features.">
+<meta property="og:description" content="M.Sc. IT student and Software Developer Intern. Shipped web apps, a plagiarism checker with F1 0.964, coral-reef AI research, a published paper and national TV features.">
 <meta property="og:image" content="https://hritikeshpandey18-sketch.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hritikesh Pandey, AI/ML researcher and software developer, Mumbai">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#020617">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.38' cy='.36'%3E%3Cstop offset='0' stop-color='%23fff6d8'/%3E%3Cstop offset='.5' stop-color='%23ffb547'/%3E%3Cstop offset='1' stop-color='%23c45a0a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='40' font-family='Arial' font-weight='700' font-size='22' text-anchor='middle' fill='%233b1c00'%3EHP%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hritikesh Pandey","jobTitle":"Software Developer Intern","worksFor":{"@type":"Organization","name":"SNSS Global Services"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Thakur College of Science and Commerce"},"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressRegion":"Maharashtra","addressCountry":"IN"},"email":"mailto:hritikeshpandey18@gmail.com","telephone":"+918850187299","url":"https://hritikeshpandey18-sketch.github.io/","knowsAbout":["Machine Learning","Data Analysis","Computer Vision","Java","MySQL","Power BI"],"subjectOf":{"@type":"ScholarlyArticle","name":"Crop Yield Prediction using Machine Learning on Multivariate Agriculture","url":"https://www.ijrar.org/papers/IJRAR1ENP023.pdf"},"sameAs":["https://github.com/hritikeshpandey18-sketch","https://www.linkedin.com/in/hritikeshpandey","https://www.youtube.com/@HritikeSpeaks"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hritikesh Pandey","jobTitle":"Software Developer Intern","worksFor":{"@type":"Organization","name":"SNSS Global Services"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Thakur College of Science and Commerce"},"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressRegion":"Maharashtra","addressCountry":"IN"},"email":"mailto:hritikeshpandey18@gmail.com","telephone":"+918850187299","url":"https://hritikeshpandey18-sketch.github.io/","knowsAbout":["Machine Learning","Computer Vision","Deep Learning","React","TypeScript","Python","Java","MySQL","PostgreSQL","Power BI"],"subjectOf":{"@type":"ScholarlyArticle","name":"Crop Yield Prediction using Machine Learning on Multivariate Agriculture","url":"https://www.ijrar.org/papers/IJRAR1ENP023.pdf"},"sameAs":["https://github.com/hritikeshpandey18-sketch","https://www.linkedin.com/in/hritikeshpandey","https://www.youtube.com/@HritikeSpeaks"]}</script>
 <style>html,body{background:#020617}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -557,6 +557,114 @@ footer { padding-block: clamp(64px, 8vw, 96px) 36px; color: var(--muted); font-s
 .apps .idx { font: 500 0.76rem var(--mono); letter-spacing: .12em; color: var(--p-proj); }
 .apps h4 { font: 600 1.1rem/1.3 var(--display); letter-spacing: -0.015em; }
 
+/* Projects: outcome metrics and bullet points */
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 16px; background: rgba(160, 178, 255, 0.03); }
+.metrics div { display: grid; gap: 3px; padding: 12px 14px; }
+.metrics div + div { border-left: 1px solid var(--line); }
+.metrics b { font: 600 clamp(1.15rem, 2vw, 1.45rem)/1.1 var(--display); letter-spacing: -0.03em; color: color-mix(in srgb, var(--c) 55%, #fff); }
+.metrics small { font-size: 0.78rem; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.points { display: grid; gap: 9px; }
+.points li { position: relative; padding-left: 20px; color: var(--text); font-size: 0.95rem; line-height: 1.55; }
+.points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: var(--c); box-shadow: 0 0 10px var(--c); }
+.points b { color: var(--fg); }
+.apps.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Hero: what I'm doing now */
+.nowbar { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 4px 0 2px; }
+.nowbar li { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: rgba(10, 16, 38, 0.6); font-size: 0.86rem; color: var(--muted); }
+.nowbar b { color: var(--fg); font-weight: 700; }
+.nowbar i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); flex: none; }
+
+/* Projects: filter */
+.pfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(22px, 3vw, 32px); }
+.pfilter button { font: 700 0.88rem var(--body); color: var(--muted); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-hi); background: rgba(160, 178, 255, 0.05); cursor: pointer; transition: color .2s, background .2s, border-color .2s, transform .2s; }
+.pfilter button:hover { color: var(--fg); transform: translateY(-1px); }
+.pfilter button[aria-pressed="true"] { color: #0a0f22; background: var(--fg); border-color: transparent; }
+.pfilter button small { margin-left: 6px; font: 500 0.75rem var(--mono); opacity: .7; }
+
+/* Projects: case cards */
+.pcases { display: grid; gap: clamp(22px, 3vw, 34px); }
+.pcase { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 48px); padding: clamp(20px, 2.8vw, 34px); border-radius: 26px; background: linear-gradient(180deg, rgba(14, 22, 50, 0.92), rgba(7, 12, 30, 0.94)); border: 1px solid var(--line); overflow: hidden; scroll-margin-top: 100px; transition: border-color .3s, box-shadow .45s; }
+.pcase::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--c), transparent 70%); }
+.pcase::after { content: ""; position: absolute; right: -120px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); pointer-events: none; }
+.pcase:hover { border-color: color-mix(in srgb, var(--c) 40%, transparent); box-shadow: 0 30px 70px -36px color-mix(in srgb, var(--c) 70%, transparent); }
+.pcase.flip > .shotbox { order: 2; }
+.pcase-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 15px; }
+.pcase .kind { font: 500 0.76rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.pcase h3 { font: 600 clamp(1.4rem, 2.5vw, 1.85rem)/1.2 var(--display); letter-spacing: -0.025em; color: var(--fg); }
+.pcase h3 small { display: block; margin-top: 7px; font: 600 0.98rem/1.45 var(--body); letter-spacing: 0; color: var(--muted); }
+.pcase-body > p { color: var(--text); }
+.role { font-size: 0.9rem; color: var(--muted); }
+.role b { color: var(--fg); }
+.pcase .chips { margin-top: 2px; }
+
+/* Screenshot in a browser frame */
+.shotbox { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.frame { border-radius: 14px; border: 1px solid var(--line-hi); overflow: hidden; background: #0b1020; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.02); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.pcase:hover .frame { transform: translateY(-4px); }
+.frame-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff6b6b; opacity: .8; }
+.frame-bar i:nth-child(2) { background: #ffcf5a; }
+.frame-bar i:nth-child(3) { background: #5ad38a; }
+.frame-bar span { margin-left: 8px; flex: 1; min-width: 0; padding: 3px 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.25); font: 500 0.74rem var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frame .zoom { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
+.frame img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; transition: opacity .25s; }
+.frame img.contain { object-fit: contain; background: #0b1020; }
+.frame .zoom:has(img.contain) { background: #0b1020; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs button { font: 700 0.8rem var(--body); color: var(--muted); padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: rgba(160, 178, 255, 0.04); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.thumbs button:hover { color: var(--fg); }
+.thumbs button[aria-pressed="true"] { color: var(--fg); border-color: color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.shot-cap { font-size: 0.82rem; color: var(--muted); }
+
+/* Architecture diagram (no screenshot available) */
+.arch { display: grid; gap: 10px; padding: clamp(18px, 2.4vw, 26px); border-radius: 14px; border: 1px solid var(--line-hi); background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 60%), #0b1020; }
+.arch-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); }
+.arch-row b { display: block; color: var(--fg); font: 600 0.98rem var(--display); }
+.arch-row small { color: var(--muted); font-size: 0.82rem; }
+.arch-row em { font: 500 0.75rem var(--mono); font-style: normal; color: var(--c); text-align: center; }
+.arch-down { justify-self: center; width: 2px; height: 14px; background: linear-gradient(var(--c), transparent); }
+
+/* Case study (expandable) */
+.case-more { order: 3; grid-column: 1 / -1; position: relative; z-index: 1; border-top: 1px solid var(--line); padding-top: 4px; }
+.case-more summary { display: inline-flex; align-items: center; gap: 10px; padding: 12px 0; cursor: pointer; list-style: none; font: 700 0.95rem var(--body); color: var(--fg); }
+.case-more summary::-webkit-details-marker { display: none; }
+.case-more summary::before { content: "+"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); color: var(--c); font: 600 1.05rem/1 var(--display); transition: transform .3s; }
+.case-more[open] summary::before { content: "−"; transform: rotate(180deg); }
+.case-more summary:hover { color: var(--c); }
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(24px, 3.5vw, 48px); padding: 8px 0 10px; }
+.case-grid h4 { margin-bottom: 8px; font: 500 0.74rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.case-grid p, .case-grid li { color: var(--text); font-size: 0.95rem; line-height: 1.6; }
+.case-grid .points { margin-top: 2px; }
+.case-wide { grid-column: 1 / -1; }
+.pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pipe span { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-hi); background: rgba(255, 255, 255, 0.035); font-size: 0.86rem; font-weight: 600; color: var(--fg); }
+.pipe span small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); }
+.pipe b { color: var(--c); font-weight: 400; }
+.rtable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.rtable th, .rtable td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.rtable th { font: 500 0.72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rtable td { color: var(--text); }
+.rtable td:not(:first-child), .rtable th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.rtable tr.hi td { color: var(--fg); font-weight: 700; }
+.rtable-wrap { overflow-x: auto; }
+
+/* Lightbox */
+.lbox { max-width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line-hi); border-radius: 16px; background: #0b1020; color: var(--fg); overflow: hidden; }
+.lbox::backdrop { background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(6px); }
+.lbox img { display: block; max-width: 100%; max-height: calc(92vh - 52px); margin: 0 auto; }
+.lbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
+.lbox-bar button { font: 700 0.85rem var(--body); color: var(--fg); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-hi); background: transparent; cursor: pointer; }
+
+@media (max-width: 960px) {
+  .pcase { grid-template-columns: minmax(0, 1fr); }
+  .pcase.flip > .shotbox { order: 0; }
+}
+@media (max-width: 760px) {
+  .case-grid { grid-template-columns: minmax(0, 1fr); }
+  .apps.two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .metrics { grid-template-columns: minmax(0, 1fr); } .metrics div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
 /* Toolkit rows */
 .kit { display: grid; gap: 20px; }
 .kit > div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 10px 30px; align-items: start; }
@@ -744,6 +852,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     <nav class="menu" id="menu" aria-label="Sections">
       <a href="#about" style="--c: var(--sun)">About</a>
       <a href="#experience" style="--c: var(--p-exp)">Experience</a>
+      <a href="#projects" style="--c: var(--p-proj)">Projects</a>
       <a href="#research" style="--c: var(--p-research)">Research</a>
       <a href="#skills" style="--c: var(--p-skills)">Skills</a>
       <a href="#education" style="--c: var(--p-edu)">Education</a>
@@ -770,9 +879,14 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
         <h1>Hritikesh Pandey</h1>
         <p class="roleline">Technology<span>·</span>Research<span>·</span>Creativity<span>·</span>Leadership</p>
         <p class="motto">Exploring possibilities at the intersection of <em>technology, data and human potential.</em></p>
-        <p class="lede">Information Technology postgraduate, Software Developer Intern and research enthusiast working across artificial intelligence, machine learning and data analytics, with real experience in leadership, public speaking and digital communication.</p>
+        <p class="lede">M.Sc. IT student and Software Developer Intern who builds and ships real software: a company website and operations console in production, a plagiarism checker with measured accuracy, and an AI model that spots coral bleaching. Alongside that, published machine-learning research, student leadership and public speaking.</p>
+        <ul class="nowbar" aria-label="What I'm doing now">
+          <li><i style="--c: #ffb547"></i>Shipping <b>Sentinel IFM</b> in production</li>
+          <li><i style="--c: #4fd6d0"></i>Just published: <b>coral reef AI</b> in IJNRD</li>
+          <li><i style="--c: #7ee2a8"></i>Open to <b>software &amp; ML roles</b></li>
+        </ul>
         <div class="cta">
-          <a class="btn btn-primary" href="#research">View my work</a>
+          <a class="btn btn-primary" href="#projects">See what I've built</a>
           <a class="btn btn-ghost" href="#contact">Contact me</a>
         </div>
         <ul class="socials">
@@ -799,9 +913,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
   <div class="wrap" id="after-hero">
     <div class="stats reveal" aria-label="At a glance">
-      <div><b data-count="4">4</b><small>Research projects</small></div>
+      <div><b data-count="3">3</b><small>Live web apps</small></div>
       <div><b data-count="6">6</b><small>Awards and podium finishes</small></div>
-      <div><b data-count="1">1</b><small>Published paper</small></div>
+      <div><b data-count="2">2</b><small>Published papers</small></div>
       <div><b data-count="2">2</b><small>National TV features</small></div>
     </div>
   </div>
@@ -852,7 +966,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
             <h3>Software Developer Intern</h3>
             <p class="meta">SNSS Global Services · Mumbai · On-site</p>
             <p>Working across the full software development life cycle, from analysis and coding to testing and deployment, with developers, designers and managers in cross-functional teams.</p>
-            <ul class="chips"><li>SDLC</li><li>Debugging</li><li>Team collaboration</li></ul>
+            <p>Built and shipped <a href="#projects"><strong>Sentinel IFM</strong></a>: the company's public website in English, Hindi and Marathi, and the admin console the office uses for employees, attendance, payroll, recruitment and client sites.</p>
+            <ul class="chips"><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Vercel</li><li>SDLC</li><li>Team collaboration</li></ul>
           </div>
         </li>
         <li class="reveal">
@@ -891,10 +1006,189 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     </div>
   </section>
 
-  <!-- ============ Research & projects ============ -->
+  <!-- ============ Projects ============ -->
+  <section class="sec" id="projects" style="--c: var(--p-proj)">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mars"></span>Projects</p><h2>Things I've built and shipped</h2><p>Live software, measured results and public code. Open any case study for the problem, the approach, the numbers and what I learned.</p></header>
+
+      <div class="pfilter reveal" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All<small>4</small></button>
+        <button type="button" data-filter="web" aria-pressed="false">Web apps<small>3</small></button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML<small>2</small></button>
+        <button type="button" data-filter="java" aria-pressed="false">Java<small>1</small></button>
+      </div>
+
+      <div class="pcases">
+        <!-- Sentinel IFM -->
+        <article class="pcase reveal" id="p-sentinel" data-cat="web" style="--c: #ffb547">
+          <div class="shotbox">
+            <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>sentinel-ifm.vercel.app</span></div>
+              <button class="zoom" type="button" aria-label="Enlarge screenshot"><img src="img/sentinel-home.jpg" alt="Sentinel IFM home page with the full-screen hero slider" loading="lazy" decoding="async"></button></div>
+            <div class="thumbs" role="group" aria-label="Screenshots"><button type="button" data-src="img/sentinel-home.jpg" data-alt="Sentinel IFM home page with the full-screen hero slider" data-fit="cover" aria-pressed="true">Home page</button><button type="button" data-src="img/sentinel-estimator.jpg" data-alt="Quote estimator: pick services, headcount, city and shift for a monthly range" data-fit="cover" aria-pressed="false">Quote estimator</button><button type="button" data-src="img/sentinel-admin.jpg" data-alt="Admin dashboard with headcount, payroll, enquiries and attendance (sample data)" data-fit="cover" aria-pressed="false">Admin console</button></div>
+          </div>
+          <div class="pcase-body">
+            <div class="feat-tags"><span class="kind">01 · Production · client work</span><span class="pill live" style="--pc: #7ee2a8">Live</span></div>
+            <h3>Sentinel IFM<small>Company website and operations console for a facility-management firm working across India since 1999</small></h3>
+            <p>One React app serves two audiences: the public site that brings in enquiries and job applicants, and the admin console the office runs on every day for staff, payroll and client sites.</p>
+            <div class="metrics"><div><b>3</b><small>languages: English, Hindi, Marathi</small></div><div><b>10</b><small>admin modules, from payroll to recruitment</small></div><div><b>AES-256</b><small>encryption on every stored file</small></div></div>
+            <p class="role"><b>My role:</b> design, front end, API, database and deployment.</p>
+            <ul class="chips"><li class="core">React</li><li class="core">TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>PostgreSQL (Neon)</li><li>Vercel</li></ul>
+            <div class="feat-links"><a class="btn btn-tint btn-sm" style="--c: #ffb547" href="https://sentinel-ifm.vercel.app/" target="_blank" rel="noopener">Visit the live site ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/hritikeshpandey18-sketch/Sentinel-IFM" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>Source code</a></div>
+          </div>
+          <details class="case-more">
+            <summary>Read the case study</summary>
+            <div class="case-grid">
+              <div><h4>The problem</h4><p>A facility-management firm with staff spread across many client sites needs two things: a website that wins work and hires people in the languages its workforce reads, and one secure place for employee records, verification documents, attendance, payroll and client contracts.</p></div>
+              <div><h4>What I built</h4><ul class="points">
+                <li><b>Public site:</b> nine-slide hero, a quote estimator that turns into an enquiry, a careers portal with résumé upload, and Call / WhatsApp buttons on phones.</li>
+                <li><b>Admin console:</b> employees, encrypted document scans, daily attendance per site, payroll with CSV / ZIP export, an enquiry pipeline (New → Contacted → Quoted → Won / Lost), recruitment and client contracts.</li>
+                <li><b>Labour Law Assist:</b> a chat assistant for Indian labour-law questions, grounded in a curated dataset and government sources.</li></ul></div>
+              <div class="case-wide"><h4>How it works</h4><div class="pipe">
+                <span>React + Vite<small>public pages · lazy-loaded admin</small></span><b>→</b>
+                <span>Vercel Functions<small>public, admin and assistant APIs</small></span><b>→</b>
+                <span>Neon Postgres<small>records</small></span><b>+</b>
+                <span>Vercel Blob<small>files, AES-256-GCM</small></span><b>+</b>
+                <span>Groq + Tavily<small>LLM and web search</small></span></div></div>
+              <div><h4>Security &amp; quality</h4><ul class="points">
+                <li>Password plus emailed one-time code, session cookies, login rate limits and an audit log of every change.</li>
+                <li>Sensitive fields encrypted at rest; honeypot and per-IP rate limit on public forms.</li>
+                <li>Per-route titles and Open Graph tags prerendered at build time; API unit tests.</li></ul></div>
+              <div><h4>What I learned</h4><p>Building for a real office changes priorities: an expiry alert that arrives by email, or a payroll export the accountant can open, matters more than a clever feature. I also learned to keep local development fully separate, with an embedded Postgres (PGlite), so testing never touches production data.</p></div>
+            </div>
+          </details>
+        </article>
+
+        <!-- plagcheck -->
+        <article class="pcase flip reveal" id="p-plagcheck" data-cat="web ai" style="--c: #b9a3ff">
+          <div class="shotbox">
+            <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>plagiarism-checker-wheat.vercel.app</span></div>
+              <button class="zoom" type="button" aria-label="Enlarge screenshot"><img src="img/plagcheck.png" alt="plagcheck web app: paste text and scan for plagiarism, with writing checks" loading="lazy" decoding="async"></button></div>
+            <div class="thumbs" role="group" aria-label="Screenshots"><button type="button" data-src="img/plagcheck.png" data-alt="plagcheck web app: paste text and scan for plagiarism, with writing checks" data-fit="cover" aria-pressed="true">Checker</button></div>
+          </div>
+          <div class="pcase-body">
+            <div class="feat-tags"><span class="kind">02 · Open-source tool</span><span class="pill live" style="--pc: #7ee2a8">Live</span></div>
+            <h3>plagcheck<small>Plagiarism checker for text, documents, source code and images, with sources found automatically</small></h3>
+            <p>Paste or upload anything and it searches 250 million academic papers, Wikipedia and the web for sources, then highlights every copied or reworded sentence in the colour of its source. Writing checks for grammar, conciseness and readability come built in.</p>
+            <div class="metrics"><div><b>0.964</b><small>F1 at the 15% threshold</small></div><div><b>0.981</b><small>ROC AUC on a public corpus</small></div><div><b>35 / 35</b><small>disguised copies caught</small></div></div>
+            <p class="role"><b>My role:</b> designed and built the detection engine, the web app and the benchmark.</p>
+            <ul class="chips"><li class="core">Python</li><li>JavaScript</li><li>Information retrieval</li><li>Computer vision</li><li>OCR</li><li>Vercel</li></ul>
+            <div class="feat-links"><a class="btn btn-tint btn-sm" style="--c: #b9a3ff" href="https://plagiarism-checker-wheat.vercel.app/" target="_blank" rel="noopener">Try it live ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/hritikeshpandey18-sketch/Plagiarism_Checher" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>Source code</a></div>
+          </div>
+          <details class="case-more">
+            <summary>Read the case study</summary>
+            <div class="case-grid">
+              <div><h4>The problem</h4><p>Commercial checkers are paid, upload your whole document to their servers, and usually handle only text. Students and teachers also need to check code that has had its variables renamed, and images that have been cropped or recoloured.</p></div>
+              <div><h4>How it works</h4><ul class="points">
+                <li><b>Text:</b> word n-gram fingerprints with winnowing (the method behind MOSS); a source needs two independent matches to count, which rules out coincidence.</li>
+                <li><b>Code:</b> 40+ languages; copies are still found after variables are renamed, comments rewritten or code reformatted.</li>
+                <li><b>Images:</b> perceptual hashes (pHash, dHash) in all 8 orientations plus keypoint matching, so resized, rotated, cropped or pasted-in copies are found and outlined.</li>
+                <li><b>Privacy:</b> only about 12 short phrases are sent to search services; the document stays on your machine.</li></ul></div>
+              <div class="case-wide"><h4>Search pipeline</h4><div class="pipe">
+                <span>Your file<small>PDF, Word, slides, code, image…</small></span><b>→</b>
+                <span>Distinctive phrases<small>~12 exact-phrase queries</small></span><b>→</b>
+                <span>OpenAlex · Wikipedia · web<small>candidate sources</small></span><b>→</b>
+                <span>Fingerprint match<small>winnowing + verification</small></span><b>→</b>
+                <span>Report<small>highlighted, linked sources</small></span></div></div>
+              <div><h4>Measured, not claimed</h4><div class="rtable-wrap"><table class="rtable">
+                <thead><tr><th>Answers written as</th><th>Count</th><th>Mean score</th></tr></thead>
+                <tbody><tr><td>Copy-paste</td><td>19</td><td>68.7%</td></tr><tr><td>Light edit</td><td>19</td><td>72.4%</td></tr><tr><td>Heavy rewrite</td><td>19</td><td>53.8%</td></tr><tr class="hi"><td>Written independently</td><td>38</td><td>0.3%</td></tr></tbody></table></div>
+                <p class="shot-cap" style="margin-top:8px">Clough &amp; Stevenson corpus (95 answers). None of the 38 independent answers was flagged, and the right source article was named for all 55 detected copies.</p></div>
+              <div><h4>What I learned</h4><p>A benchmark keeps you honest. Two copy-paste answers score 0% because their writers copied pages outside the test's source set, and I report that instead of hiding it. The checker also learns: pages that matched are saved to a local library, so later checks find them instantly and offline.</p></div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Coral -->
+        <article class="pcase reveal" id="p-coral" data-cat="ai web" style="--c: #4fd6d0">
+          <div class="shotbox">
+            <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>coral-reef-health-monitor.vercel.app</span></div>
+              <button class="zoom" type="button" aria-label="Enlarge screenshot"><img src="img/coral-result.png" alt="A result in the coral app: verdict, confidence ring, Grad-CAM overlay and class probabilities" loading="lazy" decoding="async" class="contain"></button></div>
+            <div class="thumbs" role="group" aria-label="Screenshots"><button type="button" data-src="img/coral-result.png" data-alt="A result in the coral app: verdict, confidence ring, Grad-CAM overlay and class probabilities" data-fit="contain" aria-pressed="true">Result + Grad-CAM</button><button type="button" data-src="img/coral-enhancement.jpg" data-alt="Underwater image restoration steps, before and after" data-fit="contain" aria-pressed="false">Image restoration</button><button type="button" data-src="img/coral-crossval.png" data-alt="Cross-validation accuracy per model with fold-level error bars" data-fit="contain" aria-pressed="false">Model comparison</button></div>
+          </div>
+          <div class="pcase-body">
+            <div class="feat-tags"><span class="kind">03 · Published research · IJNRD</span><span class="pill live" style="--pc: #7ee2a8">Live demo</span></div>
+            <h3>Coral Reef Health Monitor<small>Tells healthy coral from bleached coral in underwater photographs, and shows why</small></h3>
+            <p>Upload a reef photo and get a verdict, a confidence score and a Grad-CAM heat map of the regions that drove the decision. Low-confidence results are flagged for an expert instead of being presented as certain.</p>
+            <div class="metrics"><div><b>77.7%</b><small>ensemble accuracy, 5-fold CV</small></div><div><b>+20 pts</b><small>over a CNN trained from scratch</small></div><div><b>896</b><small>labelled reef images</small></div></div>
+            <p class="role"><b>Published:</b> IJNRD, Vol. 11, Issue 11, November 2026, with Dr. Santosh Singh, Amit Kumar Pandey and Mohammed Saqlain Shaikh.</p>
+            <ul class="chips"><li class="core">Python</li><li class="core">TensorFlow / Keras</li><li>Transfer learning</li><li>Grad-CAM</li><li>FastAPI</li><li>React</li><li>Streamlit</li></ul>
+            <div class="feat-links"><a class="btn btn-tint btn-sm" style="--c: #4fd6d0" href="https://coral-reef-health-monitor.vercel.app/" target="_blank" rel="noopener">Open the demo ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/hritikeshpandey18-sketch/coral-reef-health-monitor-demo" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>Demo code</a><a class="btn btn-ghost btn-sm" href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Paper (PDF) ↗</a></div>
+          </div>
+          <details class="case-more">
+            <summary>Read the case study</summary>
+            <div class="case-grid">
+              <div><h4>The problem</h4><p>Coral bleaching is spreading as seas warm, and reef surveys depend on experts reviewing thousands of photographs by hand. Underwater images are also hard for computers: blue-green colour casts, haze and low contrast hide the colour change that signals bleaching.</p></div>
+              <div><h4>Approach</h4><ul class="points">
+                <li><b>Restoration:</b> Gray-World colour correction, CLAHE, bilateral filtering and unsharp masking.</li>
+                <li><b>Models:</b> a CNN from scratch as a baseline, then MobileNetV2, ResNet50, EfficientNetB0 and DenseNet121 fine-tuned from ImageNet, plus their ensemble.</li>
+                <li><b>Evaluation:</b> 5-fold stratified cross-validation, because a single 135-image test split swings by ±7 points.</li></ul></div>
+              <div class="case-wide"><h4>Results (5-fold cross-validation, 896 images)</h4><div class="rtable-wrap"><table class="rtable">
+                <thead><tr><th>Model</th><th>Accuracy</th><th>Macro F1</th><th>ROC AUC</th><th>Params</th></tr></thead>
+                <tbody>
+                <tr><td>Baseline CNN (from scratch)</td><td>57.3% ± 9.8</td><td>0.423</td><td>0.666</td><td>1.2 M</td></tr>
+                <tr><td>MobileNetV2</td><td>74.1% ± 3.2</td><td>0.740</td><td>0.834</td><td>2.3 M</td></tr>
+                <tr><td>ResNet50</td><td>75.9% ± 2.3</td><td>0.756</td><td>0.858</td><td>23.6 M</td></tr>
+                <tr><td>EfficientNetB0</td><td>75.1% ± 4.9</td><td>0.748</td><td>0.825</td><td>4.1 M</td></tr>
+                <tr><td>DenseNet121</td><td>72.7% ± 5.3</td><td>0.723</td><td>0.808</td><td>7.0 M</td></tr>
+                <tr class="hi"><td>Ensemble of the four</td><td>77.7% ± 4.5</td><td>0.775</td><td>0.864</td><td>—</td></tr>
+                </tbody></table></div></div>
+              <div><h4>Honest findings</h4><ul class="points">
+                <li><b>Restoration didn't help accuracy:</b> 74.2% on raw images vs 74.1% enhanced (paired t-test p = 0.97). It changes the images, but ImageNet models are already robust to colour shifts.</li>
+                <li><b>A dataset shortcut:</b> Grad-CAM showed some models looking at open blue water, not coral, to decide "healthy".</li>
+                <li>The four pretrained models overlap within error bars, so MobileNetV2 (2.3 M parameters) is the practical choice.</li></ul></div>
+              <div><h4>What I learned</h4><p>Explainability is a debugging tool, not decoration: the water shortcut would have stayed hidden behind a good accuracy number. Reporting negative results, and what the data cannot support (Indian reefs such as the Gulf of Mannar are untested), made the research stronger.</p></div>
+            </div>
+          </details>
+        </article>
+
+        <!-- The Blank -->
+        <article class="pcase flip reveal" id="p-blank" data-cat="web java" style="--c: #ff8361">
+          <div class="shotbox">
+            <div class="arch" aria-label="Architecture of The Blank">
+              <div class="arch-row"><em>01</em><div><b>Browser · JSP views</b><small>catalogue, cart, bookings, admin pages</small></div></div>
+              <span class="arch-down"></span>
+              <div class="arch-row"><em>02</em><div><b>Servlets · controllers</b><small>login, signup, booking and subscription flows</small></div></div>
+              <span class="arch-down"></span>
+              <div class="arch-row"><em>03</em><div><b>DAO layer</b><small>one data-access class per entity</small></div></div>
+              <span class="arch-down"></span>
+              <div class="arch-row"><em>04</em><div><b>MySQL on Apache Tomcat</b><small>users, providers, services, bookings, transactions</small></div></div>
+            </div>
+            <p class="shot-cap">Architecture: MVC with a DAO layer.</p>
+          </div>
+          <div class="pcase-body">
+            <div class="feat-tags"><span class="kind">04 · Final-year project</span></div>
+            <h3>The Blank: Home Service Companion<small>Booking platform for appliance repair, cleaning, painting, pet grooming and more</small></h3>
+            <p>A complete Java web application where customers browse services, add them to a cart, book a slot or subscribe to a plan, and an admin manages services, providers and incoming bookings.</p>
+            <ul class="points">
+              <li><b>Customers:</b> sign-up and login, service catalogue, cart, bookings and subscription plans.</li>
+              <li><b>Admin panel:</b> manage services, providers and bookings in one place.</li>
+              <li><b>Account recovery:</b> password-reset emails sent from the app, with credentials kept out of the code.</li>
+            </ul>
+            <p class="role"><b>My role:</b> built end to end, from the database schema to the JSP front end.</p>
+            <ul class="chips"><li class="core">Java</li><li>JSP</li><li>Servlets</li><li class="core">MySQL</li><li>Apache Tomcat</li><li>MVC + DAO</li></ul>
+            <p class="shot-cap">Source is in a private repository; I'm happy to walk through it on request.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="subhead2 reveal"><h3>Earlier team projects</h3></div>
+      <ul class="apps two reveal">
+        <li><span class="idx">Team project · backend &amp; analytics</span><h4>Online Quiz &amp; Learning Platform</h4><p>Timed quizzes with automatic scoring for many users at once, and a Power BI dashboard of trends by topic. I owned the backend, database and analytics.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>Power BI</li></ul></li>
+        <li><span class="idx">Team project · retail analytics</span><h4>Inventory &amp; Sales Analytics</h4><p>Stock, sales and supplier tracking for a small retailer, with Power BI views for sales trends, low-stock alerts and revenue.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>Power BI</li></ul></li>
+      </ul>
+      <p class="also reveal">Everything public is on <a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener"><b>GitHub ↗</b></a></p>
+    </div>
+  </section>
+
+  <dialog class="lbox" id="lbox" aria-label="Screenshot">
+    <div class="lbox-bar"><span id="lbox-cap"></span><button type="button" id="lbox-close">Close</button></div>
+    <img id="lbox-img" alt="">
+  </dialog>
+
+  <!-- ============ Research ============ -->
   <section class="sec" id="research" style="--c: var(--p-research)">
     <div class="wrap">
-      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="saturn"></span>Research</p><h2>Selected projects &amp; research</h2></header>
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="saturn"></span>Research</p><h2>Research case studies</h2></header>
       <p class="lead-in reveal">Research has become central to my academic development. I'm interested in how technology can address challenges in agriculture, environmental monitoring and data-driven decision-making, and I see research as a chance to ask better questions, evaluate ideas and understand the world more deeply.</p>
       <div class="feats">
         <article class="feat reveal" style="--c: var(--c-crop)">
@@ -910,31 +1204,17 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
         <article class="feat reveal" style="--c: var(--c-coral)">
           <div class="feat-vis" aria-hidden="true"><span class="globe" data-g="neptune"></span><i></i></div>
           <div class="feat-text">
-            <div class="feat-tags"><span class="feat-num">02</span><span class="pill live" style="--pc: var(--c-coral)">In progress · M.Sc. research</span></div>
+            <div class="feat-tags"><span class="feat-num">02</span><span class="pill" style="--pc: var(--c-coral)">Published · IJNRD · Nov 2026</span></div>
             <h3>AI-Based Coral Reef Health Monitoring Using Underwater Image Processing</h3>
-            <p>Applying artificial intelligence and image processing to underwater photographs to tell healthy coral from bleached coral, combining underwater image restoration, transfer learning on CNN backbones and Grad-CAM explanations to support marine ecosystem research.</p>
-            <ul class="chips"><li>Computer vision</li><li>Image processing</li><li>Transfer learning</li><li>Grad-CAM</li><li>Environmental research</li></ul>
-            <p class="meta">With Prof. Amit Kumar Pandey and Mohammed Saqlain Shaikh</p>
-          </div>
-        </article>
-        <article class="feat reveal" style="--c: var(--c-diag)">
-          <div class="feat-vis" aria-hidden="true"><span class="globe" data-g="mars"></span><i></i></div>
-          <div class="feat-text">
-            <div class="feat-tags"><span class="feat-num">03</span><span class="pill" style="--pc: var(--c-diag)">Academic research</span></div>
-            <h3>Crop Diagnosis Using Digital Image Processing</h3>
-            <p>Image-based crop diagnosis through computer vision and deep learning, using CNN classification on leaf images of crops such as rice, maize, cotton, groundnut and chilli.</p>
-            <ul class="chips"><li>Image classification</li><li>CNNs</li><li>Digital image processing</li><li>Agricultural technology</li></ul>
+            <p>Classifying underwater photographs as healthy or bleached coral. Images are first restored (Gray-World colour correction, CLAHE, bilateral filtering, unsharp masking), then four ImageNet backbones are fine-tuned and Grad-CAM shows which part of the reef drove each decision.</p>
+            <p>Under 5-fold cross-validation on 896 images, transfer learning lifted accuracy from <strong>57.3%</strong> (a CNN trained from scratch) to <strong>77.7%</strong> for an ensemble of the four models. I also tested whether the image restoration actually helps, rather than assuming it does.</p>
+            <ul class="chips"><li>TensorFlow</li><li>Transfer learning</li><li>Grad-CAM</li><li>Image restoration</li><li>Cross-validation</li></ul>
+            <div class="feat-links"><a class="btn btn-tint btn-sm" style="--c: var(--c-coral)" href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Read the paper (PDF) ↗</a><a class="btn btn-ghost btn-sm" href="https://coral-reef-health-monitor.vercel.app/" target="_blank" rel="noopener">Try the live demo ↗</a><a class="btn btn-ghost btn-sm" href="#p-coral">Full case study ↓</a></div>
+            <p class="meta">Dr. Santosh Singh, Amit Kumar Pandey, <strong>Hritikesh Pandey</strong> and Mohammed Saqlain Shaikh · <em>International Journal of Novel Research and Development</em> (IJNRD), Vol. 11, Issue 11, November 2026, pp. b560–b564 · <a href="https://ijnrd.org/viewpaperforall.php?paper=IJNRD2611166" target="_blank" rel="noopener">Paper page ↗</a></p>
           </div>
         </article>
       </div>
       <p class="also reveal">Also exploring: <b>Zonal Earth surface temperature prediction</b> with soft computing and machine learning.</p>
-
-      <div class="subhead2 reveal" id="projects"><h3>Applications I've built</h3></div>
-      <ul class="apps reveal">
-        <li><span class="idx">01 · Final-year project</span><h4>THE BLANK: Home Service Companion</h4><p>A web platform for booking home services, built end to end on an MVC + DAO architecture with a MySQL schema for providers, bookings and transactions.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>MVC + DAO</li></ul></li>
-        <li><span class="idx">02 · Team project</span><h4>Online Quiz &amp; Learning Platform</h4><p>Timed quizzes with automatic scoring for many users at once, and a Power BI dashboard of trends by topic. I owned the backend, database and analytics.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>Power BI</li></ul></li>
-        <li><span class="idx">03 · Team project</span><h4>Inventory &amp; Sales Analytics</h4><p>Stock, sales and supplier tracking for a small retailer, with Power BI views for sales trends, low-stock alerts and revenue.</p><ul class="chips"><li>Java</li><li>MySQL</li><li>Power BI</li></ul></li>
-      </ul>
     </div>
   </section>
 
@@ -944,8 +1224,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mercury"></span>Skills</p><h2>Technical toolkit</h2></header>
       <div class="kit reveal">
         <div style="--c: #8fd0ff"><p class="side-h">Programming</p><ul class="chips"><li class="core">Python</li><li class="core">Java</li><li>C++</li><li>HTML</li><li>CSS</li></ul></div>
-        <div style="--c: #6fe0c8"><p class="side-h">Data &amp; databases</p><ul class="chips"><li class="core">MySQL</li><li>PL/SQL</li><li>Pandas</li><li>NumPy</li></ul></div>
-        <div style="--c: #b9a3ff"><p class="side-h">AI &amp; machine learning</p><ul class="chips"><li class="core">Scikit-learn</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>SVM</li><li>Computer vision</li></ul></div>
+        <div style="--c: #ff8361"><p class="side-h">Web &amp; cloud</p><ul class="chips"><li class="core">React</li><li class="core">TypeScript</li><li>JavaScript</li><li>Node.js</li><li>FastAPI</li><li>JSP &amp; Servlets</li><li>Tailwind CSS</li><li>Vite</li><li>Vercel</li><li>Git &amp; GitHub</li></ul></div>
+        <div style="--c: #6fe0c8"><p class="side-h">Data &amp; databases</p><ul class="chips"><li class="core">MySQL</li><li>PostgreSQL</li><li>PL/SQL</li><li>Pandas</li><li>NumPy</li></ul></div>
+        <div style="--c: #b9a3ff"><p class="side-h">AI &amp; machine learning</p><ul class="chips"><li class="core">Scikit-learn</li><li class="core">TensorFlow / Keras</li><li>Transfer learning</li><li>Grad-CAM</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>SVM</li><li>Computer vision</li></ul></div>
         <div style="--c: #ffcf7a"><p class="side-h">Visualisation &amp; productivity</p><ul class="chips"><li class="core">Power BI</li><li>Matplotlib</li><li>Microsoft Office</li><li>Google Workspace</li><li>Canva</li></ul></div>
         <div style="--c: #ff9fb4"><p class="side-h">Professional skills</p><ul class="chips"><li>Research</li><li>Documentation</li><li>Presentations</li><li class="core">Public speaking</li><li>Leadership</li><li>Coordination</li><li>Content creation</li></ul></div>
       </div>
@@ -992,6 +1273,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
         <li><span class="medal m-silver" aria-hidden="true">2nd</span><b>HR InQuest Podcast</b><span>Second place</span></li>
         <li><span class="medal m-bronze" aria-hidden="true">3rd</span><b>MUN Umang</b><span>Third place</span></li>
         <li><span class="medal m-star" aria-hidden="true">✦</span><b>Published research</b><span>Agricultural machine learning, IJRAR</span></li>
+        <li><span class="medal m-star" aria-hidden="true">✦</span><b>Published research</b><span>AI coral reef health monitoring, IJNRD (2026)</span></li>
       </ul>
       <div class="subhead2 reveal"><h3>Featured on national television</h3></div>
       <ul class="tv reveal">
@@ -1058,7 +1340,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       </div>
       <nav aria-label="Footer sections">
         <h4>Explore</h4>
-        <ul><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Applications</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#vision">Vision</a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Research paper (PDF)</a></li></ul>
+        <ul><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#vision">Vision</a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF)</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF)</a></li></ul>
       </nav>
       <div>
         <h4>Connect</h4>
@@ -1560,15 +1842,15 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     about: { g: 'sun', k: 'The sun · About me', t: 'Hritikesh Pandey', href: '#about',
       b: '<p><strong>M.Sc. IT student</strong> at Thakur College, Mumbai, and <strong>Software Developer Intern</strong> at SNSS Global Services.</p><p>I work across AI and machine learning, data analysis and research, with experience in leadership, event management and digital communication.</p><p>Reach me on <a href="tel:+918850187299">+91 88501 87299</a> or see my work on <a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener">GitHub</a>.</p>' },
     skills: { g: 'mercury', k: 'Mercury · Skills', t: 'What I work with', href: '#skills',
-      b: '<ul><li><span><strong>Python</strong>, Java, C++, HTML and CSS</span></li><li><span><strong>MySQL</strong>, PL/SQL and Power BI</span></li><li><span>Regression, classification, Random Forest, XGBoost, LightGBM, SVM</span></li><li><span>Computer vision and image processing</span></li><li><span>Research, presentation, public speaking and social media</span></li></ul>' },
+      b: '<ul><li><span><strong>Python</strong>, Java, TypeScript, C++, HTML and CSS</span></li><li><span><strong>React</strong>, Node.js, FastAPI and Vercel</span></li><li><span><strong>MySQL</strong>, PostgreSQL, PL/SQL and Power BI</span></li><li><span>TensorFlow, transfer learning and Grad-CAM</span></li><li><span>Regression, classification, Random Forest, XGBoost, LightGBM, SVM</span></li><li><span>Computer vision and image processing</span></li><li><span>Research, presentation, public speaking and social media</span></li></ul>' },
     experience: { g: 'earth', k: 'Earth · Experience', t: 'Professional experience', href: '#experience',
       b: '<ul><li><span><strong>Software Developer Intern</strong>, SNSS Global Services, Aug 2026 to now</span></li><li><span><strong>Examination Centre &amp; Technical Operations</strong> for MeritTrac, TCS iON and Ginger, Dec 2020 to Aug 2022</span></li></ul>' },
     projects: { g: 'mars', k: 'Mars · Projects', t: 'Things I’ve built', href: '#projects',
-      b: '<ul><li><span><strong>THE BLANK</strong>: home-service booking platform, built end to end</span></li><li><span><strong>Online Quiz Platform</strong> with automatic scoring and Power BI analytics</span></li><li><span><strong>Inventory &amp; Sales Analytics</strong> with Power BI dashboards</span></li><li><span><strong>Data analysis &amp; visualization</strong> with Python and Scikit-learn</span></li></ul>' },
+      b: '<ul><li><span><strong>Sentinel IFM</strong>: company website and operations console, live in production</span></li><li><span><strong>plagcheck</strong>: plagiarism checker for text, code and images, F1 0.964</span></li><li><span><strong>Coral Reef Health Monitor</strong>: bleaching detection with Grad-CAM, live demo</span></li><li><span><strong>The Blank</strong>: Java home-service booking platform</span></li></ul><p><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener">All code on GitHub ↗</a></p>' },
     leadership: { g: 'jupiter', k: 'Jupiter · Leadership', t: 'Leadership & achievements', href: '#experience',
       b: '<ul><li><span><strong>Student Coordinator</strong>, TCSC–ONGC–CSIR (NIO) Research Webinar 2026–27</span></li><li><span>Class Representative, Student Manager, Anchoring Head and DLLE Student Manager</span></li><li><span><strong>Best Boy</strong> of the IT / DS / AI-ML Department; 1st at Techbit 5.0 and Funbaazi</span></li><li><span>Featured on <strong>The Indian Game Show</strong> and <strong>Tum Ho Naa</strong> on Sony TV</span></li></ul>' },
     research: { g: 'saturn', k: 'Saturn · Research', t: 'Research case studies', href: '#research',
-      b: '<ul><li><span><strong>Crop Yield Prediction</strong> with Random Forest, LightGBM and XGBoost, published in IJRAR</span></li><li><span><strong>AI coral reef health monitoring</strong>, my M.Sc. research, in progress</span></li><li><span><strong>Crop diagnosis</strong> with digital image processing and CNNs</span></li><li><span><strong>Zonal Earth surface temperature</strong> prediction</span></li></ul><p><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Read the published paper (PDF) ↗</a></p>' },
+      b: '<ul><li><span><strong>Crop Yield Prediction</strong> with Random Forest, LightGBM and XGBoost, published in IJRAR</span></li><li><span><strong>AI coral reef health monitoring</strong>, published in IJNRD (Nov 2026): 77.7% accuracy under cross-validation</span></li><li><span><strong>Zonal Earth surface temperature</strong> prediction</span></li></ul><p><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF) ↗</a><br><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF) ↗</a></p>' },
     education: { g: 'neptune', k: 'Neptune · Education', t: 'Education & certifications', href: '#education',
       b: '<ul><li><span><strong>M.Sc. IT</strong>, Part II, 2025–27, currently pursuing</span></li><li><span><strong>B.Sc. IT</strong>, 2022–25, completed</span></li><li><span>Certified in Python for Data Science (NPTEL), Power BI, IIRS remote sensing and German A1</span></li></ul><p>Thakur College of Science and Commerce, Mumbai.</p>' }
   };
@@ -1745,6 +2027,55 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       catch (e) { fallback(); }
     });
   });
+})();
+</script>
+<script>
+/* Projects: filter, screenshot switcher, lightbox, deep links */
+(function () {
+  var fb = [].slice.call(document.querySelectorAll('.pfilter button'));
+  var cards = [].slice.call(document.querySelectorAll('.pcase'));
+  fb.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      fb.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      cards.forEach(function (c) {
+        var show = f === 'all' || (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') > -1;
+        c.hidden = !show;
+        if (show) c.classList.add('in');
+      });
+    });
+  });
+  document.querySelectorAll('.shotbox').forEach(function (box) {
+    var img = box.querySelector('.frame img');
+    var btns = [].slice.call(box.querySelectorAll('.thumbs button'));
+    if (btns.length < 2) { var t = box.querySelector('.thumbs'); if (t) t.hidden = true; }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        img.style.opacity = 0;
+        setTimeout(function () {
+          img.src = b.getAttribute('data-src'); img.alt = b.getAttribute('data-alt');
+          img.classList.toggle('contain', b.getAttribute('data-fit') === 'contain');
+          img.style.opacity = 1;
+        }, 160);
+      });
+    });
+  });
+  var lb = document.getElementById('lbox'), li = document.getElementById('lbox-img'), lc = document.getElementById('lbox-cap');
+  if (lb && lb.showModal) {
+    document.querySelectorAll('.frame .zoom').forEach(function (z) {
+      z.addEventListener('click', function () {
+        var im = z.querySelector('img'); li.src = im.src; li.alt = im.alt; lc.textContent = im.alt; lb.showModal();
+      });
+    });
+    document.getElementById('lbox-close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  }
+  function openCase() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('pcase')) { var d = el.querySelector('details'); if (d) d.open = true; }
+  }
+  addEventListener('hashchange', openCase); openCase();
 })();
 </script>
 </body>
