@@ -665,6 +665,27 @@ footer { padding-block: clamp(64px, 8vw, 96px) 36px; color: var(--muted); font-s
 }
 @media (max-width: 420px) { .metrics { grid-template-columns: minmax(0, 1fr); } .metrics div + div { border-left: 0; border-top: 1px solid var(--line); } }
 
+/* Festival circuit timeline */
+.fest-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(160, 178, 255, 0.03); }
+.fest-sum div { display: grid; gap: 2px; padding: 14px 18px; }
+.fest-sum div + div { border-left: 1px solid var(--line); }
+.fest-sum b { font: 600 1.7rem/1 var(--display); letter-spacing: -0.03em; color: var(--fg); }
+.fest-sum small { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+.fest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fest li { --fc: #8fd0ff; position: relative; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-content: start; padding: 14px 16px 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(14, 22, 50, 0.85), rgba(8, 13, 32, 0.85)); overflow: hidden; transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .3s; }
+.fest li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--fc); box-shadow: 0 0 12px var(--fc); }
+.fest li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--fc) 45%, transparent); }
+.fest time { font: 500 0.74rem var(--mono); letter-spacing: .08em; color: var(--muted); align-self: center; }
+.fest .fres { justify-self: end; font: 800 0.68rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--fc); padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--fc) 45%, transparent); background: color-mix(in srgb, var(--fc) 10%, transparent); white-space: nowrap; }
+.fest b { grid-column: 1 / -1; margin-top: 4px; font: 600 1.02rem/1.3 var(--display); color: var(--fg); }
+.fest small { grid-column: 1 / -1; font-size: 0.86rem; color: var(--muted); }
+.fest .f-win { --fc: #ffcf5a; }
+.fest .f-pod { --fc: #e3a26f; }
+.fest .f-cl { --fc: #8fd0ff; }
+.fest .f-acl { --fc: #b9a3ff; }
+@media (max-width: 960px) { .fest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .fest { grid-template-columns: minmax(0, 1fr); } .fest-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fest-sum div:nth-child(3) { border-left: 0; } .fest-sum div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
 /* Toolkit rows */
 .kit { display: grid; gap: 20px; }
 .kit > div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 10px 30px; align-items: start; }
@@ -914,7 +935,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <div class="wrap" id="after-hero">
     <div class="stats reveal" aria-label="At a glance">
       <div><b data-count="3">3</b><small>Live web apps</small></div>
-      <div><b data-count="6">6</b><small>Awards and podium finishes</small></div>
+      <div><b data-count="12">12</b><small>Awards and podium finishes</small></div>
       <div><b data-count="2">2</b><small>Published papers</small></div>
       <div><b data-count="2">2</b><small>National TV features</small></div>
     </div>
@@ -1275,6 +1296,22 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
         <li><span class="medal m-star" aria-hidden="true">✦</span><b>Published research</b><span>Agricultural machine learning, IJRAR</span></li>
         <li><span class="medal m-star" aria-hidden="true">✦</span><b>Published research</b><span>AI coral reef health monitoring, IJNRD (2026)</span></li>
       </ul>
+      <div class="subhead2 reveal"><h3>Inter-collegiate festival circuit · 2023–24</h3></div>
+      <div class="fest-sum reveal"><div><b>6</b><small>wins and awards</small></div><div><b>1</b><small>podium finish</small></div><div><b>5</b><small>contingents led</small></div><div><b>8</b><small>colleges across Mumbai</small></div></div>
+      <ol class="fest reveal" aria-label="Festival results, August 2023 to February 2024">
+        <li class="f-win"><time>Aug 2023</time><span class="fres">Winner</span><b>Best PR</b><small>Inquest 3.0 · HR College</small></li>
+        <li class="f-acl"><time>Aug 2023</time><span class="fres">Asst. Cultural Leader</span><b>Inquest</b><small>Contingent leadership · HR College</small></li>
+        <li class="f-pod"><time>Aug 2023</time><span class="fres">2nd runner-up</span><b>Know Your Country</b><small>Quiz · Thakur College of Science and Commerce</small></li>
+        <li class="f-win"><time>Sep 2023</time><span class="fres">Winner</span><b>Intercollege Debate Competition</b><small>Debate · TCET</small></li>
+        <li class="f-win"><time>Sep 2023</time><span class="fres">Winner</span><b>Communalism’23</b><small>Competition · Thakur College of Science and Commerce</small></li>
+        <li class="f-win"><time>Sep 2023</time><span class="fres">Winner</span><b>Umang</b><small>Model United Nations · NMIMS</small></li>
+        <li class="f-win"><time>Dec 2023</time><span class="fres">Winner</span><b>Khabar Ka Bazaar</b><small>Surprise event at Shoutt · Jai Hind College</small></li>
+        <li class="f-acl"><time>Jan 2024</time><span class="fres">Asst. Cultural Leader</span><b>Nirvaan</b><small>Contingent leadership · Nirmala College</small></li>
+        <li class="f-win"><time>Jan 2024</time><span class="fres">Winner</span><b>Best CL</b><small>Nirvaan · Nirmala College</small></li>
+        <li class="f-acl"><time>Jan 2024</time><span class="fres">Asst. Cultural Leader</span><b>Mirage</b><small>Contingent leadership · NL College</small></li>
+        <li class="f-acl"><time>Jan 2024</time><span class="fres">Asst. Cultural Leader</span><b>Mumbai Dreams</b><small>Contingent leadership · R.D. National College</small></li>
+        <li class="f-cl"><time>Feb 2024</time><span class="fres">Cultural Leader</span><b>Aptipreneur</b><small>Contingent leadership · Thakur College of Science and Commerce</small></li>
+      </ol>
       <div class="subhead2 reveal"><h3>Featured on national television</h3></div>
       <ul class="tv reveal">
         <li><div class="screen" style="--sc: #ffb547"><span class="onair">Featured</span><div><strong>The Indian Game Show</strong><em>Season 2 · Ep 34</em></div></div>
@@ -1848,7 +1885,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     projects: { g: 'mars', k: 'Mars · Projects', t: 'Things I’ve built', href: '#projects',
       b: '<ul><li><span><strong>Sentinel IFM</strong>: company website and operations console, live in production</span></li><li><span><strong>plagcheck</strong>: plagiarism checker for text, code and images, F1 0.964</span></li><li><span><strong>Coral Reef Health Monitor</strong>: bleaching detection with Grad-CAM, live demo</span></li><li><span><strong>The Blank</strong>: Java home-service booking platform</span></li></ul><p><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener">All code on GitHub ↗</a></p>' },
     leadership: { g: 'jupiter', k: 'Jupiter · Leadership', t: 'Leadership & achievements', href: '#experience',
-      b: '<ul><li><span><strong>Student Coordinator</strong>, TCSC–ONGC–CSIR (NIO) Research Webinar 2026–27</span></li><li><span>Class Representative, Student Manager, Anchoring Head and DLLE Student Manager</span></li><li><span><strong>Best Boy</strong> of the IT / DS / AI-ML Department; 1st at Techbit 5.0 and Funbaazi</span></li><li><span>Featured on <strong>The Indian Game Show</strong> and <strong>Tum Ho Naa</strong> on Sony TV</span></li></ul>' },
+      b: '<ul><li><span><strong>Student Coordinator</strong>, TCSC–ONGC–CSIR (NIO) Research Webinar 2026–27</span></li><li><span>Class Representative, Student Manager, Anchoring Head and DLLE Student Manager</span></li><li><span><strong>Best Boy</strong> of the IT / DS / AI-ML Department; 1st at Techbit 5.0 and Funbaazi</span></li><li><span><strong>6 inter-college wins</strong> in 2023–24, including Best PR at Inquest 3.0, Best CL at Nirvaan and the TCET debate</span></li><li><span>Featured on <strong>The Indian Game Show</strong> and <strong>Tum Ho Naa</strong> on Sony TV</span></li></ul>' },
     research: { g: 'saturn', k: 'Saturn · Research', t: 'Research case studies', href: '#research',
       b: '<ul><li><span><strong>Crop Yield Prediction</strong> with Random Forest, LightGBM and XGBoost, published in IJRAR</span></li><li><span><strong>AI coral reef health monitoring</strong>, published in IJNRD (Nov 2026): 77.7% accuracy under cross-validation</span></li><li><span><strong>Zonal Earth surface temperature</strong> prediction</span></li></ul><p><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF) ↗</a><br><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF) ↗</a></p>' },
     education: { g: 'neptune', k: 'Neptune · Education', t: 'Education & certifications', href: '#education',
