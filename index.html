@@ -82,7 +82,8 @@ svg.ic { width: 18px; height: 18px; flex-shrink: 0; }
     radial-gradient(70% 50% at 15% 0%, rgba(60, 110, 255, 0.1), transparent 70%),
     linear-gradient(180deg, rgba(6, 14, 40, 0.5), rgba(3, 8, 28, 0.2)); }
 .vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.6)); }
-body.deep #stars { opacity: .62; }
+body.deep #stars { opacity: .62; transition: opacity .6s; }
+body.deep.warping #stars { opacity: .9; }
 .page { position: relative; z-index: 1; }
 
 /* Small rendered globes (icons). Background is replaced with a rendered planet image by JS. */
@@ -686,6 +687,29 @@ footer { padding-block: clamp(64px, 8vw, 96px) 36px; color: var(--muted); font-s
 @media (max-width: 960px) { .fest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .fest { grid-template-columns: minmax(0, 1fr); } .fest-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fest-sum div:nth-child(3) { border-left: 0; } .fest-sum div:nth-child(n+3) { border-top: 1px solid var(--line); } }
 
+
+/* Journey teaser (home) */
+.jteaser { position: relative; display: grid; grid-template-columns: 200px 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; padding: clamp(26px, 4vw, 44px); border-radius: 26px; border: 1px solid rgba(255, 207, 90, 0.28); background: radial-gradient(120% 140% at 0% 0%, rgba(255, 207, 90, 0.10), transparent 55%), linear-gradient(180deg, rgba(14, 22, 50, 0.85), rgba(8, 13, 32, 0.85)); color: inherit; text-decoration: none; overflow: hidden; transition: transform .5s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .5s; }
+.jteaser::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 230, 170, 0.10) 50%, transparent 70%); transform: translateX(-100%); transition: transform 1.1s ease; pointer-events: none; }
+.jteaser:hover { transform: translateY(-6px); border-color: rgba(255, 207, 90, 0.6); box-shadow: 0 40px 80px -40px rgba(255, 207, 90, 0.45); }
+.jteaser:hover::after { transform: translateX(100%); }
+.jt-text { display: grid; gap: 12px; }
+.jt-text strong { font: 600 clamp(1.4rem, 2.6vw, 2rem)/1.2 var(--display); letter-spacing: -0.02em; color: var(--fg); }
+.jt-p { color: var(--muted); max-width: 62ch; }
+.jt-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 4px 0 6px; }
+.jt-stats span { display: grid; font-size: 0.82rem; color: var(--muted); }
+.jt-stats b { font: 700 1.7rem/1.1 var(--display); color: #ffcf5a; }
+.jt-go { justify-self: start; }
+.jt-orbit { position: relative; width: 200px; aspect-ratio: 1; }
+.jt-orbit i { position: absolute; inset: calc(var(--k) * 1px); border-radius: 50%; border: 1px dashed rgba(255, 207, 90, 0.35); animation: jtspin calc(var(--t) * 1s) linear infinite; }
+.jt-orbit i::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--d); box-shadow: 0 0 14px var(--d); }
+.jt-orbit i:nth-child(1) { --k: 0; --t: 18; --d: #8fd0ff; }
+.jt-orbit i:nth-child(2) { --k: 30; --t: 11; --d: #ff8fb1; animation-direction: reverse; }
+.jt-orbit i:nth-child(3) { --k: 60; --t: 7; --d: #7ee2a8; }
+.jt-orbit b { position: absolute; inset: 78px; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fff6d8, #ffcf5a 45%, #d98a1c); box-shadow: 0 0 40px rgba(255, 190, 80, 0.7); }
+@keyframes jtspin { to { transform: rotate(360deg); } }
+@media (max-width: 700px) { .jteaser { grid-template-columns: 1fr; } .jt-orbit { width: 140px; } .jt-orbit b { inset: 54px; } .jt-orbit i:nth-child(2) { --k: 20; } .jt-orbit i:nth-child(3) { --k: 40; } }
+@media (prefers-reduced-motion: reduce) { .jt-orbit i { animation: none; } }
 /* Certificates wall */
 .cfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 3vw, 28px); }
 .cfilter button { font: 700 0.88rem var(--body); color: var(--muted); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-hi); background: rgba(160, 178, 255, 0.05); cursor: pointer; transition: color .2s, background .2s, transform .2s; }
@@ -737,118 +761,6 @@ footer { padding-block: clamp(64px, 8vw, 96px) 36px; color: var(--muted); font-s
 .online small { font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vcard { margin-top: 14px; }
 @media (max-width: 600px) { .online { grid-template-columns: minmax(0, 1fr); } .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cert-btn b { font-size: 0.85rem; } }
-
-/* ===== About (visual) ===== */
-.ab { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(30px, 5vw, 72px); align-items: start; }
-.ab-side { position: sticky; top: 110px; display: grid; gap: 18px; }
-.ab-photo { position: relative; border-radius: 28px; padding: 6px; background: conic-gradient(from var(--ang), #ffb547, #8fd0ff, #b9a3ff, #4fd6d0, #ffb547); animation: spinang 8s linear infinite; box-shadow: 0 40px 80px -40px rgba(143, 208, 255, 0.6); }
-@keyframes spinang { to { --ang: 360deg; } }
-.ab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 23px; background: #fff; }
-.ab-orbit { position: absolute; inset: -18px; border-radius: 50%; border: 1px dashed rgba(143, 208, 255, 0.25); animation: ringspin 30s linear infinite; pointer-events: none; }
-.ab-orbit i { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #ffcf5a; box-shadow: 0 0 14px #ffcf5a; }
-.ab-badge { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 7px 14px; border-radius: 999px; background: #0a1026; border: 1px solid var(--line-hi); font-size: 0.82rem; font-weight: 700; color: var(--fg); }
-.ab-badge i { width: 8px; height: 8px; border-radius: 50%; background: #7ee2a8; box-shadow: 0 0 10px #7ee2a8; animation: blip 1.8s ease-in-out infinite; }
-.ab-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-.ab-facts li { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(14, 22, 50, 0.7); }
-.ab-facts b { display: block; font: 600 1.08rem var(--display); color: var(--fg); }
-.ab-facts small { font-size: 0.78rem; color: var(--muted); }
-.ab-main { display: grid; gap: 18px; }
-.ab-lede { font: 500 clamp(1.12rem, 1.9vw, 1.32rem)/1.6 var(--body); color: var(--fg); }
-.ab-text { color: var(--text); max-width: 62ch; }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-.tiles li { position: relative; display: grid; gap: 6px; align-content: start; padding: 18px 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(14, 22, 50, 0.85), rgba(8, 13, 32, 0.85)); overflow: hidden; transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .4s; }
-.tiles li::after { content: ""; position: absolute; inset: auto -40% -60% auto; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 25%, transparent), transparent 70%); transition: transform .5s; }
-.tiles li:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--c) 50%, transparent); box-shadow: 0 24px 50px -28px var(--c); }
-.tiles li:hover::after { transform: scale(1.4); }
-.tiles .ic { width: 26px; height: 26px; color: var(--c); }
-.tiles b { font: 600 1rem var(--display); color: var(--fg); }
-.tiles span { font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
-.mq { margin-top: clamp(36px, 5vw, 56px); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.mq-track { display: flex; gap: 12px; width: max-content; animation: mq 40s linear infinite; }
-.mq:hover .mq-track { animation-play-state: paused; }
-.mq-track span { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line-hi); background: rgba(160, 178, 255, 0.05); font: 600 0.92rem var(--body); color: var(--text); white-space: nowrap; }
-@keyframes mq { to { transform: translateX(-50%); } }
-
-/* ===== Experience (animated timeline) ===== */
-.xp { position: relative; display: grid; gap: 22px; padding-left: 0; }
-.xp::before, .xp::after { content: ""; position: absolute; left: 50%; top: 8px; width: 2px; transform: translateX(-50%); border-radius: 2px; }
-.xp::before { bottom: 8px; background: rgba(143, 208, 255, 0.12); }
-.xp::after { height: calc((100% - 16px) * var(--xp, 0)); background: linear-gradient(#8fd0ff, #b9a3ff, #ffcf5a); box-shadow: 0 0 14px rgba(143, 208, 255, 0.7); }
-.xp-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: start; }
-.xp-item .xp-card { grid-column: 1; }
-.xp-item:nth-child(odd) .xp-card { grid-column: 3; }
-.xp-dot { grid-column: 2; grid-row: 1; justify-self: center; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #0a1026; border: 2px solid var(--c); box-shadow: 0 0 0 6px rgba(2, 6, 23, 0.9), 0 0 20px -2px var(--c); transition: transform .4s; }
-.xp-dot .ic { width: 20px; height: 20px; color: var(--c); }
-.xp-item:hover .xp-dot { transform: scale(1.12) rotate(-8deg); }
-.xp-item.now .xp-dot::after { content: ""; position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--c); animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
-@keyframes ping { 75%, 100% { transform: scale(1.8); opacity: 0; } }
-.xp-card { grid-row: 1; display: grid; gap: 8px; padding: 20px 22px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(14, 22, 50, 0.9), rgba(8, 13, 32, 0.9)); transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s, box-shadow .4s; }
-.xp-item:hover .xp-card { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 26px 50px -30px var(--c); }
-.xp-when { display: flex; gap: 8px; align-items: center; font: 500 0.78rem var(--mono); letter-spacing: .06em; color: var(--muted); }
-.xp-when b { font: 800 0.68rem var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #0a0f22; background: var(--c); }
-.xp-card h3 { font: 600 1.18rem/1.3 var(--display); color: var(--fg); }
-.xp-org { font-size: 0.9rem; font-weight: 600; color: var(--c); }
-.xp-card > p:not(.xp-when):not(.xp-org) { color: var(--text); font-size: 0.95rem; line-height: 1.6; }
-
-/* ===== Skills (cards with spotlight) ===== */
-.sks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.sk { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(400px circle at var(--mx, -100px) var(--my, -100px), color-mix(in srgb, var(--c) 16%, transparent), transparent 45%), linear-gradient(180deg, rgba(14, 22, 50, 0.9), rgba(8, 13, 32, 0.9)); transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s; }
-.sk:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
-.sk-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
-.sk-ic .ic { width: 22px; height: 22px; color: var(--c); }
-.sk h3 { font: 600 1.12rem var(--display); color: var(--fg); }
-.sk .chips li { font-size: 0.84rem; }
-.sk-use { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--text); }
-.sk-use small { display: block; margin-bottom: 2px; font: 500 0.7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
-.sk-use a { color: var(--fg); }
-
-/* ===== Education (cards) ===== */
-.degs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.deg { position: relative; display: grid; gap: 10px; padding: 24px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(14, 22, 50, 0.9), rgba(8, 13, 32, 0.9)); overflow: hidden; transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s; }
-.deg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--c), transparent 70%); }
-.deg:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
-.deg-sm { grid-column: 1 / -1; }
-.deg-yr { font: 500 0.78rem var(--mono); letter-spacing: .06em; color: var(--c); }
-.deg h3 { font: 600 1.25rem/1.3 var(--display); color: var(--fg); }
-.deg-sch { font-size: 0.92rem; color: var(--muted); }
-.deg-score { display: flex; gap: 26px; margin-top: 4px; }
-.deg-score b { display: block; font: 600 2.2rem/1 var(--display); letter-spacing: -0.03em; background: linear-gradient(180deg, #fff, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.deg-score small { font-size: 0.8rem; color: var(--muted); }
-.deg-bar { position: relative; height: 8px; margin-top: 8px; border-radius: 999px; background: rgba(160, 178, 255, 0.1); }
-.deg-bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--c), #fff); transition: width 1.6s cubic-bezier(.2, .7, .2, 1) .3s; }
-.deg.in .deg-bar i, html:not(.anim) .deg-bar i { width: calc(var(--p) * 100%); }
-.deg-bar span { position: absolute; right: 0; top: 12px; font-size: 0.76rem; color: var(--muted); }
-.deg:has(.deg-bar) { padding-bottom: 38px; }
-.cbadges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.cbadges li { position: relative; display: grid; gap: 4px; align-content: start; padding: 16px 16px 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(14, 22, 50, 0.8); transition: transform .3s, border-color .3s; }
-.cbadges li::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--c); box-shadow: 0 0 10px var(--c); }
-.cbadges li:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
-.cbadges small { font: 500 0.7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
-.cbadges b { font: 600 0.95rem/1.35 var(--display); color: var(--fg); }
-.cbadges em { font-style: normal; font-size: 0.8rem; color: var(--muted); }
-
-/* ===== Vision ===== */
-.vis { text-align: center; display: grid; justify-items: center; gap: 26px; padding: clamp(30px, 6vw, 70px) clamp(16px, 4vw, 40px); border-radius: 32px; border: 1px solid var(--line); background: radial-gradient(80% 120% at 50% 0%, rgba(143, 208, 255, 0.12), transparent 60%), rgba(8, 13, 32, 0.6); }
-.vis blockquote { max-width: 22ch; font: 600 clamp(1.8rem, 4.4vw, 3.1rem)/1.15 var(--display); letter-spacing: -0.03em; background: linear-gradient(100deg, #fff 20%, #8fd0ff 45%, #b9a3ff 60%, #fff 80%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
-@keyframes shine { to { background-position: -250% 0; } }
-.vis-pillars { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.vis-pillars li { display: grid; gap: 2px; min-width: 170px; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--line-hi); background: rgba(160, 178, 255, 0.05); }
-.vis-pillars b { font: 600 1.1rem var(--display); color: var(--fg); }
-.vis-pillars small { font-size: 0.84rem; color: var(--muted); }
-
-@media (min-width: 861px) { .xp { gap: 0; } .xp-item + .xp-item { margin-top: -72px; } }
-/* staggered reveal for grids */
-html.anim .tiles .reveal, html.anim .sks .reveal, html.anim .cbadges .reveal, html.anim .xp .reveal { transition-delay: calc(var(--i, 0) * 70ms); }
-
-@media (max-width: 1080px) { .tiles, .sks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cbadges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 860px) {
-  .ab { grid-template-columns: minmax(0, 1fr); } .ab-side { position: static; max-width: 360px; }
-  .xp::before, .xp::after { left: 22px; } .xp-item { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
-  .xp-item .xp-card, .xp-item:nth-child(odd) .xp-card { grid-column: 2; } .xp-dot { grid-column: 1; }
-  .degs { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) { .tiles, .sks, .cbadges { grid-template-columns: minmax(0, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .mq-track, .ab-photo, .ab-orbit, .vis blockquote, .xp-item.now .xp-dot::after { animation: none; } }
 
 /* Toolkit rows */
 .kit { display: grid; gap: 20px; }
@@ -1042,7 +954,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       <a href="#skills" style="--c: var(--p-skills)">Skills</a>
       <a href="#education" style="--c: var(--p-edu)">Education</a>
       <a href="#achievements" style="--c: var(--p-ach)">Achievements</a>
-      <a href="#certificates" style="--c: #ffcf5a">Certificates</a>
+      <a href="journey.html" style="--c: #ffcf5a">Journey</a>
       <a href="#contact" style="--c: var(--accent)">Contact</a>
       <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
     </nav>
@@ -1110,97 +1022,92 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <!-- ============ About ============ -->
   <section class="sec" id="about" style="--c: var(--sun)">
     <div class="wrap">
-      <div class="ab">
-        <div class="ab-side reveal">
-          <div class="ab-photo">
-            <span class="ab-orbit" aria-hidden="true"><i></i></span>
-            <img src="img/hritikesh.jpg" alt="Hritikesh Pandey" width="500" height="600" loading="lazy" decoding="async">
-            <span class="ab-badge"><i></i>Open to opportunities</span>
+      <div class="about2">
+        <div class="reveal">
+          <header class="sec-head"><p class="eyebrow"><span class="globe" data-g="sun"></span>About me</p><h2>A curious mind. A technology-driven approach. A vision to create impact.</h2></header>
+          <div class="prose">
+            <p>I'm pursuing my <strong>Master of Science in Information Technology (Part II)</strong> at Thakur College of Science and Commerce, Mumbai, after completing my B.Sc. IT there, and I work as a <strong>Software Developer Intern at SNSS Global Services</strong>.</p>
+            <p>My academic journey has taken me through programming, data analysis, machine learning and research-oriented problem-solving. Projects in <strong>agricultural yield prediction</strong> and <strong>AI-based environmental monitoring</strong> have shaped my interest in applying computational techniques to real-world challenges.</p>
+            <p>Student leadership, research-webinar coordination, event management and content creation have given me a broader perspective on communication, collaboration and execution. I'm working to become a versatile professional who bridges technology, research and practical business needs.</p>
           </div>
-          <ul class="ab-facts">
-            <li><b>Mumbai</b><small>Based in India</small></li>
-            <li><b>M.Sc. IT</b><small>Class of 2027</small></li>
-            <li><b><span data-count="2">2</span> papers</b><small>IJRAR · IJNRD</small></li>
-            <li><b><span data-count="3">3</span> live apps</b><small>React · Python</small></li>
-          </ul>
+          <p class="pull">I don't just want to understand technology. I want to explore what it can make possible.</p>
         </div>
-        <div class="ab-main">
-          <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="sun"></span>About me</p><h2>I build software, run the experiments and lead the team.</h2></header>
-          <p class="ab-lede reveal">M.Sc. IT student at Thakur College, Mumbai, and Software Developer Intern at <strong>SNSS Global Services</strong>, where I built and shipped the company's website and operations console.</p>
-          <p class="ab-text reveal">My research puts machine learning to work on real problems: crop yield prediction (IJRAR) and coral bleaching detection (IJNRD, 2026). Years of Youth Parliament, debate and festival leadership taught me to explain ideas clearly and get teams to deliver.</p>
-          <ul class="tiles">
-            <li class="reveal" style="--c:#8fd0ff"><svg class="ic"><use href="#i-code"/></svg><b>Full-stack development</b><span>React, TypeScript, Node and Postgres, shipped to production.</span></li>
-            <li class="reveal" style="--c:#b9a3ff"><svg class="ic"><use href="#i-brain"/></svg><b>Machine learning</b><span>Transfer learning, ensembles and Grad-CAM explanations.</span></li>
-            <li class="reveal" style="--c:#6fe0c8"><svg class="ic"><use href="#i-db"/></svg><b>Data &amp; BI</b><span>Python, SQL and Power BI dashboards that answer questions.</span></li>
-            <li class="reveal" style="--c:#4fd6d0"><svg class="ic"><use href="#i-flask"/></svg><b>Research</b><span>Two published papers and an international conference talk.</span></li>
-            <li class="reveal" style="--c:#ffcf5a"><svg class="ic"><use href="#i-mic"/></svg><b>Public speaking</b><span>Best Speaker, Eminent Speaker and inter-college debate wins.</span></li>
-            <li class="reveal" style="--c:#ff9fb4"><svg class="ic"><use href="#i-users"/></svg><b>Leadership</b><span>Contingent Leader, DLLE Student Manager, Youth Parliament PM.</span></li>
+        <div class="reveal">
+          <p class="side-h">What I bring to the table</p>
+          <ul class="olist">
+            <li><b>Analytical thinking</b><span>Approaching problems systematically and interpreting information to find useful insights.</span></li>
+            <li><b>Technical curiosity</b><span>Exploring programming, machine learning, data tools and emerging technologies.</span></li>
+            <li><b>Communication</b><span>Presenting ideas clearly through talks, documentation and digital content.</span></li>
+            <li><b>Leadership</b><span>Taking initiative, coordinating teams and accepting responsibility.</span></li>
+            <li><b>Adaptability</b><span>Learning new concepts, embracing challenges and improving through practice.</span></li>
+            <li><b>Creative problem-solving</b><span>Connecting different ideas and perspectives into thoughtful solutions.</span></li>
           </ul>
         </div>
       </div>
-      <div class="mq reveal" aria-hidden="true"><div class="mq-track">
-        <span>React</span><span>TypeScript</span><span>Python</span><span>TensorFlow</span><span>Java</span><span>PostgreSQL</span><span>Power BI</span><span>Grad-CAM</span><span>FastAPI</span><span>Node.js</span><span>Google Earth Engine</span><span>MySQL</span><span>Tailwind CSS</span><span>Vercel</span><span>scikit-learn</span><span>Public speaking</span><span>React</span><span>TypeScript</span><span>Python</span><span>TensorFlow</span><span>Java</span><span>PostgreSQL</span><span>Power BI</span><span>Grad-CAM</span><span>FastAPI</span><span>Node.js</span><span>Google Earth Engine</span><span>MySQL</span><span>Tailwind CSS</span><span>Vercel</span><span>scikit-learn</span><span>Public speaking</span>
-      </div></div>
+      <ul class="interests2 reveal" aria-label="Professional interests">
+        <li><span class="globe" data-g="neptune"></span><b>AI &amp; machine learning</b><span>Intelligent systems, predictive modelling and AI-driven solutions to practical problems.</span></li>
+        <li><span class="globe" data-g="earth"></span><b>Data analytics &amp; BI</b><span>Turning raw information into insights that support informed decisions.</span></li>
+        <li><span class="globe" data-g="saturn"></span><b>Research &amp; innovation</b><span>Investigating emerging technologies and structuring approaches to complex problems.</span></li>
+        <li><span class="globe" data-g="venus"></span><b>Digital communication</b><span>Combining creativity and strategy to build engaging digital experiences.</span></li>
+        <li><span class="globe" data-g="jupiter"></span><b>Leadership &amp; coordination</b><span>Bringing people together and turning plans into execution.</span></li>
+      </ul>
     </div>
   </section>
 
   <!-- ============ Experience & leadership ============ -->
   <section class="sec" id="experience" style="--c: var(--p-exp)">
     <div class="wrap">
-      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="earth"></span>Experience</p><h2>Experience &amp; leadership</h2><p>Shipping software today, on top of six years of running operations, teams and events.</p></header>
-      <ol class="xp" id="xp">
-        <li class="xp-item reveal now" style="--c:#8fd0ff">
-          <span class="xp-dot"><svg class="ic"><use href="#i-code"/></svg></span>
-          <div class="xp-card">
-            <p class="xp-when"><b>Current</b>Aug 2026 – present</p>
-            <h3>Software Developer Intern</h3><p class="xp-org">SNSS Global Services · Mumbai</p>
-            <p>Built and shipped <a href="#p-sentinel">Sentinel IFM</a>: a trilingual company website and the admin console the office runs on for employees, attendance, payroll and recruitment.</p>
-            <ul class="chips"><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Vercel</li></ul>
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="earth"></span>Experience</p><h2>Experience &amp; leadership</h2><p>Software development today, built on years of coordinating people, events and operations.</p></header>
+      <ol class="tl" id="timeline">
+        <li class="now reveal">
+          <p class="when"><b>Current</b>Aug 2026 – now</p>
+          <div class="what">
+            <h3>Software Developer Intern</h3>
+            <p class="meta">SNSS Global Services · Mumbai · On-site</p>
+            <p>Working across the full software development life cycle, from analysis and coding to testing and deployment, with developers, designers and managers in cross-functional teams.</p>
+            <p>Built and shipped <a href="#projects"><strong>Sentinel IFM</strong></a>: the company's public website in English, Hindi and Marathi, and the admin console the office uses for employees, attendance, payroll, recruitment and client sites.</p>
+            <ul class="chips"><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Vercel</li><li>SDLC</li><li>Team collaboration</li></ul>
           </div>
         </li>
-        <li class="xp-item reveal" style="--c:#4fd6d0">
-          <span class="xp-dot"><svg class="ic"><use href="#i-flask"/></svg></span>
-          <div class="xp-card">
-            <p class="xp-when">2026 – 27</p>
-            <h3>Student Coordinator</h3><p class="xp-org">TCSC–ONGC–CSIR (NIO) Research Webinar</p>
-            <p>Coordinated speakers, sessions and students for research talks spanning AI, marine and environmental science.</p>
-            <ul class="chips"><li>Research</li><li>Event management</li></ul>
+        <li class="reveal">
+          <p class="when"><b>Coordinator</b>2026 – 27</p>
+          <div class="what">
+            <h3>TCSC–ONGC–CSIR (NIO) Research Webinar</h3>
+            <p class="meta">Student Coordinator</p>
+            <p>Supported student coordination, session planning, speaker communication and the organisation of research sessions spanning AI, machine learning, biology, environmental and marine science.</p>
           </div>
         </li>
-        <li class="xp-item reveal" style="--c:#6fe0c8">
-          <span class="xp-dot"><svg class="ic"><use href="#i-users"/></svg></span>
-          <div class="xp-card">
-            <p class="xp-when">2023 – 25</p>
-            <h3>DLLE Student Manager · 2 years</h3><p class="xp-org">Dept. of Lifelong Learning &amp; Extension, University of Mumbai</p>
-            <p>Managed extension work for two consecutive years (2023–24 and 2024–25): survey research and activities in IT and industry orientation, career guidance, women empowerment and population education. 120+ hours certified, plus two Student Manager training programmes.</p>
-            <ul class="chips"><li>Extension work</li><li>Survey research</li><li>Team leadership</li></ul>
+        <li class="reveal" id="leadership">
+          <p class="when"><b>Leadership</b>2022 – 25</p>
+          <div class="what">
+            <h3>Student leadership &amp; college activities</h3>
+            <p class="meta">Thakur College of Science and Commerce</p>
+            <p>Responsibilities as Class Representative, Student Manager, Anchoring Head and cultural-committee contingent leader built practical experience in communication, coordination, event execution and teamwork. I also managed the DLLE Survey Research Programme for two years and represented the college at Youth Parliament three times, serving as Prime Minister in 2025.</p>
+            <ul class="chips"><li>Class Representative</li><li>Student Manager</li><li>Anchoring Head</li><li>Contingent Leader</li><li>DLLE Student Manager</li><li>Youth Parliament</li></ul>
           </div>
         </li>
-        <li class="xp-item reveal" style="--c:#ffcf5a">
-          <span class="xp-dot"><svg class="ic"><use href="#i-mic"/></svg></span>
-          <div class="xp-card">
-            <p class="xp-when">2023 – 24</p>
-            <h3>Contingent Leader · festival circuit</h3><p class="xp-org">Inter-collegiate festivals across Mumbai</p>
-            <p>Led college contingents at TechBit 5.0 (won), Aptipreneur and Inquest 4.0, and served as assistant leader at Inquest 3.0, Nirvaan, Mirage and Mumbai Dreams.</p>
-            <ul class="chips"><li>6 wins</li><li>5 contingents</li></ul>
+        <li class="reveal">
+          <p class="when"><b>Extension work</b>2023 – 25</p>
+          <div class="what">
+            <h3>DLLE Student Manager · two consecutive years</h3>
+            <p class="meta">Department of Lifelong Learning &amp; Extension, University of Mumbai · TCSC</p>
+            <p>Extension work across two academic years, 2023–24 and 2024–25: field and survey projects with the community, a 120-hour extension certificate, and Student Manager training in election literacy and in career &amp; community development.</p>
+            <ul class="chips"><li>2023–24</li><li>2024–25</li><li>120-hour extension work</li><li>Survey research</li><li>Election literacy</li></ul>
           </div>
         </li>
-        <li class="xp-item reveal" style="--c:#ff9fb4">
-          <span class="xp-dot"><svg class="ic"><use href="#i-chat"/></svg></span>
-          <div class="xp-card">
-            <p class="xp-when">2022 – 26</p>
-            <h3>Student leadership &amp; Youth Parliament</h3><p class="xp-org">Thakur College of Science and Commerce</p>
-            <p>Class Representative, Student Manager and Anchoring Head. Prime Minister at Youth Parliament 2025, and took part in Youth Parliament sittings under the Government of India's National Youth Parliament Scheme in 2022 and 2023.</p>
-            <ul class="chips"><li>Public speaking</li><li>Debate</li><li>Anchoring</li></ul>
+        <li class="reveal">
+          <p class="when"><b>Ongoing</b>Digital</p>
+          <div class="what">
+            <h3>Digital communication &amp; social media</h3>
+            <p>Social media management, content planning, business-profile optimisation, WhatsApp Business catalogues and digital brand communication, combining practical execution with creative thinking.</p>
           </div>
         </li>
-        <li class="xp-item reveal" style="--c:#b9a3ff">
-          <span class="xp-dot"><svg class="ic"><use href="#i-tool"/></svg></span>
-          <div class="xp-card">
-            <p class="xp-when">Dec 2020 – Aug 2022</p>
-            <h3>Centre In-charge</h3><p class="xp-org">MeritTrac · TCS iON · Ginger</p>
-            <p>Ran online exam centres for MHT-CET, banking and government recruitment: server set-up, technical support, invigilator supervision and strict protocol compliance.</p>
-            <ul class="chips"><li>Operations</li><li>Technical support</li></ul>
+        <li class="reveal">
+          <p class="when"><b>Operations</b>Dec 2020 – Aug 2022</p>
+          <div class="what">
+            <h3>Examination centre &amp; technical operations</h3>
+            <p class="meta">MeritTrac · TCS iON · Ginger</p>
+            <p>Ran online examination centres for government and banking recruitment exams: server set-up, technical support, candidate management and strict adherence to examination procedures.</p>
           </div>
         </li>
       </ol>
@@ -1422,39 +1329,16 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <!-- ============ Toolkit ============ -->
   <section class="sec" id="skills" style="--c: var(--p-skills)">
     <div class="wrap">
-      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mercury"></span>Skills</p><h2>Technical toolkit</h2><p>Tools I have used in shipped work, each linked to where it was used.</p></header>
-      <ul class="sks">
-        <li class="sk reveal" style="--c:#8fd0ff">
-          <span class="sk-ic"><svg class="ic"><use href="#i-code"/></svg></span><h3>Languages</h3>
-          <ul class="chips"><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li></ul>
-          <p class="sk-use"><small>Used in</small>Every project below</p>
-        </li>
-        <li class="sk reveal" style="--c:#ff8361">
-          <span class="sk-ic"><svg class="ic"><use href="#i-tool"/></svg></span><h3>Web &amp; cloud</h3>
-          <ul class="chips"><li>React</li><li>Node.js</li><li>FastAPI</li><li>Tailwind CSS</li><li>Vite</li><li>JSP &amp; Servlets</li><li>Vercel</li></ul>
-          <p class="sk-use"><small>Used in</small><a href="#p-sentinel">Sentinel IFM</a> · <a href="#p-blank">The Blank</a></p>
-        </li>
-        <li class="sk reveal" style="--c:#b9a3ff">
-          <span class="sk-ic"><svg class="ic"><use href="#i-brain"/></svg></span><h3>AI &amp; machine learning</h3>
-          <ul class="chips"><li>TensorFlow / Keras</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Transfer learning</li><li>Grad-CAM</li><li>Computer vision</li></ul>
-          <p class="sk-use"><small>Used in</small><a href="#p-coral">Coral Reef Monitor</a> · <a href="#research">Crop yield</a></p>
-        </li>
-        <li class="sk reveal" style="--c:#6fe0c8">
-          <span class="sk-ic"><svg class="ic"><use href="#i-db"/></svg></span><h3>Data &amp; databases</h3>
-          <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>PL/SQL</li><li>Pandas</li><li>NumPy</li><li>Power BI</li><li>Matplotlib</li></ul>
-          <p class="sk-use"><small>Used in</small><a href="#p-plagcheck">plagcheck</a> · BI dashboards</p>
-        </li>
-        <li class="sk reveal" style="--c:#7ee2a8">
-          <span class="sk-ic"><svg class="ic"><use href="#i-pin"/></svg></span><h3>Geospatial</h3>
-          <ul class="chips"><li>Google Earth Engine</li><li>Remote sensing</li><li>GIS</li><li>Geo-data security</li></ul>
-          <p class="sk-use"><small>Used in</small>ISRO (IIRS) courses</p>
-        </li>
-        <li class="sk reveal" style="--c:#ffcf5a">
-          <span class="sk-ic"><svg class="ic"><use href="#i-mic"/></svg></span><h3>Professional</h3>
-          <ul class="chips"><li>Public speaking</li><li>Debate</li><li>Research writing</li><li>Team leadership</li><li>Event management</li><li>Content creation</li></ul>
-          <p class="sk-use"><small>Used in</small>Youth Parliament · festivals</p>
-        </li>
-      </ul>
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mercury"></span>Skills</p><h2>Technical toolkit</h2></header>
+      <div class="kit reveal">
+        <div style="--c: #8fd0ff"><p class="side-h">Programming</p><ul class="chips"><li class="core">Python</li><li class="core">Java</li><li>C++</li><li>HTML</li><li>CSS</li></ul></div>
+        <div style="--c: #ff8361"><p class="side-h">Web &amp; cloud</p><ul class="chips"><li class="core">React</li><li class="core">TypeScript</li><li>JavaScript</li><li>Node.js</li><li>FastAPI</li><li>JSP &amp; Servlets</li><li>Tailwind CSS</li><li>Vite</li><li>Vercel</li><li>Git &amp; GitHub</li></ul></div>
+        <div style="--c: #6fe0c8"><p class="side-h">Data &amp; databases</p><ul class="chips"><li class="core">MySQL</li><li>PostgreSQL</li><li>PL/SQL</li><li>Pandas</li><li>NumPy</li></ul></div>
+        <div style="--c: #b9a3ff"><p class="side-h">AI &amp; machine learning</p><ul class="chips"><li class="core">Scikit-learn</li><li class="core">TensorFlow / Keras</li><li>Transfer learning</li><li>Grad-CAM</li><li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>SVM</li><li>Computer vision</li></ul></div>
+        <div style="--c: #ffcf7a"><p class="side-h">Visualisation &amp; productivity</p><ul class="chips"><li class="core">Power BI</li><li>Matplotlib</li><li>Microsoft Office</li><li>Google Workspace</li><li>Canva</li></ul></div>
+        <div style="--c: #ff9fb4"><p class="side-h">Professional skills</p><ul class="chips"><li>Research</li><li>Documentation</li><li>Presentations</li><li class="core">Public speaking</li><li>Leadership</li><li>Coordination</li><li>Content creation</li></ul></div>
+      </div>
+      <p class="kit-note reveal">My toolkit keeps evolving as I learn new technologies and apply them through academic projects and independent exploration.</p>
     </div>
   </section>
 
@@ -1462,39 +1346,29 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <section class="sec" id="education" style="--c: var(--p-edu)">
     <div class="wrap">
       <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="neptune"></span>Education</p><h2>Education &amp; certifications</h2></header>
-      <div class="degs">
-        <article class="deg reveal" style="--c:#8fd0ff;--p:.75">
-          <p class="deg-yr">2025 – 2027 · Part II in progress</p>
-          <h3>Master of Science, Information Technology</h3>
-          <p class="deg-sch">Thakur College of Science and Commerce, Mumbai</p>
-          <div class="deg-score"><div><b>8.73</b><small>Sem II SGPA · A+</small></div><div><b>7.73</b><small>Sem I SGPA · A</small></div></div>
-          <div class="deg-bar"><i></i><span>Year 2 of 2</span></div>
-        </article>
-        <article class="deg reveal" style="--c:#7ee2a8;--p:1">
-          <p class="deg-yr">2022 – 2025 · Completed</p>
-          <h3>Bachelor of Science, Information Technology</h3>
-          <p class="deg-sch">Thakur College of Science and Commerce, Mumbai</p>
-          <div class="deg-score"><div><b>7.60</b><small>CGPA</small></div><div><b>8.80</b><small>Sem VI SGPI</small></div></div>
-          <div class="deg-bar"><i></i><span>Graduated April 2025</span></div>
-        </article>
-        <article class="deg deg-sm reveal" style="--c:#ffcf5a;--p:1">
-          <p class="deg-yr">2019 – 2021</p>
-          <h3>Higher Secondary &amp; Secondary School</h3>
-          <p class="deg-sch">Thakur College of Science and Commerce · Dr. H.B. Mishra English High School</p>
-        </article>
+      <div class="edu2">
+        <div class="reveal">
+          <p class="side-h">Degrees</p>
+          <ul class="olist">
+            <li><b>Master of Science in Information Technology</b><span>Thakur College of Science and Commerce, Mumbai</span><span class="date">2025 – 2027 · Currently pursuing Part II</span><span class="grades"><em>Sem I · SGPA 7.73 (A)</em><em>Sem II · SGPA 8.73 (A+)</em></span></li>
+            <li><b>Bachelor of Science in Information Technology</b><span>Thakur College of Science and Commerce, Mumbai</span><span class="date">2022 – 2025 · Completed</span><span class="grades"><em>CGPA 7.60</em><em>Sem VI · SGPI 8.80</em></span></li>
+            <li><b>Higher Secondary &amp; Secondary School</b><span>Thakur College of Science and Commerce · Dr. H.B. Mishra English High School</span><span class="date">2019 – 2021</span></li>
+          </ul>
+        </div>
+        <div class="reveal" style="--c: #6fe0c8">
+          <p class="side-h">Learning &amp; certifications</p>
+          <ul class="olist">
+            <li><b>Python for Data Science · Elite (69%)</b><span>NPTEL · IIT Madras · Jul–Aug 2025</span></li>
+            <li><b>Geo-data Sharing &amp; Cyber Security · Merit, Grade A</b><span>IIRS, ISRO · Dec 2024</span></li>
+            <li><b>Geospatial Analysis with Google Earth Engine</b><span>IIRS, ISRO · Feb 2024</span></li>
+            <li><b>Deep Learning in Ecological Studies (workshop)</b><span>IIRS Outreach Programme, ISRO · Nov 2024</span></li>
+            <li><b>Data Science Foundations</b><span>Great Learning Academy</span></li>
+            <li><b>Power BI &amp; Business Intelligence</b><span>Training and value-added course</span></li>
+            <li><b>Extension work · DLLE Student Manager</b><span>University of Mumbai · 2023–24 and 2024–25</span></li>
+            <li><b>German Language, A1 (50 hours)</b><span>Thakur College value-added course</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="subhead2 reveal"><h3>Learning &amp; certifications</h3></div>
-      <ul class="cbadges">
-<li class="reveal" style="--c:#ff8361"><small>NPTEL · IIT Madras</small><b>Python for Data Science</b><em>Elite · 69%</em></li>
-<li class="reveal" style="--c:#7ee2a8"><small>IIRS · ISRO</small><b>Geo-data Sharing &amp; Cyber Security</b><em>Merit · Grade A</em></li>
-<li class="reveal" style="--c:#7ee2a8"><small>IIRS · ISRO</small><b>Geospatial Analysis with Google Earth Engine</b><em>100% attendance</em></li>
-<li class="reveal" style="--c:#7ee2a8"><small>IIRS · ISRO</small><b>Deep Learning in Ecological Studies</b><em>Workshop</em></li>
-<li class="reveal" style="--c:#8fd0ff"><small>Great Learning</small><b>Data Science Foundations</b><em>Completed</em></li>
-<li class="reveal" style="--c:#6fe0c8"><small>University of Mumbai</small><b>DLLE extension work, 2023–24 &amp; 2024–25</b><em>2 years · 120+ hrs</em></li>
-<li class="reveal" style="--c:#ffcf5a"><small>Thakur College</small><b>Power BI &amp; Business Intelligence</b><em>Value-added course</em></li>
-<li class="reveal" style="--c:#b9a3ff"><small>Thakur College</small><b>German Language A1</b><em>50 hours</em></li>
-      </ul>
-      <p class="also reveal"><a href="#certificates"><b>See all 30 certificates ↓</b></a></p>
     </div>
   </section>
 
@@ -1541,67 +1415,29 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     </div>
   </section>
 
-  <!-- ============ Certificates ============ -->
-  <section class="sec" id="certificates" style="--c: #ffcf5a">
+  <!-- ============ Journey teaser ============ -->
+  <section class="sec" id="journey" style="--c: #ffcf5a">
     <div class="wrap">
-      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="sun"></span>Certificates</p><h2>The paper trail</h2><p>30 certificates from ISRO's IIRS, NPTEL (IIT Madras), the Ministry of Parliamentary Affairs, the University of Mumbai and colleges across Mumbai. Click any certificate to open it full size.</p></header>
-      <div class="cfilter reveal" role="group" aria-label="Filter certificates">
-        <button type="button" data-filter="all" aria-pressed="true">All<small>30</small></button>
-        <button type="button" data-filter="learning" aria-pressed="false">Research &amp; learning<small>10</small></button><button type="button" data-filter="win" aria-pressed="false">Wins &amp; awards<small>10</small></button><button type="button" data-filter="civic" aria-pressed="false">Youth Parliament &amp; civic<small>10</small></button>
-      </div>
-      <ul class="certs" id="cert-grid">
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/icict-2026.jpg" data-cap="Research paper presented, ICICT-2026 · International Conference on Innovations in Computing &amp; Technology, TCSC · Feb 2026"><span class="cert-img"><img src="certs/t/icict-2026.jpg" alt="Certificate: Research paper presented, ICICT-2026, International Conference on Innovations in Computing &amp; Technology, TCSC" width="560" height="408" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Research</span><b>Research paper presented, ICICT-2026</b><small>International Conference on Innovations in Computing &amp; Technology, TCSC · Feb 2026</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/nptel-python.jpg" data-cap="Python for Data Science · Elite (69%) · NPTEL · IIT Madras · Jul–Aug 2025"><span class="cert-img"><img src="certs/t/nptel-python.jpg" alt="Certificate: Python for Data Science · Elite (69%), NPTEL · IIT Madras" width="560" height="408" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Python for Data Science · Elite (69%)</b><small>NPTEL · IIT Madras · Jul–Aug 2025</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/iirs-geodata.jpg" data-cap="Geo-data Sharing &amp; Cyber Security · Merit, Grade A · IIRS, ISRO · Dec 2024"><span class="cert-img"><img src="certs/t/iirs-geodata.jpg" alt="Certificate: Geo-data Sharing &amp; Cyber Security · Merit, Grade A, IIRS, ISRO" width="560" height="414" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Geo-data Sharing &amp; Cyber Security · Merit, Grade A</b><small>IIRS, ISRO · Dec 2024</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/iirs-deep-learning.jpg" data-cap="Deep Learning in Ecological Studies (workshop) · IIRS Outreach Programme, ISRO · Nov 2024"><span class="cert-img"><img src="certs/t/iirs-deep-learning.jpg" alt="Certificate: Deep Learning in Ecological Studies (workshop), IIRS Outreach Programme, ISRO" width="560" height="439" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Deep Learning in Ecological Studies (workshop)</b><small>IIRS Outreach Programme, ISRO · Nov 2024</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/iirs-earth-engine.jpg" data-cap="Geospatial Analysis using Google Earth Engine · IIRS, ISRO · Feb 2024"><span class="cert-img"><img src="certs/t/iirs-earth-engine.jpg" alt="Certificate: Geospatial Analysis using Google Earth Engine, IIRS, ISRO" width="560" height="406" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Geospatial Analysis using Google Earth Engine</b><small>IIRS, ISRO · Feb 2024</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/great-learning-ds.jpg" data-cap="Data Science Foundations · Great Learning Academy"><span class="cert-img"><img src="certs/t/great-learning-ds.jpg" alt="Certificate: Data Science Foundations, Great Learning Academy" width="560" height="389" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Data Science Foundations</b><small>Great Learning Academy</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/german-a1.jpg" data-cap="German Language A1 (50 hours) · Thakur College of Science &amp; Commerce · 2022–23"><span class="cert-img"><img src="certs/t/german-a1.jpg" alt="Certificate: German Language A1 (50 hours), Thakur College of Science &amp; Commerce" width="560" height="405" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>German Language A1 (50 hours)</b><small>Thakur College of Science &amp; Commerce · 2022–23</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/dlle-extension.jpg" data-cap="Extension Work · 120 hours · DLLE, University of Mumbai · 2023–24"><span class="cert-img"><img src="certs/t/dlle-extension.jpg" alt="Certificate: Extension Work · 120 hours, DLLE, University of Mumbai" width="560" height="403" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Extension Work · 120 hours</b><small>DLLE, University of Mumbai · 2023–24</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/dlle-election-literacy.jpg" data-cap="Student Manager training · Election Literacy · DLLE, University of Mumbai · Dec 2023"><span class="cert-img"><img src="certs/t/dlle-election-literacy.jpg" alt="Certificate: Student Manager training · Election Literacy, DLLE, University of Mumbai" width="423" height="560" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Student Manager training · Election Literacy</b><small>DLLE, University of Mumbai · Dec 2023</small></button></li>
-        <li class="cert" data-cat="learning"><button type="button" class="cert-btn" data-full="certs/dlle-student-manager.jpg" data-cap="Student Manager training · Career &amp; Community · DLLE, University of Mumbai · Dec 2024"><span class="cert-img"><img src="certs/t/dlle-student-manager.jpg" alt="Certificate: Student Manager training · Career &amp; Community, DLLE, University of Mumbai" width="385" height="560" loading="lazy" decoding="async"></span><span class="cert-tag t-learning">Learning</span><b>Student Manager training · Career &amp; Community</b><small>DLLE, University of Mumbai · Dec 2024</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/best-speaker-livemint.jpg" data-cap="Best Speaker · LiveMint 26-27 (Politics) · Thakur College of Science &amp; Commerce · Dec 2026"><span class="cert-img"><img src="certs/t/best-speaker-livemint.jpg" alt="Certificate: Best Speaker · LiveMint 26-27 (Politics), Thakur College of Science &amp; Commerce" width="560" height="441" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>Best Speaker · LiveMint 26-27 (Politics)</b><small>Thakur College of Science &amp; Commerce · Dec 2026</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/talk-it-out-debate.jpg" data-cap="Winner · &#x27;Talk It Out&#x27; debate · Dept. of B.Com (International Accounting), TCSC · Feb 2026"><span class="cert-img"><img src="certs/t/talk-it-out-debate.jpg" alt="Certificate: Winner · &#x27;Talk It Out&#x27; debate, Dept. of B.Com (International Accounting), TCSC" width="560" height="413" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>Winner · &#x27;Talk It Out&#x27; debate</b><small>Dept. of B.Com (International Accounting), TCSC · Feb 2026</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/nirvaan-cl-war.jpg" data-cap="1st place · CL War, Nirvaan 2024 · Nirmala Memorial Foundation College · Jan 2024"><span class="cert-img"><img src="certs/t/nirvaan-cl-war.jpg" alt="Certificate: 1st place · CL War, Nirvaan 2024, Nirmala Memorial Foundation College" width="560" height="410" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>1st place · CL War, Nirvaan 2024</b><small>Nirmala Memorial Foundation College · Jan 2024</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/techbit-best-college.jpg" data-cap="Best College · Techbit 5.0 · Tolani College of Commerce · 2024–25"><span class="cert-img"><img src="certs/t/techbit-best-college.jpg" alt="Certificate: Best College · Techbit 5.0, Tolani College of Commerce" width="384" height="560" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>Best College · Techbit 5.0</b><small>Tolani College of Commerce · 2024–25</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/inquest-4.jpg" data-cap="2nd place · &#x27;Rediscovering Roots&#x27;, Inquest 4.0 · H.R. College of Commerce &amp; Economics"><span class="cert-img"><img src="certs/t/inquest-4.jpg" alt="Certificate: 2nd place · &#x27;Rediscovering Roots&#x27;, Inquest 4.0, H.R. College of Commerce &amp; Economics" width="560" height="383" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>2nd place · &#x27;Rediscovering Roots&#x27;, Inquest 4.0</b><small>H.R. College of Commerce &amp; Economics</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/kyc-2024.jpg" data-cap="2nd place · Know Your Country · Dept. of BFM, TCSC · Aug 2024"><span class="cert-img"><img src="certs/t/kyc-2024.jpg" alt="Certificate: 2nd place · Know Your Country, Dept. of BFM, TCSC" width="560" height="399" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>2nd place · Know Your Country</b><small>Dept. of BFM, TCSC · Aug 2024</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/kyc-2023.jpg" data-cap="3rd place · Know Your Country presentation · Dept. of BFM, TCSC · Aug 2023"><span class="cert-img"><img src="certs/t/kyc-2023.jpg" alt="Certificate: 3rd place · Know Your Country presentation, Dept. of BFM, TCSC" width="560" height="405" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>3rd place · Know Your Country presentation</b><small>Dept. of BFM, TCSC · Aug 2023</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/debate-e-darbaar.jpg" data-cap="2nd place · Debate-E-Darbaar · TSDW, Thakur College of Engineering &amp; Technology · Aug 2023"><span class="cert-img"><img src="certs/t/debate-e-darbaar.jpg" alt="Certificate: 2nd place · Debate-E-Darbaar, TSDW, Thakur College of Engineering &amp; Technology" width="560" height="397" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>2nd place · Debate-E-Darbaar</b><small>TSDW, Thakur College of Engineering &amp; Technology · Aug 2023</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/youth-parliament-merit.jpg" data-cap="Certificate of Merit · Youth Parliament 2023-24 · Thakur College of Science &amp; Commerce · Feb 2024"><span class="cert-img"><img src="certs/t/youth-parliament-merit.jpg" alt="Certificate: Certificate of Merit · Youth Parliament 2023-24, Thakur College of Science &amp; Commerce" width="415" height="560" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>Certificate of Merit · Youth Parliament 2023-24</b><small>Thakur College of Science &amp; Commerce · Feb 2024</small></button></li>
-        <li class="cert" data-cat="win"><button type="button" class="cert-btn" data-full="certs/livemint-merit.jpg" data-cap="Certificate of Merit · LiveMint-I · Students&#x27; Council, TCSC · Nov 2023"><span class="cert-img"><img src="certs/t/livemint-merit.jpg" alt="Certificate: Certificate of Merit · LiveMint-I, Students&#x27; Council, TCSC" width="560" height="415" loading="lazy" decoding="async"></span><span class="cert-tag t-win">Award</span><b>Certificate of Merit · LiveMint-I</b><small>Students&#x27; Council, TCSC · Nov 2023</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/nyps-2023.jpg" data-cap="National Youth Parliament Scheme · Ministry of Parliamentary Affairs, Govt. of India · Aug 2023"><span class="cert-img"><img src="certs/t/nyps-2023.jpg" alt="Certificate: National Youth Parliament Scheme, Ministry of Parliamentary Affairs, Govt. of India" width="390" height="560" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>National Youth Parliament Scheme</b><small>Ministry of Parliamentary Affairs, Govt. of India · Aug 2023</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/nyps-2022.jpg" data-cap="National Youth Parliament Scheme · Ministry of Parliamentary Affairs, Govt. of India · Aug 2022"><span class="cert-img"><img src="certs/t/nyps-2022.jpg" alt="Certificate: National Youth Parliament Scheme, Ministry of Parliamentary Affairs, Govt. of India" width="399" height="560" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>National Youth Parliament Scheme</b><small>Ministry of Parliamentary Affairs, Govt. of India · Aug 2022</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/youth-parliament-2026.jpg" data-cap="Youth Parliament 2026 · Students&#x27; Council, TCSC · Feb 2026"><span class="cert-img"><img src="certs/t/youth-parliament-2026.jpg" alt="Certificate: Youth Parliament 2026, Students&#x27; Council, TCSC" width="560" height="402" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Youth Parliament 2026</b><small>Students&#x27; Council, TCSC · Feb 2026</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/shroff-youth-parliament.jpg" data-cap="Inter-collegiate Youth Parliament · Legal Aid Clinic, KES&#x27; Shroff College · Jan 2026"><span class="cert-img"><img src="certs/t/shroff-youth-parliament.jpg" alt="Certificate: Inter-collegiate Youth Parliament, Legal Aid Clinic, KES&#x27; Shroff College" width="560" height="410" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Inter-collegiate Youth Parliament</b><small>Legal Aid Clinic, KES&#x27; Shroff College · Jan 2026</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/youth-parliament-24-25.jpg" data-cap="Youth Parliament 24-25 · Appreciation · Students&#x27; Council, TCSC · 2024–25"><span class="cert-img"><img src="certs/t/youth-parliament-24-25.jpg" alt="Certificate: Youth Parliament 24-25 · Appreciation, Students&#x27; Council, TCSC" width="560" height="396" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Youth Parliament 24-25 · Appreciation</b><small>Students&#x27; Council, TCSC · 2024–25</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/gender-youth-parliament.jpg" data-cap="Model Youth Parliament: Women in Decision Making · Maniben Nanavati Women&#x27;s College · Aug 2024"><span class="cert-img"><img src="certs/t/gender-youth-parliament.jpg" alt="Certificate: Model Youth Parliament: Women in Decision Making, Maniben Nanavati Women&#x27;s College" width="560" height="383" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Model Youth Parliament: Women in Decision Making</b><small>Maniben Nanavati Women&#x27;s College · Aug 2024</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/prajatantra-2025.jpg" data-cap="Prajatantra 2025 · National Youth Festival · Praja Foundation · UN-Habitat · NIUA · 2025"><span class="cert-img"><img src="certs/t/prajatantra-2025.jpg" alt="Certificate: Prajatantra 2025 · National Youth Festival, Praja Foundation · UN-Habitat · NIUA" width="560" height="401" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Prajatantra 2025 · National Youth Festival</b><small>Praja Foundation · UN-Habitat · NIUA · 2025</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/prajatantra-2024.jpg" data-cap="Prajatantra 2024 · National Youth Festival · Praja Foundation · UN-Habitat · NIUA · 2024"><span class="cert-img"><img src="certs/t/prajatantra-2024.jpg" alt="Certificate: Prajatantra 2024 · National Youth Festival, Praja Foundation · UN-Habitat · NIUA" width="560" height="415" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Prajatantra 2024 · National Youth Festival</b><small>Praja Foundation · UN-Habitat · NIUA · 2024</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/prajatantra-2023.jpg" data-cap="Prajatantra 2023 · National Youth Festival · Praja Foundation · UN-Habitat · NIUA · 2023"><span class="cert-img"><img src="certs/t/prajatantra-2023.jpg" alt="Certificate: Prajatantra 2023 · National Youth Festival, Praja Foundation · UN-Habitat · NIUA" width="560" height="392" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>Prajatantra 2023 · National Youth Festival</b><small>Praja Foundation · UN-Habitat · NIUA · 2023</small></button></li>
-        <li class="cert" data-cat="civic"><button type="button" class="cert-btn" data-full="certs/nspc-2023.jpg" data-cap="National Students Paryavaran Competition · Ministry of Education, Govt. of India · 2023"><span class="cert-img"><img src="certs/t/nspc-2023.jpg" alt="Certificate: National Students Paryavaran Competition, Ministry of Education, Govt. of India" width="560" height="410" loading="lazy" decoding="async"></span><span class="cert-tag t-civic">Civic</span><b>National Students Paryavaran Competition</b><small>Ministry of Education, Govt. of India · 2023</small></button></li>
-      </ul>
-      <div class="subhead2 reveal"><h3>Moments from the journey</h3></div>
-      <div class="moms reveal"><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/fest23-1.jpg" data-cap="Trophy haul from the 2023–24 festival season"><img src="certs/m/t/fest23-1.jpg" alt="Trophy haul from the 2023–24 festival season" loading="lazy" decoding="async"></button><figcaption>Trophy haul from the 2023–24 festival season</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/youth-4.jpg" data-cap="Youth Parliament award"><img src="certs/m/t/youth-4.jpg" alt="Youth Parliament award" loading="lazy" decoding="async"></button><figcaption>Youth Parliament award</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/fest23-3.jpg" data-cap="Winning team, inter-college festival 2023–24"><img src="certs/m/t/fest23-3.jpg" alt="Winning team, inter-college festival 2023–24" loading="lazy" decoding="async"></button><figcaption>Winning team, inter-college festival 2023–24</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/youth-1.jpg" data-cap="Youth Parliament, 2023–25"><img src="certs/m/t/youth-1.jpg" alt="Youth Parliament, 2023–25" loading="lazy" decoding="async"></button><figcaption>Youth Parliament, 2023–25</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/fest24-1.jpg" data-cap="Prize on stage, 2024–25"><img src="certs/m/t/fest24-1.jpg" alt="Prize on stage, 2024–25" loading="lazy" decoding="async"></button><figcaption>Prize on stage, 2024–25</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/events-3.jpg" data-cap="Certificates at a college event"><img src="certs/m/t/events-3.jpg" alt="Certificates at a college event" loading="lazy" decoding="async"></button><figcaption>Certificates at a college event</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/livemint-3.jpg" data-cap="Story enactment competition"><img src="certs/m/t/livemint-3.jpg" alt="Story enactment competition" loading="lazy" decoding="async"></button><figcaption>Story enactment competition</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/youth-3.jpg" data-cap="Dry-waste collection drive"><img src="certs/m/t/youth-3.jpg" alt="Dry-waste collection drive" loading="lazy" decoding="async"></button><figcaption>Dry-waste collection drive</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/livemint-4.jpg" data-cap="LiveMint panel"><img src="certs/m/t/livemint-4.jpg" alt="LiveMint panel" loading="lazy" decoding="async"></button><figcaption>LiveMint panel</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/fest24-3.jpg" data-cap="Inter-college fest, 2024–25"><img src="certs/m/t/fest24-3.jpg" alt="Inter-college fest, 2024–25" loading="lazy" decoding="async"></button><figcaption>Inter-college fest, 2024–25</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/kanheri.jpg" data-cap="Field visit to Kanheri Caves (ASI), Dec 2024"><img src="certs/m/t/kanheri.jpg" alt="Field visit to Kanheri Caves (ASI), Dec 2024" loading="lazy" decoding="async"></button><figcaption>Field visit to Kanheri Caves, Dec 2024</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/youth-2.jpg" data-cap="Campus awareness drive"><img src="certs/m/t/youth-2.jpg" alt="Campus awareness drive" loading="lazy" decoding="async"></button><figcaption>Campus awareness drive</figcaption></figure><figure class="mom"><button type="button" class="cert-btn" data-full="certs/m/livemint-5.jpg" data-cap="LiveMint, 2022–25"><img src="certs/m/t/livemint-5.jpg" alt="LiveMint, 2022–25" loading="lazy" decoding="async"></button><figcaption>LiveMint, 2022–25</figcaption></figure></div>
+      <a class="jteaser reveal" href="journey.html">
+        <span class="jt-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+        <span class="jt-text">
+          <span class="eyebrow"><span class="globe" data-g="sun"></span>My journey</span>
+          <strong>Certificates, photos and the story behind the work</strong>
+          <span class="jt-p">A separate page with 30 certificates (ISRO's IIRS, NPTEL from IIT Madras, the Ministry of Parliamentary Affairs, DLLE), two years of extension work, and moments from the festival circuit.</span>
+          <span class="jt-stats"><span><b>30</b>certificates</span><span><b>2</b>years of DLLE</span><span><b>14</b>moments</span></span>
+          <span class="btn btn-primary jt-go">Open my journey <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </div>
   </section>
-
-  <dialog class="cbox" id="cbox" aria-label="Certificate viewer">
-    <div class="cbox-bar"><span id="cbox-cap"></span><span class="cbox-n" id="cbox-n"></span><button type="button" id="cbox-close" aria-label="Close">Close</button></div>
-    <div class="cbox-stage"><button type="button" class="cbox-nav prev" id="cbox-prev" aria-label="Previous">‹</button><img id="cbox-img" alt=""><button type="button" class="cbox-nav next" id="cbox-next" aria-label="Next">›</button></div>
-  </dialog>
 
   <!-- ============ Vision ============ -->
   <section class="sec" id="vision" style="--c: #a8dbff">
     <div class="wrap">
-      <div class="vis reveal">
+      <div class="vision reveal">
         <p class="eyebrow"><span class="globe" data-g="uranus"></span>My vision</p>
-        <blockquote><span>Technology, analytical thinking and creativity,</span> <span>working together on problems that matter.</span></blockquote>
-        <ul class="vis-pillars">
-          <li><b>Learn</b><small>by building real things</small></li>
-          <li><b>Measure</b><small>and report results honestly</small></li>
-          <li><b>Communicate</b><small>so others can act on it</small></li>
-        </ul>
+        <blockquote>“I want to build a career where technology, analytical thinking and creativity come together to solve meaningful problems.”</blockquote>
+        <p>I value work that encourages learning, experimentation and collaboration, whether that means analysing data, exploring an AI-based solution, contributing to research or communicating an idea. For me, success isn't about collecting skills or achievements; it's about applying them well, creating value and getting better with every experience.</p>
       </div>
     </div>
   </section>
@@ -1633,8 +1469,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
         <form class="card form form-panel reveal" id="contact-form" novalidate>
           <h3>Send a message</h3>
           <div class="row">
-            <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Jane Doe" required></label>
-            <label class="field"><span>Your email</span><input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label>
+            <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Hritikesh Pandey" required></label>
+            <label class="field"><span>Your email</span><input name="email" type="email" autocomplete="email" placeholder="hritikesh@example.com" required></label>
           </div>
           <label class="field"><span>What is it about?</span>
             <select name="topic"><option>Job opportunity</option><option>Internship</option><option>Research collaboration</option><option>Project or idea</option><option>Speaking or anchoring</option><option>Something else</option></select></label>
@@ -1655,7 +1491,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       </div>
       <nav aria-label="Footer sections">
         <h4>Explore</h4>
-        <ul><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#vision">Vision</a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF)</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF)</a></li></ul>
+        <ul><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li><li><a href="journey.html">Journey &amp; certificates</a></li><li><a href="#vision">Vision</a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF)</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF)</a></li></ul>
       </nav>
       <div>
         <h4>Connect</h4>
@@ -1876,7 +1712,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   /* ================= 3D universe (sky + starfield) ================= */
   var cv = document.getElementById('stars'), ctx = cv.getContext('2d');
   var W = 0, H = 0, stars = [], sky = null, neb = null, SKY_M = 1.32, shoot = null, nextShoot = 4000;
-  var mx = 0, my = 0, cmx = 0, cmy = 0, last = 0, warp = 0, lastSY = window.scrollY || 0;
+  var mx = 0, my = 0, cmx = 0, cmy = 0, last = 0, warp = 0, wdir = 1, lastSY = window.scrollY || 0;
   var TINTS = ['#ffffff', '#ffffff', '#eef4ff', '#dce8ff', '#cfe0ff', '#bcd4ff', '#fff4e6', '#ffe2bf'];
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
@@ -1970,11 +1806,13 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     ctx.drawImage(neb, -neb.width / 2, -neb.height / 2); ctx.restore();
     var px0 = (mx + 0.5) * W, py0 = (my + 0.5) * H;
     if (pointerOn) { var lg = ctx.createRadialGradient(px0, py0, 0, px0, py0, 180); lg.addColorStop(0, 'rgba(160,200,255,0.06)'); lg.addColorStop(1, 'rgba(160,200,255,0)'); ctx.fillStyle = lg; ctx.fillRect(px0 - 180, py0 - 180, 360, 360); }
-    var cx = W / 2, cy = H / 2, F = Math.max(W, H) * 0.5, v = (0.012 + warp) * dt, camX = cmx * 0.3, camY = cmy * 0.3;
+    var cx = W / 2, cy = H / 2, F = Math.max(W, H) * 0.5, v = (0.012 + warp * wdir) * dt, camX = cmx * 0.3, camY = cmy * 0.3;
+    if (warp > 0.25) { var tg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.6), wa = Math.min(0.16, (warp - 0.25) * 0.07); tg.addColorStop(0, 'rgba(190,215,255,' + wa.toFixed(3) + ')'); tg.addColorStop(0.35, 'rgba(110,150,255,' + (wa * 0.4).toFixed(3) + ')'); tg.addColorStop(1, 'rgba(20,30,80,0)'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, H); }
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       s.z -= v;
       if (s.z < 0.03) { spawn(s, true); continue; }
+      if (s.z > 1) { spawn(s, false); s.z = rnd(0.05, 0.5); continue; }
       var x = cx + (s.x - camX) * F / s.z, y = cy + (s.y - camY) * F / s.z;
       if (x < -30 || x > W + 30 || y < -30 || y > H + 30) { if (s.z < 0.85) spawn(s, true); else s.px = null; continue; }
       var near = 1 - s.z, r = 0.3 + near * near * 2.2;
@@ -1982,8 +1820,10 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       if (pointerOn) { var ddx = x - px0, ddy = y - py0, dd = ddx * ddx + ddy * ddy; if (dd < 22500) { var bo = 1 - Math.sqrt(dd) / 150; a = Math.min(1, a + bo * 0.7); r *= 1 + bo * 0.9; } }
       ctx.globalAlpha = a;
       if (warp > 0.03 && s.px !== null) {
-        ctx.strokeStyle = s.c; ctx.lineWidth = Math.max(0.6, r * 0.8);
-        ctx.beginPath(); ctx.moveTo(s.px, s.py); ctx.lineTo(x, y); ctx.stroke();
+        var stretch = 1 + warp * 2.2, tx0 = x + (s.px - x) * stretch, ty0 = y + (s.py - y) * stretch;
+        ctx.globalAlpha = Math.min(1, a * (0.7 + warp * 0.35));
+        ctx.strokeStyle = warp > 0.8 && near > 0.4 ? '#cfe2ff' : s.c; ctx.lineWidth = Math.max(0.6, r * (0.8 + warp * 0.25));
+        ctx.beginPath(); ctx.moveTo(tx0, ty0); ctx.lineTo(x, y); ctx.stroke();
       } else if (r > 1.3) {
         ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
         ctx.globalAlpha = a * 0.12; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.283); ctx.fill();
@@ -2010,7 +1850,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   var ttBar = document.getElementById('tt-bar'), progress = document.getElementById('progress'), afterHero = document.getElementById('after-hero'), toTop = document.getElementById('to-top'), tl = document.getElementById('timeline');
   function onScroll() {
     var sy = window.scrollY || 0;
-    warp = Math.min(0.4, warp + Math.abs(sy - lastSY) * 0.0004); lastSY = sy;
+    var dsy = sy - lastSY; if (dsy) wdir = dsy > 0 ? 1 : -1; warp = Math.min(2.4, warp + Math.abs(dsy) * 0.0022); lastSY = sy;
     var max = document.documentElement.scrollHeight - innerHeight;
     var frac = max > 0 ? Math.min(1, sy / max) : 0;
     progress.style.transform = 'scaleX(' + frac.toFixed(4) + ')';
@@ -2018,6 +1858,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     var deep = afterHero.getBoundingClientRect().top < innerHeight * 0.35;
     document.body.classList.toggle('deep', deep);
     toTop.hidden = !deep;
+    document.body.classList.toggle('warping', warp > 0.5);
     var r = tl.getBoundingClientRect();
     tl.style.setProperty('--prog', Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / r.height)).toFixed(3));
     if (reduced) { warp = 0; drawStars(0, 0); }
@@ -2160,7 +2001,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     skills: { g: 'mercury', k: 'Mercury · Skills', t: 'What I work with', href: '#skills',
       b: '<ul><li><span><strong>Python</strong>, Java, TypeScript, C++, HTML and CSS</span></li><li><span><strong>React</strong>, Node.js, FastAPI and Vercel</span></li><li><span><strong>MySQL</strong>, PostgreSQL, PL/SQL and Power BI</span></li><li><span>TensorFlow, transfer learning and Grad-CAM</span></li><li><span>Regression, classification, Random Forest, XGBoost, LightGBM, SVM</span></li><li><span>Computer vision and image processing</span></li><li><span>Research, presentation, public speaking and social media</span></li></ul>' },
     experience: { g: 'earth', k: 'Earth · Experience', t: 'Professional experience', href: '#experience',
-      b: '<ul><li><span><strong>Software Developer Intern</strong>, SNSS Global Services, Aug 2026 to now</span></li><li><span><strong>DLLE Student Manager</strong>, University of Mumbai, 2023–25</span></li><li><span><strong>Centre In-charge</strong> for MeritTrac, TCS iON and Ginger, Dec 2020 to Aug 2022</span></li></ul>' },
+      b: '<ul><li><span><strong>Software Developer Intern</strong>, SNSS Global Services, Aug 2026 to now</span></li><li><span><strong>DLLE Student Manager</strong>, University of Mumbai, 2023–24 and 2024–25</span></li><li><span><strong>Examination Centre &amp; Technical Operations</strong> for MeritTrac, TCS iON and Ginger, Dec 2020 to Aug 2022</span></li></ul>' },
     projects: { g: 'mars', k: 'Mars · Projects', t: 'Things I’ve built', href: '#projects',
       b: '<ul><li><span><strong>Sentinel IFM</strong>: company website and operations console, live in production</span></li><li><span><strong>plagcheck</strong>: plagiarism checker for text, code and images, F1 0.964</span></li><li><span><strong>Coral Reef Health Monitor</strong>: bleaching detection with Grad-CAM, live demo</span></li><li><span><strong>The Blank</strong>: Java home-service booking platform</span></li></ul><p><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener">All code on GitHub ↗</a></p>' },
     leadership: { g: 'jupiter', k: 'Jupiter · Leadership', t: 'Leadership & achievements', href: '#experience',
@@ -2216,7 +2057,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     tilt += (baseTilt() + my * 0.3 - tilt) * ease;
     rot += (mx * 0.8 - rot) * ease;
     if (heroVisible) { place(); renderBodies(); if (finePointer) { introEl.style.setProperty('--iy', (cmx * 7).toFixed(2) + 'deg'); introEl.style.setProperty('--ix', (-cmy * 5).toFixed(2) + 'deg'); } }
-    warp *= Math.pow(0.06, dt);
+    warp *= Math.pow(0.12, dt);
     nextShoot -= dt * 1000;
     if (nextShoot <= 0 && !shoot) { shoot = { x: Math.random() * W * 0.7 + W * 0.2, y: Math.random() * H * 0.3, vx: -(5 + Math.random() * 4), vy: 2.2 + Math.random() * 2, life: 60 }; nextShoot = 9000 + Math.random() * 9000; }
     drawStars(t, dt);
@@ -2395,36 +2236,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 })();
 </script>
 <script>
-/* Certificates: filter, viewer with prev/next, contact card */
+/* Contact card */
 (function () {
-  var fb = [].slice.call(document.querySelectorAll('.cfilter button'));
-  var cards = [].slice.call(document.querySelectorAll('.cert'));
-  fb.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter');
-      fb.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
-    });
-  });
-  var box = document.getElementById('cbox'), img = document.getElementById('cbox-img'), cap = document.getElementById('cbox-cap'), num = document.getElementById('cbox-n');
-  var list = [], idx = 0;
-  function show(i) {
-    idx = (i + list.length) % list.length; var b = list[idx];
-    img.src = b.getAttribute('data-full'); img.alt = b.getAttribute('data-cap'); cap.textContent = b.getAttribute('data-cap'); num.textContent = (idx + 1) + ' / ' + list.length;
-  }
-  document.querySelectorAll('#certificates .cert-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var scope = b.closest('.moms') ? '.moms .cert-btn' : '.cert:not([hidden]) .cert-btn';
-      list = [].slice.call(document.querySelectorAll('#certificates ' + scope));
-      show(list.indexOf(b));
-      if (box.showModal) box.showModal(); else window.open(b.getAttribute('data-full'), '_blank');
-    });
-  });
-  document.getElementById('cbox-prev').addEventListener('click', function () { show(idx - 1); });
-  document.getElementById('cbox-next').addEventListener('click', function () { show(idx + 1); });
-  document.getElementById('cbox-close').addEventListener('click', function () { box.close(); });
-  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-  box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
   var vc = document.getElementById('vcard');
   if (vc) vc.addEventListener('click', function () {
     var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Pandey;Hritikesh;;;', 'FN:Hritikesh Pandey', 'TITLE:Software Developer Intern · AI/ML Researcher',
@@ -2433,29 +2246,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       'X-SOCIALPROFILE;TYPE=github:https://github.com/hritikeshpandey18-sketch', 'X-SOCIALPROFILE;TYPE=youtube:https://www.youtube.com/@HritikeSpeaks', 'END:VCARD'].join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' })); a.download = 'Hritikesh-Pandey.vcf';
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  });
-})();
-</script>
-<script>
-/* Middle sections: stagger, timeline progress, skill spotlight */
-(function () {
-  ['.tiles', '.sks', '.cbadges', '.xp'].forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (g) {
-      [].slice.call(g.querySelectorAll(':scope > .reveal')).forEach(function (el, i) { el.style.setProperty('--i', i % 6); });
-    });
-  });
-  var xp = document.getElementById('xp');
-  if (xp) {
-    var tick = function () {
-      var r = xp.getBoundingClientRect(), vh = innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.65 - r.top) / r.height));
-      xp.style.setProperty('--xp', p.toFixed(3));
-    };
-    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
-  }
-  document.querySelectorAll('.sk').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-    c.addEventListener('pointerleave', function () { c.style.setProperty('--mx', '-200px'); c.style.setProperty('--my', '-200px'); });
   });
 })();
 </script>
