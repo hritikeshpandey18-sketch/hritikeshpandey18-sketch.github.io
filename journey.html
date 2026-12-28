@@ -941,6 +941,30 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .mom img { transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .4s; filter: saturate(1.05) contrast(1.03); }
 .mom:hover img { transform: scale(1.05); }
 
+
+/* Footer v2 */
+footer { position: relative; padding-block: clamp(56px, 7vw, 84px) 30px; color: var(--muted); font-size: 0.92rem; background: linear-gradient(180deg, transparent, rgba(2, 4, 14, 0.75) 40%); }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(143, 208, 255, 0.35), rgba(255, 207, 90, 0.35), transparent); }
+.foot2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(26px, 4vw, 48px); }
+.f-brand .brand { margin-bottom: 14px; }
+.f-brand p { max-width: 34ch; color: var(--text); line-height: 1.6; }
+.f-social { display: flex; gap: 8px; margin-top: 18px; }
+.f-social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; border: 1px solid rgba(160, 190, 255, 0.16); background: rgba(14, 22, 50, 0.6); color: var(--text); transition: color .25s, border-color .25s, transform .25s, background .25s; }
+.f-social a:hover { color: var(--fg); border-color: rgba(143, 208, 255, 0.55); background: rgba(143, 208, 255, 0.08); transform: translateY(-2px); }
+.f-social .ic { width: 17px; height: 17px; }
+.foot2 h4 { margin: 4px 0 16px; font: 700 0.72rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+.foot2 ul:not(.f-social) { display: grid; gap: 10px; }
+.foot2 ul:not(.f-social) a { color: var(--text); text-decoration: none; transition: color .2s, padding .25s; }
+.foot2 ul:not(.f-social) a:hover { color: var(--fg); padding-left: 4px; }
+.foot2 small { font: 600 0.62rem var(--mono); letter-spacing: .06em; padding: 1px 5px; margin-left: 4px; border-radius: 4px; border: 1px solid rgba(160, 190, 255, 0.25); color: var(--muted); vertical-align: 2px; }
+.f-contact a { white-space: nowrap; }
+.f-contact span { color: var(--muted); }
+.foot-base2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-top: clamp(36px, 5vw, 52px); padding-top: 20px; border-top: 1px solid rgba(160, 190, 255, 0.1); font-size: 0.84rem; }
+.foot-base2 .made { color: var(--muted); }
+.f-top { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(160, 190, 255, 0.2); color: var(--text); text-decoration: none; transition: border-color .25s, color .25s; }
+.f-top:hover { color: var(--fg); border-color: rgba(143, 208, 255, 0.55); }
+@media (max-width: 900px) { .foot2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .f-brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .foot2 { grid-template-columns: 1fr; } }
 /* Black hole easter egg */
 #bh { position: fixed; inset: 0; z-index: 9999; pointer-events: none; width: 100%; height: 100%; }
 .bh-msg { position: fixed; left: 50%; top: calc(46% + min(25vh, 210px)); z-index: 10000; display: grid; justify-items: center; gap: 10px; transform: translate(-50%, 14px); text-align: center; font: 600 clamp(1.05rem, 2vw, 1.35rem) var(--display); color: #ffe9c9; letter-spacing: -0.01em; opacity: 0; pointer-events: none; transition: opacity .8s, transform .8s cubic-bezier(.2, .7, .2, 1); text-shadow: 0 0 24px rgba(255, 160, 60, 0.55); }
@@ -1096,29 +1120,41 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
+    <div class="foot2">
+      <div class="f-brand">
         <a class="brand" href="index.html"><i>HP</i><span>Hritikesh Pandey</span></a>
-        <p>Technology. Research. Creativity. Leadership. Exploring possibilities at the intersection of technology, data and human potential.</p>
+        <p>Developer and AI researcher from Mumbai, building software people actually use.</p>
+        <ul class="f-social" aria-label="Social profiles">
+          <li><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-gh"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/hritikeshpandey" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a></li>
+          <li><a href="https://www.instagram.com/always_hritikesh/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@HritikeSpeaks" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" data-mail target="_blank" rel="noopener" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a></li>
+        </ul>
       </div>
       <nav aria-label="Footer sections">
         <h4>Explore</h4>
-        <ul><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#research">Research</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#achievements">Achievements</a></li><li><a href="journey.html">Journey &amp; certificates</a></li><li><a href="#vision">Vision</a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF)</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF)</a></li></ul>
+        <ul><li><a href="index.html#about">About</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#research">Research</a></li><li><a href="index.html#education">Education</a></li><li><a href="index.html#achievements">Achievements</a></li></ul>
       </nav>
       <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" data-mail target="_blank" rel="noopener">Email</a></li>
-          <li><a href="https://wa.me/918850187299?text=Hi%20Hritikesh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp</a></li>
+        <h4>More</h4>
+        <ul><li><a href="journey.html">Journey &amp; certificates</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper <small>PDF</small></a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper <small>PDF</small></a></li><li><a href="index.html#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="f-contact">
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" data-mail target="_blank" rel="noopener">hritikeshpandey18@gmail.com</a></li>
           <li><a href="tel:+918850187299">+91 88501 87299</a></li>
-          <li><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/hritikeshpandey" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/always_hritikesh/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@HritikeSpeaks" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://wa.me/918850187299?text=Hi%20Hritikesh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">Message on WhatsApp</a></li>
+          <li><span>Mumbai, India</span></li>
         </ul>
       </div>
     </div>
-    <div class="foot-base"><span>© 2026 Hritikesh Pandey · Mumbai, India</span><span class="made">Designed and hand-coded with HTML, CSS and Canvas · <kbd class="bh-hint" title="Try it">Press Delete</kbd></span><a href="#jtop">Back to top ↑</a></div>
+    <div class="foot-base2">
+      <span>© 2026 Hritikesh Pandey. All rights reserved.</span>
+      <span class="made">Hand-coded with HTML, CSS &amp; Canvas · <kbd class="bh-hint" title="Try it">Press Delete</kbd></span>
+      <a class="f-top" href="#jtop">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 </div>

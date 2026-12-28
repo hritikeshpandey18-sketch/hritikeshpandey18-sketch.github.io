@@ -779,6 +779,83 @@ footer { padding-block: clamp(64px, 8vw, 96px) 36px; color: var(--muted); font-s
 .about2 .olist b { transition: color .3s; }
 .about2 .olist > li:hover b { color: var(--c); }
 
+
+/* Footer v2 */
+footer { position: relative; padding-block: clamp(56px, 7vw, 84px) 30px; color: var(--muted); font-size: 0.92rem; background: linear-gradient(180deg, transparent, rgba(2, 4, 14, 0.75) 40%); }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(143, 208, 255, 0.35), rgba(255, 207, 90, 0.35), transparent); }
+.foot2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(26px, 4vw, 48px); }
+.f-brand .brand { margin-bottom: 14px; }
+.f-brand p { max-width: 34ch; color: var(--text); line-height: 1.6; }
+.f-social { display: flex; gap: 8px; margin-top: 18px; }
+.f-social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; border: 1px solid rgba(160, 190, 255, 0.16); background: rgba(14, 22, 50, 0.6); color: var(--text); transition: color .25s, border-color .25s, transform .25s, background .25s; }
+.f-social a:hover { color: var(--fg); border-color: rgba(143, 208, 255, 0.55); background: rgba(143, 208, 255, 0.08); transform: translateY(-2px); }
+.f-social .ic { width: 17px; height: 17px; }
+.foot2 h4 { margin: 4px 0 16px; font: 700 0.72rem var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+.foot2 ul:not(.f-social) { display: grid; gap: 10px; }
+.foot2 ul:not(.f-social) a { color: var(--text); text-decoration: none; transition: color .2s, padding .25s; }
+.foot2 ul:not(.f-social) a:hover { color: var(--fg); padding-left: 4px; }
+.foot2 small { font: 600 0.62rem var(--mono); letter-spacing: .06em; padding: 1px 5px; margin-left: 4px; border-radius: 4px; border: 1px solid rgba(160, 190, 255, 0.25); color: var(--muted); vertical-align: 2px; }
+.f-contact a { white-space: nowrap; }
+.f-contact span { color: var(--muted); }
+.foot-base2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-top: clamp(36px, 5vw, 52px); padding-top: 20px; border-top: 1px solid rgba(160, 190, 255, 0.1); font-size: 0.84rem; }
+.foot-base2 .made { color: var(--muted); }
+.f-top { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(160, 190, 255, 0.2); color: var(--text); text-decoration: none; transition: border-color .25s, color .25s; }
+.f-top:hover { color: var(--fg); border-color: rgba(143, 208, 255, 0.55); }
+@media (max-width: 900px) { .foot2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .f-brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .foot2 { grid-template-columns: 1fr; } }
+
+/* Lists v2: refined, single accent per section, numbered strengths */
+.about2 .olist, .edu2 .olist { gap: 0; }
+.about2 .olist::before { background: linear-gradient(var(--c, var(--sun)), color-mix(in srgb, var(--c, var(--sun)) 25%, transparent) 75%, transparent); width: 1px; }
+.about2 .olist > li:nth-child(n) { --c: var(--sun); }
+.about2 .olist { counter-reset: str; }
+.about2 .olist b::before { counter-increment: str; content: counter(str, decimal-leading-zero); display: inline-block; min-width: 26px; font: 500 0.72rem var(--mono); color: var(--c); opacity: .8; vertical-align: 2px; }
+.about2 .olist span { padding-left: 26px; }
+.about2 .olist > li, .edu2 .olist > li { border-radius: 12px; border: 0; padding: 14px 14px 14px 16px; }
+.about2 .olist > li + li, .edu2 .olist > li + li { box-shadow: inset 0 1px 0 rgba(160, 190, 255, 0.07); }
+.about2 .olist > li::before, .edu2 .olist > li::before { width: 11px; height: 11px; background: var(--space, #050a1c); border: 2px solid var(--c, var(--accent)); box-shadow: 0 0 0 3px rgba(5, 10, 28, 0.9), 0 0 10px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent); }
+.about2 .olist > li:hover, .edu2 .olist > li:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--c, var(--accent)) 8%, transparent), transparent 70%); border-color: transparent; transform: translateX(4px); }
+.about2 .olist > li:hover::before, .edu2 .olist > li:hover::before { background: var(--c, var(--accent)); transform: scale(1.25); box-shadow: 0 0 0 3px rgba(5, 10, 28, 0.9), 0 0 18px 3px var(--c, var(--accent)); }
+.edu2 .olist .date { display: inline-block; justify-self: start; margin-top: 6px; padding: 2px 9px; border-radius: 6px; font-size: 0.76rem; background: rgba(160, 190, 255, 0.06); border: 1px solid rgba(160, 190, 255, 0.12); }
+.edu2 .grades { margin-top: 10px; }
+.edu2 .grades em { font-size: 0.74rem; padding: 3px 9px; }
+
+/* Experience timeline: glowing head at the end of the fill */
+.tl > li.tl-head { position: absolute; display: block; left: 147px; top: calc(8px + var(--prog) * (100% - 16px)); width: 12px; height: 12px; margin-top: -6px; padding: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--hc, #8fd0ff) 30%, transparent), 0 0 22px 6px var(--hc, #8fd0ff); opacity: 0; pointer-events: none; transition: top .12s linear, opacity .4s, box-shadow .4s; z-index: 2; }
+.tl > li.tl-head::before { display: none; }
+.tl.moving > li.tl-head { opacity: 1; }
+.tl > li:not(.lit):not(.tl-head)::before { border-color: rgba(140, 170, 255, 0.28); background: #070d22; }
+@media (max-width: 860px) { .tl > li.tl-head { left: 1px; } }
+
+/* Journey teaser v2 */
+.jteaser { grid-template-columns: 220px 1fr; border-color: rgba(255, 207, 90, 0.2); background: radial-gradient(90% 120% at 0% 50%, rgba(255, 190, 90, 0.08), transparent 60%), linear-gradient(180deg, rgba(14, 22, 50, 0.7), rgba(6, 10, 26, 0.7)); }
+.jt-orbit { width: 220px; }
+.jt-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 220, 160, 0.16); animation: jtspin calc(var(--t) * 1s) linear infinite; }
+.jt-ring.r1 { inset: 58px; --t: 9; } .jt-ring.r2 { inset: 30px; --t: 16; } .jt-ring.r3 { inset: 2px; --t: 26; }
+.jt-ring .globe { position: absolute; top: 0; left: 50%; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); animation: jtspin calc(var(--t) * 1s) linear infinite reverse; }
+.jt-ring.r1 .globe { --s: 16px; } .jt-ring.r2 .globe { --s: 20px; } .jt-ring.r3 .globe { --s: 30px; }
+.jt-orbit .globe.jt-sun { position: absolute; left: 50%; top: 50%; --s: 52px; margin: -26px 0 0 -26px; box-shadow: 0 0 40px rgba(255, 180, 70, 0.75), 0 0 90px rgba(255, 150, 50, 0.35); }
+.jt-stats { gap: 0; }
+.jt-stats span { padding: 0 22px; }
+.jt-stats span:first-child { padding-left: 0; }
+.jt-stats span + span { border-left: 1px solid rgba(255, 220, 160, 0.18); }
+.jt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.jt-sub { font-weight: 700; color: #ffcf5a; font-size: 0.92rem; }
+@media (max-width: 700px) { .jt-orbit { width: 160px; } .jt-ring.r1 { inset: 42px; } .jt-ring.r2 { inset: 22px; } .jt-orbit .globe.jt-sun { --s: 40px; margin: -20px 0 0 -20px; } }
+
+/* Find me online v2 */
+.online2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.online2 a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(160, 190, 255, 0.12); background: rgba(10, 16, 38, 0.5); color: var(--fg); text-decoration: none; transition: border-color .25s, background .25s, transform .25s; }
+.online2 a:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 6%, rgba(10, 16, 38, 0.6)); transform: translateY(-2px); }
+.oi { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
+.oi .ic { width: 18px; height: 18px; }
+.ot { display: grid; min-width: 0; flex: 1; }
+.ot b { font-size: 0.9rem; }
+.ot small { font-size: 0.76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oa { color: var(--muted); font-size: 0.9rem; transition: transform .25s, color .25s; }
+.online2 a:hover .oa { color: var(--c); transform: translate(2px, -2px); }
+.pubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 520px) { .online2, .pubs { grid-template-columns: 1fr; } }
 /* Certificates wall */
 .cfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 3vw, 28px); }
 .cfilter button { font: 700 0.88rem var(--body); color: var(--muted); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-hi); background: rgba(160, 178, 255, 0.05); cursor: pointer; transition: color .2s, background .2s, transform .2s; }
@@ -1186,6 +1263,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
             <p>Ran online exam centres for government and bank recruitment tests: set up the servers, fixed tech issues and managed candidates.</p>
           </div>
         </li>
+        <li class="tl-head" aria-hidden="true"></li>
       </ol>
     </div>
   </section>
@@ -1498,13 +1576,13 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <section class="sec" id="journey" style="--c: #ffcf5a">
     <div class="wrap">
       <a class="jteaser reveal" href="journey.html">
-        <span class="jt-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+        <span class="jt-orbit" aria-hidden="true"><span class="jt-ring r3"><span class="globe" data-g="saturn"></span></span><span class="jt-ring r2"><span class="globe" data-g="mars"></span></span><span class="jt-ring r1"><span class="globe" data-g="earth"></span></span><span class="globe jt-sun" data-g="sun"></span></span>
         <span class="jt-text">
           <span class="eyebrow"><span class="globe" data-g="sun"></span>My journey</span>
           <strong>Certificates, photos and the story behind the work</strong>
           <span class="jt-p">A separate page with 30 certificates (ISRO's IIRS, NPTEL from IIT Madras, the Ministry of Parliamentary Affairs, DLLE), two years of extension work, and photos from stage and campus.</span>
-          <span class="jt-stats"><span><b>30</b>certificates</span><span><b>2</b>years of DLLE</span><span><b>16</b>photos</span></span>
-          <span class="btn btn-primary jt-go">Open my journey <span aria-hidden="true">→</span></span>
+          <span class="jt-stats"><span><b>30</b>certificates</span><span><b>3</b>ISRO courses</span><span><b>2</b>years of DLLE</span><span><b>16</b>photos</span></span>
+          <span class="jt-actions"><span class="btn btn-primary jt-go">Open my journey <span aria-hidden="true">→</span></span><span class="jt-sub">ISRO · NPTEL · Govt. of India</span></span>
         </span>
       </a>
     </div>
@@ -1535,15 +1613,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
             <div class="line"><span class="ico"><svg class="ic"><use href="#i-pin"/></svg></span><div><small>Location</small><span class="val">Mumbai, Maharashtra, India</span></div></div>
           </div>
           <p class="side-h" style="margin-top:22px">Find me online</p>
-          <ul class="online">
-            <li><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener" style="--c:#e6edf3"><svg class="ic"><use href="#i-gh"/></svg><span><b>GitHub</b><small>@hritikeshpandey18-sketch</small></span></a></li>
-            <li><a href="https://www.linkedin.com/in/hritikeshpandey" target="_blank" rel="noopener" style="--c:#4aa3ff"><svg class="ic"><use href="#i-in"/></svg><span><b>LinkedIn</b><small>in/hritikeshpandey</small></span></a></li>
-            <li><a href="https://www.instagram.com/always_hritikesh/" target="_blank" rel="noopener" style="--c:#ff7ab6"><svg class="ic"><use href="#i-ig"/></svg><span><b>Instagram</b><small>@always_hritikesh</small></span></a></li>
-            <li><a href="https://www.youtube.com/@HritikeSpeaks" target="_blank" rel="noopener" style="--c:#ff5f5f"><svg class="ic"><use href="#i-yt"/></svg><span><b>YouTube</b><small>@HritikeSpeaks</small></span></a></li>
-            <li><a href="https://wa.me/918850187299?text=Hi%20Hritikesh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" style="--c:#4fe08a"><svg class="ic"><use href="#i-chat"/></svg><span><b>WhatsApp</b><small>+91 88501 87299</small></span></a></li>
-            <li><a href="https://ijnrd.org/viewpaperforall.php?paper=IJNRD2611166" target="_blank" rel="noopener" style="--c:#4fd6d0"><svg class="ic"><use href="#i-flask"/></svg><span><b>Research · IJNRD</b><small>Coral reef AI, 2026</small></span></a></li>
-            <li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener" style="--c:#e9c47c"><svg class="ic"><use href="#i-flask"/></svg><span><b>Research · IJRAR</b><small>Crop yield ML</small></span></a></li>
-          </ul>
+          <ul class="online2"><li><a href="https://www.linkedin.com/in/hritikeshpandey" target="_blank" rel="noopener" style="--c:#4aa3ff"><span class="oi"><svg class="ic"><use href="#i-in"/></svg></span><span class="ot"><b>LinkedIn</b><small>in/hritikeshpandey</small></span><span class="oa" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener" style="--c:#e6edf3"><span class="oi"><svg class="ic"><use href="#i-gh"/></svg></span><span class="ot"><b>GitHub</b><small>@hritikeshpandey18-sketch</small></span><span class="oa" aria-hidden="true">↗</span></a></li><li><a href="https://www.instagram.com/always_hritikesh/" target="_blank" rel="noopener" style="--c:#ff7ab6"><span class="oi"><svg class="ic"><use href="#i-ig"/></svg></span><span class="ot"><b>Instagram</b><small>@always_hritikesh</small></span><span class="oa" aria-hidden="true">↗</span></a></li><li><a href="https://www.youtube.com/@HritikeSpeaks" target="_blank" rel="noopener" style="--c:#ff5f5f"><span class="oi"><svg class="ic"><use href="#i-yt"/></svg></span><span class="ot"><b>YouTube</b><small>@HritikeSpeaks</small></span><span class="oa" aria-hidden="true">↗</span></a></li><li><a href="https://wa.me/918850187299?text=Hi%20Hritikesh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" style="--c:#4fe08a"><span class="oi"><svg class="ic"><use href="#i-chat"/></svg></span><span class="ot"><b>WhatsApp</b><small>+91 88501 87299</small></span><span class="oa" aria-hidden="true">↗</span></a></li><li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" target="_blank" rel="noopener" style="--c:#ffcf5a" data-mail><span class="oi"><svg class="ic"><use href="#i-mail"/></svg></span><span class="ot"><b>Email</b><small>hritikeshpandey18@gmail.com</small></span><span class="oa" aria-hidden="true">↗</span></a></li></ul>
+          <p class="side-h" style="margin-top:22px">Publications</p>
+          <ul class="online2 pubs"><li><a href="https://ijnrd.org/viewpaperforall.php?paper=IJNRD2611166" target="_blank" rel="noopener" style="--c:#4fd6d0"><span class="oi"><svg class="ic"><use href="#i-flask"/></svg></span><span class="ot"><b>Coral reef AI</b><small>IJNRD · 2026</small></span><span class="oa" aria-hidden="true">↗</span></a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener" style="--c:#e9c47c"><span class="oi"><svg class="ic"><use href="#i-flask"/></svg></span><span class="ot"><b>Crop yield ML</b><small>IJRAR</small></span><span class="oa" aria-hidden="true">↗</span></a></li></ul>
           <button class="btn btn-ghost btn-sm vcard" type="button" id="vcard"><svg class="ic"><use href="#i-users"/></svg>Save my contact card</button>
         </div>
         <form class="card form form-panel reveal" id="contact-form" novalidate>
@@ -1564,29 +1636,41 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
+    <div class="foot2">
+      <div class="f-brand">
         <a class="brand" href="#top"><i>HP</i><span>Hritikesh Pandey</span></a>
-        <p>Technology. Research. Creativity. Leadership. Exploring possibilities at the intersection of technology, data and human potential.</p>
+        <p>Developer and AI researcher from Mumbai, building software people actually use.</p>
+        <ul class="f-social" aria-label="Social profiles">
+          <li><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-gh"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/hritikeshpandey" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a></li>
+          <li><a href="https://www.instagram.com/always_hritikesh/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@HritikeSpeaks" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" data-mail target="_blank" rel="noopener" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a></li>
+        </ul>
       </div>
       <nav aria-label="Footer sections">
         <h4>Explore</h4>
-        <ul><li><a href="#experience">Experience</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#achievements">Achievements</a></li><li><a href="journey.html">Journey &amp; certificates</a></li><li><a href="#vision">Vision</a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper (PDF)</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper (PDF)</a></li></ul>
+        <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#achievements">Achievements</a></li></ul>
       </nav>
       <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" data-mail target="_blank" rel="noopener">Email</a></li>
-          <li><a href="https://wa.me/918850187299?text=Hi%20Hritikesh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp</a></li>
+        <h4>More</h4>
+        <ul><li><a href="journey.html">Journey &amp; certificates</a></li><li><a href="https://ijnrd.org/papers/IJNRD2611166.pdf" target="_blank" rel="noopener">Coral reef paper <small>PDF</small></a></li><li><a href="https://www.ijrar.org/papers/IJRAR1ENP023.pdf" target="_blank" rel="noopener">Crop yield paper <small>PDF</small></a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="f-contact">
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hritikeshpandey18@gmail.com" data-mail target="_blank" rel="noopener">hritikeshpandey18@gmail.com</a></li>
           <li><a href="tel:+918850187299">+91 88501 87299</a></li>
-          <li><a href="https://github.com/hritikeshpandey18-sketch" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/hritikeshpandey" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/always_hritikesh/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@HritikeSpeaks" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://wa.me/918850187299?text=Hi%20Hritikesh%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">Message on WhatsApp</a></li>
+          <li><span>Mumbai, India</span></li>
         </ul>
       </div>
     </div>
-    <div class="foot-base"><span>© 2026 Hritikesh Pandey · Mumbai, India</span><span class="made">Designed and hand-coded with HTML, CSS and Canvas · <kbd class="bh-hint" title="Try it">Press Delete</kbd></span><a href="#top">Back to top ↑</a></div>
+    <div class="foot-base2">
+      <span>© 2026 Hritikesh Pandey. All rights reserved.</span>
+      <span class="made">Hand-coded with HTML, CSS &amp; Canvas · <kbd class="bh-hint" title="Try it">Press Delete</kbd></span>
+      <a class="f-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
 </footer>
 </div>
@@ -1946,7 +2030,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     var r = tl.getBoundingClientRect();
     var pr = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / r.height));
     tl.style.setProperty('--prog', pr.toFixed(3));
-    for (var li = tl.firstElementChild; li; li = li.nextElementSibling) li.classList.toggle('lit', li.offsetTop + 12 <= pr * r.height + 1);
+    for (var li = tl.firstElementChild; li; li = li.nextElementSibling) if (li.className !== 'tl-head') li.classList.toggle('lit', li.offsetTop + 12 <= pr * r.height + 1);
+    tl.classList.toggle('moving', pr > 0.003 && pr < 0.997);
+    var HC = ['#5aa5ff', '#4fd6d0', '#7ee2a8', '#ffcf5a', '#ff8fb1', '#b9a6ff']; tl.style.setProperty('--hc', HC[Math.min(5, Math.floor(pr * 6))]);
     if (reduced) { warp = 0; warpT = 0; drawStars(0, 0); }
   }
   addEventListener('scroll', onScroll, { passive: true });
