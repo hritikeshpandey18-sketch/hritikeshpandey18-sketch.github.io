@@ -744,6 +744,51 @@ footer { padding-block: clamp(64px, 8vw, 96px) 36px; color: var(--muted); font-s
 @keyframes orgs { to { transform: translateX(-100%); } }
 @media (max-width: 700px) { .orgs { grid-template-columns: 1fr; gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .orgs-track { animation: none; } }
+
+/* Education v3 */
+.edu3 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 60px); align-items: start; }
+.dgs { display: grid; gap: 14px; }
+.dg { position: relative; padding: 20px 22px; border-radius: 20px; border: 1px solid rgba(160, 190, 255, 0.14); background: linear-gradient(180deg, rgba(14, 22, 50, 0.6), rgba(6, 10, 26, 0.6)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .4s cubic-bezier(.2, .7, .2, 1), border-color .3s; }
+.dg::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); box-shadow: 0 0 14px var(--c); }
+.dg:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.dg-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font: 500 0.72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.dg-level { color: var(--c); }
+.dg-years { color: var(--muted); }
+.dg-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.dg h3 { font: 600 1.12rem/1.3 var(--display); letter-spacing: -0.015em; color: var(--fg); }
+.dg p { font-size: 0.9rem; color: var(--muted); margin-top: 3px; }
+.dg-status { display: inline-block; margin-top: 8px; font: 700 0.7rem var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--c); padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.dg-score { text-align: right; flex: none; }
+.dg-score b { display: block; font: 600 clamp(1.9rem, 3vw, 2.4rem)/1 var(--display); letter-spacing: -0.04em; background: linear-gradient(180deg, #fff 30%, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dg-score small { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.sems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(160, 190, 255, 0.1); }
+.sem { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; font-size: 0.8rem; }
+.sem span { color: var(--muted); }
+.sem b { font: 700 0.8rem var(--body); color: var(--fg); }
+.sem i { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: rgba(160, 190, 255, 0.12); position: relative; overflow: hidden; }
+.sem i::after { content: ""; position: absolute; inset: 0; width: calc(var(--w) * 100%); border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, transparent), var(--c)); transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) .2s; }
+.dg.in .sem i::after, html:not(.anim) .sem i::after { transform: scaleX(1); }
+.sem.pending b { color: var(--muted); font-weight: 600; font-style: italic; }
+.ces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ce { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; border: 1px solid rgba(160, 190, 255, 0.12); background: rgba(10, 16, 38, 0.5); transition: border-color .3s, transform .35s, background .3s; }
+.ce:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 45%, transparent); background: rgba(14, 22, 50, 0.7); }
+.ce-badge { flex: none; display: grid; place-items: center; min-width: 46px; height: 30px; padding: 0 6px; border-radius: 9px; font: 800 0.66rem var(--body); letter-spacing: .06em; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.ce b { display: block; font: 600 0.9rem/1.3 var(--display); color: var(--fg); }
+.ce span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+.ces-more { display: inline-flex; gap: 8px; margin-top: 16px; font-weight: 700; color: #6fe0c8; text-decoration: none; }
+.ces-more:hover { text-decoration: underline; }
+@media (max-width: 900px) { .edu3 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .ces { grid-template-columns: 1fr; } .sems { grid-template-columns: 1fr; } .dg-main { flex-direction: column; } .dg-score { text-align: left; } }
+
+/* About: strengths as a tidy card grid */
+.about2 .olist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-left: 0; }
+.about2 .olist::before { display: none; }
+.about2 .olist > li { align-content: start; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(160, 190, 255, 0.12); background: rgba(10, 16, 38, 0.5); transition: transform .35s, border-color .3s; }
+.about2 .olist > li::before { left: auto; right: 14px; top: 16px; width: 8px; height: 8px; }
+.about2 .olist > li:hover { transform: translateY(-3px); border-color: rgba(255, 190, 90, 0.4); }
+.about2 .olist b { font-size: 0.96rem; padding-right: 16px; }
+.about2 .olist span { font-size: 0.86rem; }
+@media (max-width: 520px) { .about2 .olist { grid-template-columns: 1fr; } }
 /* Certificates wall */
 .cfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 3vw, 28px); }
 .cfilter button { font: 700 0.88rem var(--body); color: var(--muted); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-hi); background: rgba(160, 178, 255, 0.05); cursor: pointer; transition: color .2s, background .2s, transform .2s; }
@@ -1377,27 +1422,57 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <section class="sec" id="education" style="--c: var(--p-edu)">
     <div class="wrap">
       <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="neptune"></span>Education</p><h2>Education &amp; certifications</h2></header>
-      <div class="edu2">
-        <div class="reveal">
-          <p class="side-h">Degrees</p>
-          <ul class="olist">
-            <li><b>Master of Science in Information Technology</b><span>Thakur College of Science and Commerce, Mumbai</span><span class="date">2025 – 2027 · Currently pursuing Part II</span><span class="grades"><em>Sem I · SGPA 7.73 (A)</em><em>Sem II · SGPA 8.73 (A+)</em></span></li>
-            <li><b>Bachelor of Science in Information Technology</b><span>Thakur College of Science and Commerce, Mumbai</span><span class="date">2022 – 2025 · Completed</span><span class="grades"><em>CGPA 7.60</em><em>Sem VI · SGPI 8.80</em></span></li>
-            <li><b>Higher Secondary &amp; Secondary School</b><span>Thakur College of Science and Commerce · Dr. H.B. Mishra English High School</span><span class="date">2019 – 2021</span></li>
-          </ul>
+      <div class="edu3">
+        <div>
+          <p class="side-h reveal">Academic journey</p>
+          <ol class="dgs">
+          <li class="dg reveal" style="--c:#8fd0ff">
+            <div class="dg-top"><span class="dg-level">Postgraduate</span><span class="dg-years">2025 – 2027</span></div>
+            <div class="dg-main">
+              <div><h3>M.Sc. Information Technology</h3><p>Thakur College of Science and Commerce, Mumbai</p><span class="dg-status">Pursuing Part II</span></div>
+              <div class="dg-score"><b>8.73</b><small>Best SGPA</small></div>
+            </div>
+            <ul class="sems"><li class="sem"><span>Sem I</span><b>7.73 · A</b><i style="--w:0.773"></i></li><li class="sem"><span>Sem II</span><b>8.73 · A+</b><i style="--w:0.873"></i></li><li class="sem pending"><span>Sem III</span><b>Result awaited</b><i style="--w:0"></i></li></ul>
+          </li>
+          <li class="dg reveal" style="--c:#7ee2a8">
+            <div class="dg-top"><span class="dg-level">Undergraduate</span><span class="dg-years">2022 – 2025</span></div>
+            <div class="dg-main">
+              <div><h3>B.Sc. Information Technology</h3><p>Thakur College of Science and Commerce, Mumbai</p><span class="dg-status">Completed</span></div>
+              <div class="dg-score"><b>7.60</b><small>CGPA</small></div>
+            </div>
+            <ul class="sems"><li class="sem"><span>Sem VI</span><b>8.90</b><i style="--w:0.890"></i></li></ul>
+          </li>
+          <li class="dg reveal" style="--c:#ffcf5a">
+            <div class="dg-top"><span class="dg-level">Class XII · HSC</span><span class="dg-years">2021</span></div>
+            <div class="dg-main">
+              <div><h3>Higher Secondary Certificate</h3><p>Thakur College of Science and Commerce, Mumbai</p></div>
+              <div class="dg-score"><b>71%</b><small>Score</small></div>
+            </div>
+            
+          </li>
+          <li class="dg reveal" style="--c:#ff8fb1">
+            <div class="dg-top"><span class="dg-level">Class X · SSC</span><span class="dg-years">2019</span></div>
+            <div class="dg-main">
+              <div><h3>Secondary School Certificate</h3><p>Dr. H.B. Mishra English High School</p></div>
+              <div class="dg-score"><b>60%</b><small>Score</small></div>
+            </div>
+            
+          </li>
+          </ol>
         </div>
-        <div class="reveal" style="--c: #6fe0c8">
-          <p class="side-h">Learning &amp; certifications</p>
-          <ul class="olist">
-            <li><b>Python for Data Science · Elite (69%)</b><span>NPTEL · IIT Madras · Jul–Aug 2025</span></li>
-            <li><b>Geo-data Sharing &amp; Cyber Security · Merit, Grade A</b><span>IIRS, ISRO · Dec 2024</span></li>
-            <li><b>Geospatial Analysis with Google Earth Engine</b><span>IIRS, ISRO · Feb 2024</span></li>
-            <li><b>Deep Learning in Ecological Studies (workshop)</b><span>IIRS Outreach Programme, ISRO · Nov 2024</span></li>
-            <li><b>Data Science Foundations</b><span>Great Learning Academy</span></li>
-            <li><b>Power BI &amp; Business Intelligence</b><span>Training and value-added course</span></li>
-            <li><b>Extension work · DLLE Student Manager</b><span>University of Mumbai · 2023–24 and 2024–25</span></li>
-            <li><b>German Language, A1 (50 hours)</b><span>Thakur College value-added course</span></li>
+        <div>
+          <p class="side-h reveal" style="--c:#6fe0c8">Certifications &amp; courses</p>
+          <ul class="ces reveal">
+            <li class="ce" style="--c:#ffb547"><span class="ce-badge">NPTEL</span><div><b>Python for Data Science</b><span>NPTEL · IIT Madras · Elite · 2025</span></div></li>
+            <li class="ce" style="--c:#8fd0ff"><span class="ce-badge">ISRO</span><div><b>Geo-data Sharing &amp; Cyber Security</b><span>IIRS · ISRO · Merit, Grade A · 2024</span></div></li>
+            <li class="ce" style="--c:#8fd0ff"><span class="ce-badge">ISRO</span><div><b>Geospatial Analysis with Google Earth Engine</b><span>IIRS · ISRO · 2024</span></div></li>
+            <li class="ce" style="--c:#8fd0ff"><span class="ce-badge">ISRO</span><div><b>Deep Learning in Ecological Studies</b><span>IIRS Outreach · ISRO · Workshop · 2024</span></div></li>
+            <li class="ce" style="--c:#7ee2a8"><span class="ce-badge">DLLE</span><div><b>Extension Work · Student Manager</b><span>University of Mumbai · 2023–24 &amp; 2024–25</span></div></li>
+            <li class="ce" style="--c:#b9a6ff"><span class="ce-badge">GL</span><div><b>Data Science Foundations</b><span>Great Learning Academy · Online course</span></div></li>
+            <li class="ce" style="--c:#ffcf5a"><span class="ce-badge">BI</span><div><b>Power BI &amp; Business Intelligence</b><span>Value-added course · Training</span></div></li>
+            <li class="ce" style="--c:#ff8fb1"><span class="ce-badge">DE</span><div><b>German Language A1</b><span>Thakur College · 50 hours</span></div></li>
           </ul>
+          <a class="ces-more reveal" href="journey.html#certificates">See all 30 certificates <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
