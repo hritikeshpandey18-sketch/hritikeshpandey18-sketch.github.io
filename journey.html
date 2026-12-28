@@ -972,6 +972,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
 .bh-msg kbd { font: 700 0.78rem var(--mono); padding: 3px 9px; margin: 0 3px; border-radius: 7px; color: #1a0f05; background: linear-gradient(180deg, #ffe7c2, #ffb86b); box-shadow: 0 3px 0 #9a5a1c, 0 0 18px rgba(255, 170, 80, 0.6); }
 .bh-msg .bh-back { font: 700 0.85rem var(--body); color: #ffe9c9; background: rgba(255, 170, 80, 0.08); border: 1px solid rgba(255, 190, 110, 0.45); padding: 9px 18px; border-radius: 999px; cursor: pointer; transition: background .25s, transform .25s; }
 .bh-msg .bh-back:hover { background: rgba(255, 170, 80, 0.2); transform: translateY(-2px); }
+.bh-msg { top: auto; bottom: 6vh; }
 .bh-msg.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .bh-hint { font: 600 0.72rem var(--mono); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line-hi, rgba(160, 190, 255, 0.3)); color: var(--muted); cursor: help; }
 </style>
@@ -1260,24 +1261,25 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
 (function () {
   var page = document.querySelector('.page'), starsCv = document.getElementById('stars'); if (!page) return;
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var state = 'idle', cv, ctx, off, octx, glow, gctx, msg, W, H, D, cx, cy, RM, items = [], bg = [], bands = [], raf = 0;
-  var T_OPEN = reduced ? 300 : 900, T_EAT = reduced ? 700 : 3000, T_BACK = reduced ? 600 : 2100;
+  var state = 'idle', cv, ctx, off, octx, glow, gctx, msg, W, H, D, cx, cy, RM, items = [], parts = [], near = [], raf = 0, last = 0, spin = 0;
+  var TILT = -0.17, K = 0.27;
+  var T_OPEN = reduced ? 300 : 1300, T_EAT = reduced ? 700 : 3300, T_BACK = reduced ? 600 : 2300;
   var tOpen = 0, tEat = 0, tBack = 0, holdR = 0;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function eo(t) { return 1 - Math.pow(1 - t, 3); }
-  function eob(t) { var c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+  function eob(t) { var c = 1.25; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
   function sstep(a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
 
   function collect() {
     var out = [], A = innerWidth * innerHeight;
     (function walk(el) {
       for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
-        if (out.length > 110) return;
+        if (out.length > 120) return;
         var r = c.getBoundingClientRect();
         if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
         var cs = getComputedStyle(c); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
         var area = Math.min(r.width, innerWidth) * Math.min(r.height, innerHeight);
-        if (c.id !== 'system' && c.tagName !== 'svg' && area > A * 0.16 && c.children.length) walk(c);
+        if (c.id !== 'system' && c.tagName !== 'svg' && c.tagName !== 'CANVAS' && area > A * 0.14 && c.children.length) walk(c);
         else out.push(c);
       }
     })(page);
@@ -1286,33 +1288,47 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
       var r = el.getBoundingClientRect(), ox = r.left + r.width / 2 - cx, oy = r.top + r.height / 2 - cy, d = Math.hypot(ox, oy); dmax = Math.max(dmax, d);
       return { el: el, ox: ox, oy: oy, d: d, st: { t: el.style.transform, o: el.style.opacity, tr: el.style.transition, f: el.style.filter, w: el.style.willChange } };
     });
-    items.forEach(function (it) { it.delay = (it.d / dmax) * 0.42 + Math.random() * 0.06; it.turns = 2 + 1.6 * (1 - it.d / dmax); it.el.style.transition = 'none'; it.el.style.willChange = 'transform, opacity'; });
+    items.forEach(function (it) { it.delay = (it.d / dmax) * 0.4 + Math.random() * 0.07; it.turns = 1.6 + 1.5 * (1 - it.d / dmax); it.el.style.transition = 'none'; it.el.style.willChange = 'transform, opacity, filter'; });
   }
+  /* Each block spirals in along the disk: its orbit flattens into the disk plane, it stretches, heats up and vanishes at the horizon */
   function pose(P) {
+    var ct = Math.cos(TILT), st = Math.sin(TILT);
     for (var i = 0; i < items.length; i++) {
-      var it = items[i], q = clamp((P - it.delay) / 0.56), e = Math.pow(q, 2.1);
+      var it = items[i], q = clamp((P - it.delay) / 0.55), e = Math.pow(q, 2);
       if (q <= 0) { it.el.style.transform = it.st.t; it.el.style.opacity = it.st.o; it.el.style.filter = it.st.f; continue; }
-      var th = e * it.turns, k = 1 - e, c = Math.cos(th), s = Math.sin(th);
-      var nx = (it.ox * c - it.oy * s) * k, ny = (it.ox * s + it.oy * c) * k, phi = Math.atan2(ny, nx);
-      var sc = Math.max(0.015, 1 - e * 0.9), sp = 1 + 2.6 * e * e, sq = 1 / (1 + 1.8 * e);
-      it.el.style.transform = 'translate(' + (nx - it.ox).toFixed(1) + 'px,' + (ny - it.oy).toFixed(1) + 'px) rotate(' + phi.toFixed(3) + 'rad) scale(' + (sp * sc).toFixed(3) + ',' + (sq * sc).toFixed(3) + ') rotate(' + (-phi + th * 0.6).toFixed(3) + 'rad)';
-      it.el.style.opacity = (1 - sstep(0.72, 1, e)).toFixed(3);
-      it.el.style.filter = e > 0.25 ? 'brightness(' + (1 + e * 0.8).toFixed(2) + ') sepia(' + (e * 0.6).toFixed(2) + ')' : it.st.f;
+      var th = -e * it.turns * 6.2832 * 0.5, k = Math.pow(1 - e, 1.15), c = Math.cos(th), s = Math.sin(th);
+      var rx = (it.ox * c - it.oy * s) * k, ry = (it.ox * s + it.oy * c) * k;
+      var u = rx * ct + ry * st, v = -rx * st + ry * ct; v *= 1 - (1 - K) * sstep(0.1, 0.8, e);
+      var nx = u * ct - v * st, ny = u * st + v * ct, phi = Math.atan2(ny, nx) + Math.PI / 2;
+      var sc = Math.max(0.01, 1 - e * 0.93), sp = 1 + 3 * e * e, sq = 1 / (1 + 2.2 * e);
+      it.el.style.transform = 'translate(' + (nx - it.ox).toFixed(1) + 'px,' + (ny - it.oy).toFixed(1) + 'px) rotate(' + phi.toFixed(3) + 'rad) scale(' + (sq * sc).toFixed(3) + ',' + (sp * sc).toFixed(3) + ') rotate(' + (-phi).toFixed(3) + 'rad)';
+      it.el.style.opacity = (1 - sstep(0.7, 0.97, e)).toFixed(3);
+      it.el.style.filter = e > 0.2 ? 'brightness(' + (1 + e * 1.1).toFixed(2) + ') sepia(' + (e * 0.75).toFixed(2) + ') saturate(' + (1 + e).toFixed(2) + ') blur(' + (e * e * 1.6).toFixed(2) + 'px)' : it.st.f;
     }
-    if (starsCv) { starsCv.style.transform = 'rotate(' + (P * 140).toFixed(1) + 'deg) scale(' + (1 - P * 0.7).toFixed(3) + ')'; starsCv.style.opacity = (1 - P * 0.95).toFixed(3); }
+    if (starsCv) starsCv.style.transform = 'rotate(' + (P * 7).toFixed(2) + 'deg) scale(' + (1 + P * 0.14).toFixed(3) + ')';
   }
   function unpose() {
     items.forEach(function (it) { var s = it.el.style; s.transform = it.st.t; s.opacity = it.st.o; s.transition = it.st.tr; s.filter = it.st.f; s.willChange = it.st.w; });
-    items = []; if (starsCv) { starsCv.style.transform = ''; starsCv.style.opacity = ''; }
+    items = []; if (starsCv) starsCv.style.transform = '';
   }
 
   function setup() {
-    D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cx = W / 2; cy = H * 0.46; RM = Math.min(W, H) * 0.085;
+    D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cx = W / 2; cy = H * 0.45; RM = Math.min(W * 0.068, H * 0.1);
     cv = document.createElement('canvas'); cv.id = 'bh'; cv.width = W * D; cv.height = H * D; document.body.appendChild(cv); ctx = cv.getContext('2d');
     off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height; octx = off.getContext('2d'); octx.setTransform(D, 0, 0, D, 0, 0);
     glow = document.createElement('canvas'); glow.width = Math.ceil(cv.width / 6); glow.height = Math.ceil(cv.height / 6); gctx = glow.getContext('2d');
-    bg = []; for (var i = 0; i < 1500; i++) bg.push({ x: Math.random() * W * 1.4 - W * 0.2, y: Math.random() * H, b: Math.pow(Math.random(), 3) * 0.9 + 0.1, c: Math.random() < 0.15 ? '255,220,190' : Math.random() < 0.3 ? '200,215,255' : '255,255,255' });
-    bands = []; for (var k = 0; k < 64; k++) { var f = k / 63; bands.push({ f: f, dash: [8 + Math.random() * 60, 4 + Math.random() * 30], off: Math.random() * 500, w: 0.5 + Math.random() }); }
+    /* accretion-disk streaks: hot white-gold near the horizon, orange in the middle, cold blue-grey dust outside */
+    parts = []; var N = W * H > 1.1e6 ? 1900 : 1200;
+    for (var i = 0; i < N; i++) {
+      var f = Math.pow(Math.random(), 1.3), r = 2.25 + 5.4 * f, hot = Math.pow(1 - f, 1.7), col, rnd = Math.random();
+      if (hot > 0.62) col = rnd < 0.5 ? '255,247,232' : '255,226,180';
+      else if (f < 0.62) col = rnd < 0.7 ? '255,' + (150 + rnd * 80 | 0) + ',' + (60 + rnd * 70 | 0) : '255,236,205';
+      else col = rnd < 0.5 ? '150,178,220' : rnd < 0.8 ? '110,135,180' : '255,170,110';
+      parts.push({ r: r, a: Math.random() * 6.2832, len: 0.12 + Math.random() * (0.35 + f * 0.5), w: 0.35 + Math.random() * 1.5 * (0.4 + hot), c: col,
+        al: (0.1 + 0.7 * hot) * (0.45 + Math.random() * 0.55) + 0.06, sp: 1.25 * Math.pow(2.25 / r, 1.5) * (0.85 + Math.random() * 0.3) });
+    }
+    /* background stars that get lensed around the shadow */
+    near = []; for (var j = 0; j < 700; j++) { var rr = Math.sqrt(Math.random()) * Math.min(W, H) * 0.55, aa = Math.random() * 6.2832; near.push({ x: Math.cos(aa) * rr, y: Math.sin(aa) * rr, b: Math.pow(Math.random(), 2.5) * 0.9 + 0.1, c: Math.random() < 0.25 ? '255,225,195' : '205,222,255' }); }
     msg = document.createElement('div'); msg.className = 'bh-msg';
     msg.innerHTML = 'Everything fell into the black hole.<small>Press <kbd>Space</kbd> to bring it back</small><button type="button" class="bh-back">Bring it back</button>';
     document.body.appendChild(msg); msg.querySelector('.bh-back').addEventListener('click', back);
@@ -1320,87 +1336,106 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
   }
   function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); document.documentElement.style.overflow = ''; state = 'idle'; }
 
-  function lensedStars(g, R, t, a) {
+  function lensedStars(g, R, a) {
     if (a <= 0) return;
-    var E = R * 1.75, drift = t * 0.012;
-    for (var i = 0; i < bg.length; i++) {
-      var s = bg[i], x = ((s.x - drift) % (W * 1.4) + W * 1.4) % (W * 1.4) - W * 0.2, dx = x - cx, dy = s.y - cy, b = Math.hypot(dx, dy) || 0.01, ux = dx / b, uy = dy / b;
+    var E = R * 1.6, fadeA = R * 2.6, fadeB = R * 6.5;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < near.length; i++) {
+      var s = near[i], b = Math.hypot(s.x, s.y) || 0.01, ux = s.x / b, uy = s.y / b, fade = 1 - sstep(fadeA, fadeB, b);
+      if (fade <= 0) continue;
       var root = Math.sqrt(b * b + 4 * E * E), tp = (b + root) / 2, tm = (b - root) / 2;
-      var mp = Math.min(6, Math.abs((tp / b) * (0.5 + b / (2 * root)))), mm = Math.min(4, Math.abs((tm / b) * (0.5 - b / (2 * root))));
-      if (tp > R * 1.02) dot(g, cx + ux * tp, cy + uy * tp, ux, uy, s, mp, a);
-      if (-tm > R * 1.02 && mm > 0.05) dot(g, cx + ux * tm, cy + uy * tm, ux, uy, s, mm, a);
+      var mp = Math.min(5, Math.abs((tp / b) * (0.5 + b / (2 * root)))), mm = Math.min(3, Math.abs((tm / b) * (0.5 - b / (2 * root))));
+      if (tp > R * 1.04) arcDot(g, ux * tp, uy * tp, ux, uy, s, mp, a * fade);
+      if (-tm > R * 1.04 && mm > 0.05) arcDot(g, ux * tm, uy * tm, ux, uy, s, mm, a * fade);
     }
+    g.restore();
   }
-  function dot(g, x, y, ux, uy, s, m, a) {
-    var al = Math.min(1, s.b * (0.35 + m * 0.5)) * a, len = Math.min(18, 0.8 + m * 1.6);
-    g.strokeStyle = 'rgba(' + s.c + ',' + al.toFixed(3) + ')'; g.lineWidth = s.b > 0.6 ? 1.4 : 0.9;
-    g.beginPath(); g.moveTo(x + uy * len / 2, y - ux * len / 2); g.lineTo(x - uy * len / 2 + 0.01, y + ux * len / 2); g.stroke();
+  function arcDot(g, x, y, ux, uy, s, m, a) {
+    var al = Math.min(1, s.b * (0.3 + m * 0.45)) * a, len = Math.min(16, 0.6 + m * 1.7);
+    g.strokeStyle = 'rgba(' + s.c + ',' + al.toFixed(3) + ')'; g.lineWidth = s.b > 0.6 ? 1.3 : 0.8;
+    g.beginPath(); g.moveTo(cx + x + uy * len / 2, cy + y - ux * len / 2); g.lineTo(cx + x - uy * len / 2 + 0.01, cy + y + ux * len / 2); g.stroke();
   }
-  function disk(g, R, t, half, a) {
-    g.save(); g.translate(cx, cy); g.rotate(-0.05); g.globalCompositeOperation = 'lighter'; g.lineCap = 'butt';
-    var a0 = half === 'back' ? Math.PI : 0, a1 = half === 'back' ? Math.PI * 2 : Math.PI;
-    for (var k = 0; k < bands.length; k++) {
-      var B = bands[k], rr = R * (1.5 + 4.6 * Math.pow(B.f, 1.25)), ry = rr * 0.085, hot = Math.pow(1 - B.f, 1.6), al = (0.025 + 0.3 * hot) * a;
-      var gr = g.createLinearGradient(-rr, 0, rr, 0);
-      gr.addColorStop(0, 'rgba(255,248,235,' + Math.min(1, al * 1.7).toFixed(3) + ')'); gr.addColorStop(0.45, 'rgba(255,196,128,' + al.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(190,80,35,' + (al * 0.3).toFixed(3) + ')');
-      g.strokeStyle = gr; g.lineWidth = R * 0.05 * (0.5 + hot) * B.w;
-      g.setLineDash([]); g.globalAlpha = 0.35; g.beginPath(); g.ellipse(0, 0, rr, ry, 0, a0, a1); g.stroke();
-      g.setLineDash([B.dash[0] * R / 40, B.dash[1] * R / 40]); g.lineDashOffset = B.off - t * 0.0035 * Math.pow(R * 1.5 / rr, 1.5) * R;
-      g.globalAlpha = 1; g.beginPath(); g.ellipse(0, 0, rr, ry, 0, a0, a1); g.stroke();
+  function diskGlow(g, R, half, a) {
+    g.save(); g.translate(cx, cy); g.rotate(TILT); g.beginPath();
+    if (half === 'back') g.rect(-W, -H, W * 2, H); else g.rect(-W, 0, W * 2, H);
+    g.clip(); g.scale(1, K); g.globalCompositeOperation = 'lighter';
+    var gr = g.createRadialGradient(0, 0, R * 2.1, 0, 0, R * 7.8);
+    gr.addColorStop(0, 'rgba(255,236,200,' + (0.5 * a).toFixed(3) + ')'); gr.addColorStop(0.18, 'rgba(255,170,90,' + (0.3 * a).toFixed(3) + ')');
+    gr.addColorStop(0.5, 'rgba(200,110,70,' + (0.1 * a).toFixed(3) + ')'); gr.addColorStop(0.8, 'rgba(110,140,190,' + (0.05 * a).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(90,120,170,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R * 7.8, 0, 6.2832); g.arc(0, 0, R * 2.1, 0, 6.2832, true); g.fill();
+    g.restore();
+  }
+  function streaks(g, R, half, a) {
+    g.save(); g.translate(cx, cy); g.rotate(TILT); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], mid = p.a + p.len / 2, sn = Math.sin(mid);
+      if ((half === 'back') !== (sn < 0)) continue;
+      var dop = 1 + 0.6 * Math.cos(mid), al = Math.min(1, p.al * dop * a);
+      if (al < 0.01) continue;
+      g.strokeStyle = 'rgba(' + p.c + ',' + al.toFixed(3) + ')'; g.lineWidth = p.w * R / 46;
+      g.beginPath(); g.ellipse(0, 0, p.r * R, p.r * R * K, 0, p.a, p.a + p.len); g.stroke();
     }
-    g.restore(); g.setLineDash([]); g.globalAlpha = 1;
+    g.restore();
   }
-  function halo(g, R, t, a) {
-    g.save(); g.translate(cx, cy); g.globalCompositeOperation = 'lighter';
-    for (var k = 0; k < 26; k++) {
-      var f = k / 25, rr = R * (1.08 + 0.95 * f), al = (0.42 * Math.pow(1 - f, 2) + 0.015) * a;
+  /* Light from the far side of the disk, bent over the top and under the bottom of the shadow (the Interstellar look) */
+  function halo(g, R, a) {
+    g.save(); g.translate(cx, cy); g.rotate(TILT); g.globalCompositeOperation = 'lighter';
+    for (var k = 0; k < 36; k++) {
+      var f = k / 35, rr = R * (1.07 + 1.15 * f), al = (0.36 * Math.pow(1 - f, 1.8) + 0.014) * a;
       var gr = g.createLinearGradient(-rr, 0, rr, 0);
-      gr.addColorStop(0, 'rgba(255,240,215,' + Math.min(1, al * 1.5).toFixed(3) + ')'); gr.addColorStop(0.5, 'rgba(255,185,110,' + al.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(200,90,40,' + (al * 0.35).toFixed(3) + ')');
-      g.strokeStyle = gr; g.lineWidth = R * 0.05;
-      g.beginPath(); g.ellipse(0, -R * 0.02, rr, rr * 0.96, 0, Math.PI, Math.PI * 2); g.stroke();
-      if (k < 12) { g.lineWidth = R * 0.03; g.globalAlpha = 0.45; g.beginPath(); g.ellipse(0, R * 0.02, rr * 0.98, rr * 0.9, 0, 0, Math.PI); g.stroke(); g.globalAlpha = 1; }
+      gr.addColorStop(0, 'rgba(255,244,225,0)'); gr.addColorStop(0.22, 'rgba(255,244,225,' + Math.min(1, al * 1.6).toFixed(3) + ')'); gr.addColorStop(0.5, 'rgba(255,200,135,' + al.toFixed(3) + ')');
+      gr.addColorStop(0.78, 'rgba(215,120,65,' + (al * 0.6).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(210,110,60,0)');
+      g.strokeStyle = gr; g.lineWidth = R * 0.065;
+      g.beginPath(); g.ellipse(0, -R * 0.03, rr, rr * 0.97, 0, Math.PI, Math.PI * 2); g.stroke();
+      if (k < 18) { g.globalAlpha = 0.55; g.lineWidth = R * 0.028; g.beginPath(); g.ellipse(0, R * 0.03, rr * 0.97, rr * 0.9, 0, 0, Math.PI); g.stroke(); g.globalAlpha = 1; }
     }
     g.restore();
   }
   function render(now) {
-    var t = now, g = octx, R = 0, bgA = 0, starA = 0, flash = 0, wave = -1;
+    var g = octx, R = 0, flash = 0, wave = -1, dt = Math.min(0.05, (now - (last || now)) / 1000), dark = 0, starA = 1; last = now;
     if (state === 'opening' || state === 'eating' || state === 'gone') {
       var o = clamp((now - tOpen) / T_OPEN); R = RM * eob(o);
       var P = state === 'opening' ? 0 : clamp((now - tEat) / T_EAT); pose(P);
-      bgA = 0.12 * o + 0.88 * sstep(0.55, 1, P); starA = sstep(0.45, 1, P);
+      spin = 0.35 + 0.65 * o + 0.6 * sstep(0, 0.6, P) * (1 - sstep(0.8, 1, P)); dark = 0.25 * o + 0.3 * sstep(0.4, 1, P); starA = o;
       if (state === 'eating' && P >= 1) { state = 'gone'; msg.classList.add('show'); }
       if (state === 'opening' && o >= 1) { state = 'eating'; tEat = now; }
       holdR = R;
     } else if (state === 'back') {
       var b = clamp((now - tBack) / T_BACK), P2 = 1 - eo(b);
-      pose(P2); R = holdR * (1 - sstep(0.35, 1, b)); bgA = Math.max(0, 1 - sstep(0.1, 0.9, b)); starA = 1 - sstep(0, 0.6, b);
-      flash = Math.max(0, 1 - b * 4); wave = b;
+      pose(P2); R = holdR * (1 - sstep(0.3, 1, b)); dark = 0.55 * (1 - sstep(0.1, 0.8, b)); starA = 1 - sstep(0.3, 1, b);
+      spin = 1.6 * (1 - b) + 0.3; flash = Math.max(0, 1 - b * 3.5); wave = b;
       if (b >= 1) { unpose(); teardown(); return; }
     }
+    for (var i = 0; i < parts.length; i++) parts[i].a -= parts[i].sp * spin * dt;
     g.clearRect(0, 0, W, H);
-    if (bgA > 0) { g.fillStyle = 'rgba(0,0,0,' + bgA.toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
-    var vg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,' + (0.5 * Math.min(1, R / RM)).toFixed(3) + ')'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    /* keep the page's own universe behind it: only a soft vignette and the dark funnel around the hole */
+    var vg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(2,4,12,0)'); vg.addColorStop(0.55, 'rgba(2,4,12,' + (dark * 0.35).toFixed(3) + ')'); vg.addColorStop(1, 'rgba(2,4,12,' + (dark * 1.1).toFixed(3) + ')');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
     if (R > 1) {
-      lensedStars(g, R, t, starA);
-      var amb = g.createRadialGradient(cx, cy, R, cx, cy, R * 7); amb.addColorStop(0, 'rgba(255,160,80,0.09)'); amb.addColorStop(1, 'rgba(255,120,50,0)'); g.fillStyle = amb; g.fillRect(0, 0, W, H);
-      disk(g, R, t, 'back', 1); halo(g, R, t, 1);
+      var fn = g.createRadialGradient(cx, cy, R, cx, cy, R * 3.8); fn.addColorStop(0, 'rgba(0,0,0,0.92)'); fn.addColorStop(0.45, 'rgba(0,0,0,0.5)'); fn.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = fn; g.fillRect(cx - R * 3.9, cy - R * 3.9, R * 7.8, R * 7.8);
+      lensedStars(g, R, starA);
+      diskGlow(g, R, 'back', 1); streaks(g, R, 'back', 1); halo(g, R, 1);
       g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fill();
-      g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,240,220,0.95)'; g.lineWidth = Math.max(1, R * 0.028); g.beginPath(); g.arc(cx, cy, R * 1.035, 0, 6.2832); g.stroke(); g.restore();
-      disk(g, R, t, 'front', 1);
+      g.save(); g.globalCompositeOperation = 'lighter';
+      g.strokeStyle = 'rgba(255,238,214,0.9)'; g.lineWidth = Math.max(1, R * 0.022); g.beginPath(); g.arc(cx, cy, R * 1.03, 0, 6.2832); g.stroke();
+      g.strokeStyle = 'rgba(255,200,140,0.25)'; g.lineWidth = Math.max(1, R * 0.06); g.beginPath(); g.arc(cx, cy, R * 1.07, 0, 6.2832); g.stroke();
+      g.restore();
+      diskGlow(g, R, 'front', 1); streaks(g, R, 'front', 1);
     }
     if (wave >= 0 && wave < 1) {
       var wr = Math.max(W, H) * eo(wave) * 1.1; g.save(); g.globalCompositeOperation = 'lighter';
-      g.strokeStyle = 'rgba(255,235,200,' + (0.7 * (1 - wave)).toFixed(3) + ')'; g.lineWidth = 3 + 40 * (1 - wave); g.beginPath(); g.arc(cx, cy, wr, 0, 6.2832); g.stroke(); g.restore();
+      g.strokeStyle = 'rgba(255,232,200,' + (0.65 * (1 - wave)).toFixed(3) + ')'; g.lineWidth = 3 + 46 * (1 - wave); g.beginPath(); g.ellipse(cx, cy, wr, wr * 0.75, TILT, 0, 6.2832); g.stroke(); g.restore();
     }
-    if (flash > 0) { var fg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.8); fg.addColorStop(0, 'rgba(255,255,255,' + flash.toFixed(3) + ')'); fg.addColorStop(0.5, 'rgba(255,225,180,' + (flash * 0.5).toFixed(3) + ')'); fg.addColorStop(1, 'rgba(255,210,160,0)'); g.fillStyle = fg; g.fillRect(0, 0, W, H); }
+    if (flash > 0) { var fg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.8); fg.addColorStop(0, 'rgba(255,255,255,' + flash.toFixed(3) + ')'); fg.addColorStop(0.5, 'rgba(255,225,180,' + (flash * 0.45).toFixed(3) + ')'); fg.addColorStop(1, 'rgba(255,200,150,0)'); g.fillStyle = fg; g.fillRect(0, 0, W, H); }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(off, 0, 0);
     gctx.clearRect(0, 0, glow.width, glow.height); gctx.drawImage(off, 0, 0, glow.width, glow.height);
-    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.42; ctx.imageSmoothingEnabled = true; ctx.drawImage(glow, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.55; ctx.imageSmoothingEnabled = true; ctx.drawImage(glow, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     raf = requestAnimationFrame(render);
   }
   function go() {
     if (state !== 'idle') return;
-    setup(); state = 'opening'; tOpen = performance.now();
+    setup(); state = 'opening'; tOpen = performance.now(); last = 0;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     collect(); raf = requestAnimationFrame(render);
   }
