@@ -2592,7 +2592,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   var state = 'idle', cv, ctx, off, octx, glow, gctx, msg, W, H, D, cx, cy, RM, items = [], parts = [], flares = [], near = [], texIn, texOut, raf = 0, last = 0, spin = 0, rotIn = 0, rotOut = 0, pulse = 0;
   var TILT = -0.12, K = 0.17, RIN = 2.15, ROUT = 7.8, bgc, bgA = 0, debris = [];
   var T_SPARK = reduced ? 200 : 1100, T_OPEN = reduced ? 300 : 1600, T_EAT = reduced ? 900 : 4400, T_BACK = reduced ? 600 : 2400;
-  var tSpark = 0, tOpen = 0, tEat = 0, tBack = 0, holdR = 0;
+  var tSpark = 0, tOpen = 0, tEat = 0, tBack = 0, holdR = 0, tSelf = 0, voidEl = null, fromVoid = false, T_SELF = reduced ? 500 : 2800;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function eo(t) { return 1 - Math.pow(1 - t, 3); }
   function eob(t) { var c = 1.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
@@ -2766,7 +2766,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     document.body.appendChild(msg); msg.querySelector('.bh-back').addEventListener('click', back);
     document.documentElement.style.overflow = 'hidden';
   }
-  function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); if (bgc) bgc.remove(); bgc = null; debris = []; texIn = texOut = null; document.documentElement.style.overflow = ''; state = 'idle'; }
+  function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); if (voidEl) voidEl.remove(); voidEl = null; fromVoid = false; if (bgc) bgc.remove(); bgc = null; debris = []; texIn = texOut = null; document.documentElement.style.overflow = ''; state = 'idle'; }
 
   /* ---------- drawing ---------- */
   function halfClip(g, half) { g.beginPath(); if (half === 'back') g.rect(-W * 2, -H * 2, W * 4, H * 2); else g.rect(-W * 2, 0, W * 4, H * 2); g.clip(); }
@@ -2893,13 +2893,22 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       if (state === 'eating' && P >= 1) { state = 'gone'; msg.classList.add('show'); }
       if (state === 'opening' && o >= 1) { state = 'eating'; tEat = now; }
       holdR = R;
+    } else if (state === 'selfeat' || state === 'void') {
+      /* second Delete: the black hole swallows itself and the sky, leaving nothing */
+      var z = state === 'void' ? 1 : clamp((now - tSelf) / T_SELF);
+      pose(1, false);
+      R = holdR * (1 + 0.14 * Math.sin(Math.PI * clamp(z / 0.22))) * (1 - sstep(0.22, 0.95, z));
+      spin = 1 + 10 * sstep(0, 0.9, z); dark = 0.55 + 0.45 * z; lensA = 1 - z; diskA = 1 - sstep(0.75, 0.97, z);
+      var ping = sstep(0.93, 0.96, z) * (1 - sstep(0.96, 1, z)); sp = ping * 0.55;
+      if (bgc) { bgc.style.transformOrigin = '50% 45%'; bgc.style.transform = 'scale(' + (1 - 0.985 * sstep(0.08, 0.95, z)).toFixed(4) + ') rotate(' + (z * z * 200).toFixed(1) + 'deg)'; }
+      if (state === 'selfeat' && z >= 1) state = 'void';
     } else if (state === 'back') {
       var b = clamp((now - tBack) / T_BACK), P2 = 1 - eo(b);
       pose(P2, false); R = holdR * (1 - sstep(0.3, 1, b)); dark = 0.55 * (1 - sstep(0.1, 0.8, b)); lensA = 1 - sstep(0.2, 0.8, b);
       spin = 1.8 * (1 - b) + 0.3; flash = Math.max(0, 1 - b * 3.5); wave = b; diskA = 1 - sstep(0.4, 1, b);
       if (b >= 1) { unpose(); teardown(); return; }
     }
-    bgA = state === 'spark' ? sstep(0.05, 0.7, clamp((now - tSpark) / T_SPARK)) : state === 'back' ? 1 - sstep(0.15, 0.75, clamp((now - tBack) / T_BACK)) : 1;
+    bgA = (state === 'back' && fromVoid) ? 0 : state === 'spark' ? sstep(0.05, 0.7, clamp((now - tSpark) / T_SPARK)) : state === 'back' ? 1 - sstep(0.15, 0.75, clamp((now - tBack) / T_BACK)) : 1;
     if (bgc) bgc.style.opacity = bgA.toFixed(3);
     if (state === 'eating') emit(dt); stepDebris(dt, Math.max(R, 1));
     rotIn -= 0.5 * spin * dt; rotOut -= 0.16 * spin * dt; pulse *= Math.pow(0.25, dt);
@@ -2923,6 +2932,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       diskGlow(g, R, 'front', diskA * hot); diskTex(g, R, 'front', diskA, grow); streaks(g, R, 'front', diskA, parts, grow); streaks(g, R, 'front', diskA, flares, 1); drawDebris(g, 'front');
     }
     ripples(g, rip);
+    var voidA = state === 'selfeat' ? sstep(0.55, 0.97, clamp((now - tSelf) / T_SELF)) : state === 'void' ? 1 : (state === 'back' && fromVoid) ? 1 - sstep(0, 0.5, clamp((now - tBack) / T_BACK)) : 0;
+    if (voidA > 0) { g.fillStyle = 'rgba(0,0,0,' + voidA.toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
     spark(g, sp, now);
     if (wave >= 0 && wave < 1) {
       var wr = Math.max(W, H) * eo(wave) * 1.1; g.save(); g.globalCompositeOperation = 'lighter';
@@ -2940,8 +2951,15 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     collect(); raf = requestAnimationFrame(render);
   }
-  function back() {
+  function selfEat() {
     if (state !== 'gone') return;
+    state = 'selfeat'; tSelf = performance.now(); msg.classList.remove('show');
+    voidEl = document.createElement('div'); voidEl.style.cssText = 'position:fixed;inset:0;z-index:0;background:#000;pointer-events:none';
+    if (bgc && bgc.parentNode) bgc.parentNode.insertBefore(voidEl, bgc); else document.body.prepend(voidEl);
+  }
+  function back() {
+    if (state !== 'gone' && state !== 'void') return;
+    fromVoid = state === 'void'; if (fromVoid) { holdR = 0; if (bgc) bgc.style.transform = ''; if (voidEl) { voidEl.remove(); voidEl = null; } }
     state = 'back'; tBack = performance.now(); msg.classList.remove('show');
   }
   addEventListener('keydown', function (e) {
@@ -2952,11 +2970,12 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
       e.preventDefault(); go();
     } else {
-      if (e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); back(); }
+      if (e.key === 'Delete' && !e.repeat) { e.preventDefault(); selfEat(); }
+      else if (e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); back(); }
       else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
     }
   });
-  addEventListener('resize', function () { if (state === 'gone') back(); });
+  addEventListener('resize', function () { if (state === 'gone' || state === 'void') back(); });
   document.querySelectorAll('.bh-hint').forEach(function (k) { k.addEventListener('click', go); k.style.cursor = 'pointer'; });
 })();
 </script>
