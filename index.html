@@ -1005,7 +1005,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 
 /* Responsive */
-@media (max-width: 1120px) {
+@media (max-width: 1290px) {
   .menu-btn { display: inline-flex; }
   .nav-icons { margin-left: auto; }
   .nav-ind { display: none; }
@@ -1176,6 +1176,37 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .bh-msg { top: auto; bottom: 6vh; }
 .bh-msg.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .bh-hint { font: 600 0.72rem var(--mono); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line-hi, rgba(160, 190, 255, 0.3)); color: var(--muted); cursor: help; }
+/* ===== Home: warp intro, rolling role, work strip ===== */
+@media (min-width: 1291px) { .nav-icons a:nth-child(3), .nav-icons a:nth-child(4) { display: none; } }
+#warp { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none; }
+.hero h1 { font-size: clamp(2.9rem, 6.8vw, 5.4rem); line-height: .98; margin-bottom: 18px; }
+.rolling { display: flex; flex-wrap: wrap; gap: 0 .35em; font: 600 clamp(1.15rem, 2vw, 1.45rem)/1.5 var(--display); letter-spacing: -.02em; color: var(--text); margin: 0 0 14px; }
+.rolling .slot { display: grid; overflow: hidden; }
+.rolling .slot span { grid-area: 1 / 1; color: var(--sun); white-space: nowrap; }
+.rolling .slot span + span { visibility: hidden; }
+@keyframes roll { 0% { transform: translateY(105%); } 4%, 25% { transform: none; } 29%, 100% { transform: translateY(-105%); } }
+.pcase { scroll-margin-top: 96px; }
+.work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 8px 0 26px; padding: 0; list-style: none; }
+.work a { --rx: 0deg; --ry: 0deg; position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; color: #fff; text-decoration: none; background: #0b1022; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s; }
+.work a:hover, .work a:focus-visible { border-color: var(--c); box-shadow: 0 26px 60px -26px var(--c); }
+.work img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 0); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.work a:hover img { transform: scale(1.07); }
+.work a::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(4, 7, 20, .1) 20%, rgba(4, 7, 20, .82) 60%, rgba(4, 7, 20, .97)); }
+.work a::after { content: ""; position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .2), transparent 70%); }
+.work a:hover::after { opacity: 1; }
+.work div { position: absolute; inset: auto 0 0; z-index: 3; padding: 18px; }
+.work b { display: block; font: 600 1.2rem/1.2 var(--display); letter-spacing: -.02em; }
+.work small { display: block; margin-top: 6px; font-size: .9rem; line-height: 1.4; color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .rolling .slot span, .rolling .slot span + span { visibility: visible; animation: roll 11.2s cubic-bezier(.3, .8, .3, 1) infinite backwards; }
+  .rolling .slot span:nth-child(1) { animation-delay: -.45s; } .rolling .slot span:nth-child(2) { animation-delay: 2.35s; } .rolling .slot span:nth-child(3) { animation-delay: 5.15s; } .rolling .slot span:nth-child(4) { animation-delay: 7.95s; }
+}
+@media (max-width: 960px) {
+  .work { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(70vw, 270px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding-inline: clamp(16px, 4vw, 40px); scroll-padding-inline: clamp(16px, 4vw, 40px); }
+  .work { scrollbar-width: none; }
+  .work li { scroll-snap-align: start; }
+}
+@media print { #warp, .work { display: none; } }
 </style>
 </head>
 <body>
@@ -1203,6 +1234,44 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></symbol>
 </svg>
 
+<script>
+/* Warp intro, once per visit. Drawn in a worker so it stays smooth while the planets load. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash || document.hidden) return;
+  try { if (sessionStorage.getItem('warped')) return; sessionStorage.setItem('warped', '1'); } catch (e) { return; }
+  var c = document.createElement('canvas');
+  if (!c.transferControlToOffscreen || !window.Worker) return;
+  function draw() {
+    onmessage = function (e) {
+      var c = e.data.c, w = c.width = e.data.w, h = c.height = e.data.h, x = c.getContext('2d'), m = Math.max(w, h), T = 1500, t0 = 0, last = 0, st = [], i;
+      var next = self.requestAnimationFrame ? function (f) { requestAnimationFrame(f); } : function (f) { setTimeout(function () { f(performance.now()); }, 16); };
+      for (i = 0; i < 420; i++) st.push({ a: Math.random() * 6.2832, r: .06 + Math.random() * .5, z: Math.random(), c: ['#fff', '#8fd0ff', '#ffcf8a'][i % 3] });
+      function f(now) {
+        if (!t0) t0 = last = now;
+        var p = Math.min((now - t0) / T, 1), dt = Math.min(now - last, 40) / 1000, v = .25 + 3.2 * p * p; last = now;
+        x.globalAlpha = 1; x.clearRect(0, 0, w, h);
+        if (p >= 1) { postMessage(1); return; }
+        x.globalAlpha = 1 - Math.max(0, (p - .45) / .55); x.fillStyle = '#020617'; x.fillRect(0, 0, w, h);
+        for (i = 0; i < st.length; i++) {
+          var s = st[i], z0 = s.z; s.z -= v * dt; if (s.z <= .02) { s.z = 1; continue; }
+          var d1 = s.r * m * .5 / s.z, d0 = s.r * m * .5 / Math.min(1.2, z0 + v * .035), ca = Math.cos(s.a), sa = Math.sin(s.a);
+          x.globalAlpha = (1 - s.z) * (1 - p * p); x.strokeStyle = s.c; x.lineWidth = 1 + (1 - s.z) * 1.6;
+          x.beginPath(); x.moveTo(w / 2 + ca * d0, h / 2 + sa * d0); x.lineTo(w / 2 + ca * d1, h / 2 + sa * d1); x.stroke();
+        }
+        next(f);
+      }
+      next(f);
+    };
+  }
+  var k, u;
+  function end() { c.remove(); if (k) k.terminate(); if (u) URL.revokeObjectURL(u); }
+  try {
+    u = URL.createObjectURL(new Blob(['(' + draw + ')()'], { type: 'text/javascript' })); k = new Worker(u);
+    c.id = 'warp'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var o = c.transferControlToOffscreen(); k.onmessage = k.onerror = end; k.postMessage({ c: o, w: innerWidth, h: innerHeight }, [o]); setTimeout(end, 4000);
+  } catch (e) { end(); }
+})();
+</script>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="cursor-ring" aria-hidden="true"><i></i></div>
 <div class="aura" id="aura" aria-hidden="true"></div>
@@ -1243,9 +1312,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       <div class="intro">
         <div class="badges"><p class="badge">Software Developer Intern at SNSS Global Services</p></div>
         <h1>Hritikesh Pandey</h1>
-        <p class="roleline">Technology<span>·</span>Research<span>·</span>Creativity<span>·</span>Leadership</p>
+        <p class="rolling"><span>I'm a</span><span class="slot"><span>software developer</span><span>machine learning researcher</span><span>game maker</span><span>debater</span></span></p>
         <p class="motto">I turn ideas into <em>software people actually use.</em></p>
-        <p class="lede">Developer and AI researcher from Mumbai. I build web apps for real businesses, train models that solve real problems, and I'm just as comfortable on a stage as I am in a code editor.</p>
+        <p class="lede">I'm from Mumbai. I've built the software an office runs its payroll on, trained models that spot bleached coral, and made a shooter set in a slum. On other days you'll find me on a debate stage.</p>
         <ul class="focus" aria-label="What I do">
           <li>Web development</li><li>Machine learning</li><li>Public speaking</li>
         </ul>
@@ -1271,6 +1340,12 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   </section>
 
   <div class="wrap" id="after-hero">
+    <ul class="work" aria-label="Featured work">
+      <li><a href="#p-sentinel" style="--c: #ffb547; --op: 14% 0"><img src="img/sentinel-home.jpg" alt="" decoding="async"><div><b>Sentinel IFM</b><small>Website and admin console for a working office</small></div></a></li>
+      <li><a href="#p-plagcheck" style="--c: #b9a3ff; --op: 0 0"><img src="img/plagcheck.png" alt="" decoding="async"><div><b>plagcheck</b><small>Finds copied text, code and images</small></div></a></li>
+      <li><a href="#p-coral" style="--c: #4fd6d0; --op: 14% 0"><img src="img/coral-result.png" alt="" decoding="async"><div><b>Coral Reef Health Monitor</b><small>Spots bleached coral and shows why</small></div></a></li>
+      <li><a href="#p-slum" style="--c: #ff9a5c; --op: 38% 50%"><img src="img/slum-road.jpg" alt="" decoding="async"><div><b>Slum Shooter</b><small>Open-world game made in Unity&nbsp;6</small></div></a></li>
+    </ul>
     <div class="stats2 reveal" aria-label="At a glance">
       <div class="st" style="--c:#ffb547"><b data-count="3">3</b><strong>Live web apps</strong><small>Used by a real business</small></div>
       <div class="st" style="--c:#ff8fb1"><b data-count="16">16</b><strong>Awards & podiums</strong><small>Debates, MUNs and fests</small></div>
@@ -1383,10 +1458,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
       <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mars"></span>Projects</p><h2>Things I've built and shipped</h2><p>Real apps you can open and use. Click "Read the case study" on any project to see how I built it.</p></header>
 
       <div class="pfilter reveal" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true">All<small>4</small></button>
+        <button type="button" data-filter="all" aria-pressed="true">All<small>5</small></button>
         <button type="button" data-filter="web" aria-pressed="false">Web apps<small>3</small></button>
         <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML<small>2</small></button>
         <button type="button" data-filter="java" aria-pressed="false">Java<small>1</small></button>
+        <button type="button" data-filter="game" aria-pressed="false">Games<small>1</small></button>
       </div>
 
       <div class="pcases">
@@ -1521,6 +1597,24 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
           </details>
         </article>
 
+        <!-- Slum Shooter -->
+        <article class="pcase reveal" id="p-slum" data-cat="game" style="--c: #ff9a5c">
+          <div class="shotbox">
+            <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>SlumShooter.exe</span></div>
+              <button class="zoom" type="button" aria-label="Enlarge screenshot"><img src="img/slum-road.jpg" alt="Main Road in the game: the player, a gang member and auto-rickshaws at sunset" loading="lazy" decoding="async"></button></div>
+            <div class="thumbs" role="group" aria-label="Screenshots"><button type="button" data-src="img/slum-road.jpg" data-alt="Main Road in the game: the player, a gang member and auto-rickshaws at sunset" data-fit="cover" aria-pressed="true">Main Road</button><button type="button" data-src="img/slum-aerial.jpg" data-alt="Aerial view of the slum" data-fit="cover" aria-pressed="false">Aerial view</button><button type="button" data-src="img/slum-cast.jpg" data-alt="The game's characters in their outfits" data-fit="cover" aria-pressed="false">Characters</button></div>
+          </div>
+          <div class="pcase-body">
+            <div class="feat-tags"><span class="kind">04 · Game · Unity 6</span></div>
+            <h3>Slum Shooter<small>Open-world third-person shooter set in a crowded Mumbai-style slum</small></h3>
+            <p>A developer wants the land for luxury towers and has hired a gang to clear it. You grew up here, so you take it back, one zone at a time, until you reach The Don at the Tower Site.</p>
+            <div class="metrics"><div><b>6</b><small>zones to take back, with a boss fight at the end</small></div><div><b>6</b><small>guns, plus a cricket bat, Molotovs and smoke</small></div><div><b>2</b><small>platforms: Windows and Android</small></div></div>
+            <p class="role"><b>How it's made:</b> code generates almost all of it, including the buildings, auto-rickshaws, local train and people.</p>
+            <ul class="chips"><li class="core">Unity 6</li><li class="core">C#</li><li>URP</li><li>Procedural generation</li><li>Baked lighting</li></ul>
+            <div class="feat-links"><a class="btn btn-tint btn-sm" style="--c: #ff9a5c" href="https://github.com/hritikeshpandey18-sketch/SlumShooter/releases/latest" target="_blank" rel="noopener">Download for Windows ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/hritikeshpandey18-sketch/SlumShooter" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>Source code</a></div>
+          </div>
+        </article>
+
         <!-- The Blank -->
         <article class="pcase flip reveal" id="p-blank" data-cat="web java" style="--c: #ff8361">
           <div class="shotbox">
@@ -1536,7 +1630,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
             <p class="shot-cap">Architecture: MVC with a DAO layer.</p>
           </div>
           <div class="pcase-body">
-            <div class="feat-tags"><span class="kind">04 · Final-year project</span></div>
+            <div class="feat-tags"><span class="kind">05 · Final-year project</span></div>
             <h3>The Blank: Home Service Companion<small>Booking platform for appliance repair, cleaning, painting, pet grooming and more</small></h3>
             <p>A complete Java web application where customers browse services, add them to a cart, book a slot or subscribe to a plan, and an admin manages services, providers and incoming bookings.</p>
             <ul class="points">
@@ -2987,6 +3081,19 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   });
   addEventListener('resize', function () { if (state === 'gone' || state === 'void') back(); });
   document.querySelectorAll('.bh-hint').forEach(function (k) { k.addEventListener('click', go); k.style.cursor = 'pointer'; });
+})();
+</script>
+<script>
+/* Home: tilting work cards */
+(function () {
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) document.querySelectorAll('.work a').forEach(function (a) {
+    a.addEventListener('pointermove', function (e) {
+      var b = a.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+      a.style.setProperty('--ry', ((px - .5) * 14).toFixed(1) + 'deg'); a.style.setProperty('--rx', ((.5 - py) * 12).toFixed(1) + 'deg');
+      a.style.setProperty('--mx', (px * 100).toFixed(0) + '%'); a.style.setProperty('--my', (py * 100).toFixed(0) + '%');
+    });
+    a.addEventListener('pointerleave', function () { a.style.setProperty('--rx', '0deg'); a.style.setProperty('--ry', '0deg'); });
+  });
 })();
 </script>
 </body>
