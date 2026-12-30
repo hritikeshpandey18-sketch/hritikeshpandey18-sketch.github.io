@@ -1030,7 +1030,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
 .cstats small { display: block; margin-top: 6px; font-size: .84rem; line-height: 1.4; color: var(--text); }
 
 /* Powers of ten */
-.pzoom { position: relative; height: calc(var(--steps) * 85vh + 100vh); }
+.pzoom { position: relative; height: calc(var(--steps) * 62vh + 100vh); }
 .zoom-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 #zoom { position: absolute; inset: 0; width: 100%; height: 100%; }
 .zoom-ui { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1280px; pointer-events: none; }
@@ -1375,7 +1375,7 @@ body.diving .rail { opacity: 1; }
 .apod-off a.play { background: none; font-size: 1.05rem; }
 .chap-n { font-size: clamp(5rem, 11vw, 9rem); }
 
-html, .page { overflow-x: clip; }
+.page { overflow-x: clip; }
 .lc-row, .lc-row li, .bhx > *, .px > *, .inside > *, .atmo > *, .reef > *, .th > *, .apod > *, .c-hero > .wrap > * { min-width: 0; }
 @media (max-width: 900px) {
   .hud > * { min-width: 0; }
@@ -2388,8 +2388,11 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
     if (!('IntersectionObserver' in window)) { cb(true); return; }
     new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting); }); }, { rootMargin: '100px' }).observe(el);
   }
-  function fitCanvas(cv) {
-    var r = cv.getBoundingClientRect(), w = Math.max(1, Math.round(r.width * DPR)), h = Math.max(1, Math.round(r.height * DPR));
+  var SIZES = new WeakMap(), RO = 'ResizeObserver' in window ? new ResizeObserver(function (es) { es.forEach(function (e) { SIZES.set(e.target, [e.contentRect.width, e.contentRect.height]); }); }) : null;
+  function fitCanvas(cv, dpr) {
+    dpr = dpr || DPR; var sz = SIZES.get(cv);
+    if (!sz || !RO) { var rr = cv.getBoundingClientRect(); sz = [rr.width, rr.height]; SIZES.set(cv, sz); if (RO && !cv._ro) { RO.observe(cv); cv._ro = 1; } }
+    var r = { width: sz[0], height: sz[1] }, w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     return { w: w, h: h };
   }
@@ -2465,43 +2468,49 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
     day.src = 'img/cosmos/earth-day.jpg'; night.src = 'img/cosmos/earth-night.jpg';
   })();
 
-  /* Renders a lit globe into an ImageData of size N. view: {lat, lon}; sun: {lat, lon} */
+  /* Renders a lit globe into an ImageData of size N. The camera latitude is fixed, so each pixel's map
+     position and its trig terms are computed once; per frame only the longitude offset and lighting change. */
   function makeGlobe(N) {
-    var img = new ImageData(N, N), px = [], R = N / 2 - 1;
-    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-      var sx = (x + 0.5 - N / 2) / R, sy = (N / 2 - y - 0.5) / R, rr = sx * sx + sy * sy;
-      if (rr <= 1.0) px.push(y * N + x, sx, sy, Math.sqrt(1 - rr));
+    var img = new ImageData(N, N), R = N / 2 - 1, pre = null, preLat = null;
+    function build(vlat) {
+      var cv = Math.cos(vlat), sv = Math.sin(vlat), list = [];
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var a = (x + 0.5 - N / 2) / R, b = (N / 2 - y - 0.5) / R, rr = a * a + b * b; if (rr > 1) continue;
+        var c = Math.sqrt(1 - rr), X = -sv * b + cv * c, Y = a, Z = cv * b + sv * c; /* camera at longitude 0 */
+        var lat = Math.asin(Z > 1 ? 1 : Z < -1 ? -1 : Z), lon0 = Math.atan2(Y, X);
+        list.push(y * N + x, lon0 / (2 * Math.PI) + 0.5, 0.5 - lat / Math.PI, Math.cos(lat), Math.sin(lat), Math.cos(lon0), Math.sin(lon0), a, b, c);
+      }
+      pre = new Float32Array(list); preLat = vlat;
     }
-    var P = new Float32Array(px);
     return {
       N: N, img: img,
       render: function (vlat, vlon, sun, cloudShift) {
+        if (preLat !== vlat) build(vlat);
         var d = img.data, T = TEX, TW = T.W, TH = T.H, rgb = T.rgb, lit = T.lit, sea = T.sea, cl = T.cl, CW = T.CW, CH = T.CH;
         var cv = Math.cos(vlat), sv = Math.sin(vlat), co = Math.cos(vlon), so = Math.sin(vlon);
         var ex = -so, ey = co, nx = -sv * co, ny = -sv * so, nz = cv, fx = cv * co, fy = cv * so, fz = sv;
-        var sl = sun.lat * RAD, sn = sun.lon * RAD, Lx = Math.cos(sl) * Math.cos(sn), Ly = Math.cos(sl) * Math.sin(sn), Lz = Math.sin(sl);
+        var sl = sun.lat * RAD, sn = sun.lon * RAD, csl = Math.cos(sl), ssl = Math.sin(sl), Lx = csl * Math.cos(sn), Ly = csl * Math.sin(sn), Lz = ssl;
         var lvx = Lx * ex + Ly * ey, lvy = Lx * nx + Ly * ny + Lz * nz, lvz = Lx * fx + Ly * fy + Lz * fz;
         var hx = lvx, hy = lvy, hz = lvz + 1, hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1; hx /= hl; hy /= hl; hz /= hl;
+        var dd = vlon - sn, cd = Math.cos(dd), sd = Math.sin(dd), du = vlon / (2 * Math.PI);
         d.fill(0);
-        for (var i = 0; i < P.length; i += 4) {
-          var o = P[i] * 4, a = P[i + 1], b = P[i + 2], c = P[i + 3];
-          var X = a * ex + b * nx + c * fx, Y = a * ey + b * ny + c * fy, Z = b * nz + c * fz;
-          var lat = Math.asin(Z > 1 ? 1 : Z < -1 ? -1 : Z), lon = Math.atan2(Y, X);
-          var u = (lon / (2 * Math.PI) + 0.5), v = 0.5 - lat / Math.PI;
+        for (var i = 0; i < pre.length; i += 10) {
+          var o = pre[i] * 4, u = pre[i + 1] + du; u -= Math.floor(u);
+          var v = pre[i + 2], cla = pre[i + 3], sla = pre[i + 4], c0 = pre[i + 5], s0 = pre[i + 6], a = pre[i + 7], b = pre[i + 8], c = pre[i + 9];
           var tx = (u * TW) | 0, ty = (v * TH) | 0; if (tx >= TW) tx = TW - 1; if (ty >= TH) ty = TH - 1;
           var ti = ty * TW + tx, t3 = ti * 3;
-          var ndl = X * Lx + Y * Ly + Z * Lz;
-          var dayf = clamp((ndl + 0.1) / 0.22, 0, 1); dayf = dayf * dayf * (3 - 2 * dayf);
-          var light = 0.04 + 0.96 * Math.pow(clamp(ndl, 0, 1), 0.75);
+          var ndl = cla * csl * (c0 * cd - s0 * sd) + sla * ssl;
+          var dayf = (ndl + 0.1) / 0.22; dayf = dayf < 0 ? 0 : dayf > 1 ? 1 : dayf; dayf = dayf * dayf * (3 - 2 * dayf);
+          var light = 0.04 + 0.96 * Math.pow(ndl > 0 ? (ndl < 1 ? ndl : 1) : 0, 0.75);
           var r = rgb[t3], g = rgb[t3 + 1], bb = rgb[t3 + 2];
-          var cu = ((u + cloudShift) % 1 + 1) % 1, cx = (cu * CW) | 0, cy = (v * CH) | 0; if (cx >= CW) cx = CW - 1; if (cy >= CH) cy = CH - 1;
+          var cu = u + cloudShift; cu -= Math.floor(cu); var cx = (cu * CW) | 0, cy = (v * CH) | 0; if (cx >= CW) cx = CW - 1; if (cy >= CH) cy = CH - 1;
           var ca = cl[cy * CW + cx] / 255 * 0.92;
           r = r + (245 - r) * ca; g = g + (248 - g) * ca; bb = bb + (255 - bb) * ca;
           r *= light; g *= light; bb *= light;
           var tw = Math.exp(-ndl * ndl * 90) * 0.5 * dayf; r += 120 * tw; g += 45 * tw;
           var nl = lit[ti] / 255 * (1 - dayf) * (1 - ca * 0.8); r += 255 * nl; g += 196 * nl; bb += 120 * nl;
           if (sea[ti]) { var nh = a * hx + b * hy + c * hz; if (nh > 0.9) { var sp = Math.pow(nh, 70) * 0.75 * dayf * (1 - ca); r += 255 * sp; g += 240 * sp; bb += 215 * sp; } }
-          var haze = Math.pow(1 - c, 2.6) * (0.25 + 0.6 * dayf); r += (110 - r) * haze; g += (170 - g) * haze; bb += (255 - bb) * haze;
+          var ic = 1 - c, haze = ic * ic * Math.sqrt(ic) * (0.25 + 0.6 * dayf); r += (110 - r) * haze; g += (170 - g) * haze; bb += (255 - bb) * haze;
           d[o] = r > 255 ? 255 : r; d[o + 1] = g > 255 ? 255 : g; d[o + 2] = bb > 255 ? 255 : bb; d[o + 3] = 255;
         }
         return { lvx: lvx, lvy: lvy, lvz: lvz, e: [ex, ey, 0], n: [nx, ny, nz], f: [fx, fy, fz] };
@@ -2555,9 +2564,10 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
     function frame(t) {
       requestAnimationFrame(frame);
       if (!on || !TEX.ready) return;
-      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      if (last && t - last < 38 && !dragging) return;
+      var dt = last ? Math.min(0.08, (t - last) / 1000) : 0; last = t;
       if (!dragging) { vel *= Math.pow(0.05, dt); vlon += (spin + vel) * dt; }
-      var s = fitCanvas(cv), W = s.w, H = s.h, D = Math.min(W, H) * 0.78, N = Math.min(520, Math.round(D));
+      var s = fitCanvas(cv, Math.min(DPR, 1.5)), W = s.w, H = s.h, D = Math.min(W, H) * 0.78, N = Math.min(360, Math.round(D));
       if (!G || G.N !== N) { G = makeGlobe(N); off.width = N; off.height = N; }
       var basis = G.render(vlat * RAD, vlon * RAD, sun, (t - t0) / 1000 * 0.002);
       octx.putImageData(G.img, 0, 0);
@@ -2611,6 +2621,7 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
   /* ---------- Powers of ten ---------- */
   (function () {
     var sec = $('scale'), cv = $('zoom'); if (!sec || !cv) return;
+    var DPR = Math.min(window.devicePixelRatio || 1, 1.25), labA = 1;
     var mctx = cv.getContext('2d'), layer = document.createElement('canvas'), lctx = layer.getContext('2d'), ctx = mctx, steps = [].slice.call(sec.querySelectorAll('.zs')), dots = [].slice.call(sec.querySelectorAll('.zoom-steps li')), pow = $('zoom-pow');
     var EXP = [7.1, 8.9, 9.15, 12.95, 17.0, 21.0, 22.7, 26.9], N = steps.length, on = false, cur = -1;
     var rnd = seeded(42), bg = [], galaxy = [], web = [], local = [], near = [];
@@ -2624,7 +2635,7 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
     });
     near = [['Proxima & Alpha Centauri', 4.3, -0.6], ["Barnard's Star", 5.96, 1.9], ['Wolf 359', 7.9, 3.1], ['Lalande 21185', 8.3, 2.4], ['Sirius', 8.6, 4.4], ['Epsilon Eridani', 10.5, 5.6]];
     function star(x, y, r, col, a) { ctx.globalAlpha = a; var g = ctx.createRadialGradient(x, y, 0, x, y, r * 4); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-    function label(txt, x, y, col, size) { ctx.font = '600 ' + (size || 12) * DPR + 'px Manrope, sans-serif'; ctx.fillStyle = col || 'rgba(230,238,255,0.9)'; ctx.fillText(txt, x, y); }
+    function label(txt, x, y, col, size) { if (labA < 0.05) return; var ga = ctx.globalAlpha; ctx.globalAlpha = ga * labA; ctx.font = '600 ' + (size || 12) * DPR + 'px Manrope, sans-serif'; ctx.fillStyle = col || 'rgba(230,238,255,0.9)'; ctx.fillText(txt, x, y); ctx.globalAlpha = ga; }
     function sphere(x, y, r, c1, c2, glow) {
       if (glow) { var gg = ctx.createRadialGradient(x, y, r * 0.8, x, y, r * 2.2); gg.addColorStop(0, glow); gg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r * 2.2, 0, 7); ctx.fill(); }
       var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, Math.max(0.6, r), 0, 7); ctx.fill();
@@ -2636,15 +2647,15 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
     var SC = [
       function (U, T) { earthAt(0, 0, U * 0.62); label('You are here', U * 0.45, -U * 0.55, '#ffe7b0', 13); },
       function (U, T) {
-        var e = U * 0.05, d = U * 1.55;
-        ctx.strokeStyle = 'rgba(160,190,255,0.25)'; ctx.setLineDash([4 * DPR, 6 * DPR]); ctx.lineWidth = DPR; ctx.beginPath(); ctx.ellipse(-U * 0.6, 0, d, d * 0.32, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-        var ex = -U * 0.6 - d * 0, mx = -U * 0.6 + d * Math.cos(T * 0.25), my = d * 0.32 * Math.sin(T * 0.25);
-        earthAt(-U * 0.6, 0, e * 2); sphere(mx, my, e * 0.54, '#f0eee8', '#6f6a64');
-        var k = (T * 0.6) % 1; ctx.fillStyle = 'rgba(255,240,200,0.9)'; ctx.beginPath(); ctx.arc(lerp(-U * 0.6, mx, k), lerp(0, my, k), 2.2 * DPR, 0, 7); ctx.fill();
-        label('Earth', -U * 0.6 - e * 2, e * 2 + 18 * DPR); label('Moon', mx + 8 * DPR, my - 8 * DPR); label('light: 1.3 s', lerp(-U * 0.6, mx, 0.5) - 30 * DPR, lerp(0, my, 0.5) - 12 * DPR, '#ffe7b0', 11);
+        var e = U * 0.06, d = U * 1.3;
+        ctx.strokeStyle = 'rgba(160,190,255,0.25)'; ctx.setLineDash([4 * DPR, 6 * DPR]); ctx.lineWidth = DPR; ctx.beginPath(); ctx.ellipse(0, 0, d, d * 0.32, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+        var ex = 0 - d * 0, mx = 0 + d * Math.cos(T * 0.25), my = d * 0.32 * Math.sin(T * 0.25);
+        earthAt(0, 0, e * 2); sphere(mx, my, e * 0.54, '#f0eee8', '#6f6a64');
+        var k = (T * 0.6) % 1; ctx.fillStyle = 'rgba(255,240,200,0.9)'; ctx.beginPath(); ctx.arc(lerp(0, mx, k), lerp(0, my, k), 2.2 * DPR, 0, 7); ctx.fill();
+        label('Earth', 0 - e * 2, e * 2 + 18 * DPR); label('Moon', mx + 8 * DPR, my - 8 * DPR); label('light: 1.3 s', lerp(0, mx, 0.5) - 30 * DPR, lerp(0, my, 0.5) - 12 * DPR, '#ffe7b0', 11);
       },
       function (U, T) {
-        var R = U * 1.25, x = -U * 0.35;
+        var R = U * 1.15, x = -U * 0.6;
         var co = ctx.createRadialGradient(x, 0, R * 0.9, x, 0, R * 1.6); co.addColorStop(0, 'rgba(255,170,60,0.45)'); co.addColorStop(1, 'rgba(255,120,30,0)'); ctx.fillStyle = co; ctx.beginPath(); ctx.arc(x, 0, R * 1.6, 0, 7); ctx.fill();
         var g = ctx.createRadialGradient(x - R * 0.2, -R * 0.2, R * 0.1, x, 0, R); g.addColorStop(0, '#fff6cf'); g.addColorStop(0.5, '#ffc04a'); g.addColorStop(0.9, '#ff7a1a'); g.addColorStop(1, '#d9480f'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, 0, R, 0, 7); ctx.fill();
         for (var k = 0; k < 4; k++) { var a = T * 0.1 + k * 1.7, sx = x + Math.cos(a) * R * 0.55, sy = Math.sin(a * 1.3) * R * 0.45; ctx.fillStyle = 'rgba(160,60,0,0.25)'; ctx.beginPath(); ctx.arc(sx, sy, R * 0.025, 0, 7); ctx.fill(); }
@@ -2690,22 +2701,26 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
         label('Edge of what we can see: the cosmic microwave background', -R * 0.75, R * 1.0 + 18 * DPR, 'rgba(200,215,255,0.7)', 11);
       }
     ];
-    var prog = 0;
-    function measure() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; prog = clamp(-r.top / span, 0, 1) * (N - 1); }
+    var prog = 0, target = 0, lastT = 0;
+    function measure() { var r = sec.getBoundingClientRect(), span = r.height - innerHeight; target = clamp(-r.top / span, 0, 1) * (N - 1); }
     addEventListener('scroll', measure, { passive: true }); measure();
     visible(sec, function (v) { on = v; });
     function frame(t) {
       requestAnimationFrame(frame); if (!on) return;
-      var T = t / 1000, s = fitCanvas(cv), W = s.w, H = s.h; ctx = mctx; ctx.clearRect(0, 0, W, H); if (layer.width !== W || layer.height !== H) { layer.width = W; layer.height = H; }
-      var i = Math.floor(prog), f = prog - i, e = ease(clamp((f - 0.15) / 0.7, 0, 1)), cx = W * (W > 900 * DPR ? 0.6 : 0.5), cy = H * (W > 900 * DPR ? 0.5 : 0.36), U = Math.min(W * 0.32, H * 0.36);
+      var dts = lastT ? Math.min(0.1, (t - lastT) / 1000) : 1; lastT = t; prog += (target - prog) * (reduced ? 1 : Math.min(1, dts * 7)); if (Math.abs(target - prog) < 0.0005) prog = target;
+      var T = t / 1000, s = fitCanvas(cv, DPR), W = s.w, H = s.h; ctx = mctx; ctx.clearRect(0, 0, W, H); if (layer.width !== W || layer.height !== H) { layer.width = W; layer.height = H; }
+      var i = Math.floor(prog), f = prog - i, e = ease(clamp((f - 0.22) / 0.56, 0, 1)), cx = W * (W > 900 * DPR ? 0.6 : 0.5), cy = H * (W > 900 * DPR ? 0.5 : 0.36), U = Math.min(W * 0.32, H * 0.36);
       for (var k = 0; k < bg.length; k++) { var b = bg[k]; mctx.globalAlpha = 0.25 + 0.5 * b[3]; ctx.fillStyle = '#dfe8ff'; ctx.fillRect(b[0] * W, b[1] * H, b[2] * DPR, b[2] * DPR); }
       function draw(j, sc, al) {
         if (j < 0 || j >= N || al <= 0.01) return;
+        labA = clamp(1 - Math.abs(Math.log(sc)) * 2.2, 0, 1);
+        if (al >= 0.99) { ctx = mctx; mctx.save(); mctx.globalAlpha = 1; mctx.translate(cx, cy); mctx.scale(sc, sc); SC[j](U, T); mctx.restore(); return; }
         ctx = lctx; lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.globalAlpha = 1; lctx.clearRect(0, 0, W, H); lctx.translate(cx, cy); lctx.scale(sc, sc); SC[j](U, T); lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.globalAlpha = 1;
         ctx = mctx; mctx.globalAlpha = al; mctx.drawImage(layer, 0, 0); mctx.globalAlpha = 1;
       }
-      draw(i, lerp(1, 0.08, e), 1 - e);
-      draw(i + 1, lerp(5, 1, e), e);
+      mctx.globalAlpha = 1;
+      draw(i, lerp(1, 0.25, e), 1 - e);
+      draw(i + 1, lerp(2.6, 1, e), e);
       var idx = Math.round(prog);
       if (idx !== cur) { cur = idx; steps.forEach(function (el, k) { el.classList.toggle('on', k === idx); }); dots.forEach(function (el, k) { el.classList.toggle('on', k === idx); }); }
       var ex = lerp(EXP[i], EXP[Math.min(N - 1, i + 1)], e); if (pow) pow.innerHTML = '10<sup>' + Math.round(ex) + '</sup> m';
@@ -2976,6 +2991,7 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
     for (k = 0; k < 220; k++) snow.push([rnd(), rnd(), rnd() * 1.4 + 0.4, rnd()]);
     for (k = 0; k < 120; k++) sparks.push({ d: 400 + Math.pow(rnd(), 0.8) * 9000, x: rnd(), ph: rnd() * 10, c: rnd() > 0.6 ? '120,255,230' : '110,170,255' });
     var vent = { d: 2600, x: 0.3 };
+    var SEA = { dol: { x: 0.1, sp: 0.03, dir: 1 }, tur: { x: 0.7, sp: 0.012, dir: 1 }, man: { x: 0.8, sp: 0.018, dir: -1 }, shk: { x: 0.3, sp: 0.03, dir: 1 }, swd: { x: 0.5, sp: 0.05, dir: 1 } };
     var last = 0;
     function frame(t) {
       requestAnimationFrame(frame);
@@ -3013,6 +3029,67 @@ html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
         sctx.beginPath(); sctx.moveTo(wx + L2, wy); sctx.bezierCurveTo(wx + L2 * 0.9, wy - L2 * 0.2, wx + L2 * 0.2, wy - L2 * 0.22, wx - L2 * 0.6, wy - L2 * 0.04); sctx.lineTo(wx - L2 * 0.85, wy - L2 * 0.2 + Math.sin(T) * 8 * DPR); sctx.lineTo(wx - L2 * 0.8, wy + Math.sin(T) * 4 * DPR); sctx.lineTo(wx - L2 * 0.85, wy + L2 * 0.18 + Math.sin(T) * 8 * DPR); sctx.lineTo(wx - L2 * 0.6, wy + L2 * 0.05); sctx.bezierCurveTo(wx + L2 * 0.2, wy + L2 * 0.16, wx + L2 * 0.8, wy + L2 * 0.14, wx + L2, wy); sctx.fill();
         sctx.beginPath(); sctx.moveTo(wx + L2 * 0.35, wy + L2 * 0.1); sctx.lineTo(wx + L2 * 0.1, wy + L2 * 0.32); sctx.lineTo(wx + L2 * 0.2, wy + L2 * 0.1); sctx.fill();
       }
+
+      /* ----- more marine life and the Titanic ----- */
+      function tag(txt, x, y, a) { sctx.globalCompositeOperation = 'source-over'; sctx.font = '600 ' + 11 * DPR + 'px Manrope, sans-serif'; sctx.fillStyle = 'rgba(220,240,255,' + (a || 0.6) + ')'; sctx.fillText(txt, x, y); }
+      function swimX(c, span) { c.x += c.sp * c.dir * dt; if (c.x > 1 + span) c.x = -span; if (c.x < -span) c.x = 1 + span; return c.x * W; }
+      sctx.globalCompositeOperation = 'source-over';
+      /* dolphins arcing near the surface */
+      var dy0 = vis(14, 120 * DPR);
+      if (dy0 !== null) { var dx0 = swimX(SEA.dol, 0.2); for (var q = 0; q < 3; q++) { var ph = T * 2 + q * 1.3, x = dx0 - q * 70 * DPR, y = dy0 + q * 22 * DPR + Math.sin(ph) * 10 * DPR, L = 38 * DPR, ang = Math.cos(ph) * 0.25; sctx.save(); sctx.translate(x, y); sctx.rotate(-ang); sctx.fillStyle = 'rgba(120,150,180,0.85)'; sctx.beginPath(); sctx.moveTo(L, 0); sctx.quadraticCurveTo(L * 0.6, -L * 0.22, 0, -L * 0.2); sctx.quadraticCurveTo(-L * 0.7, -L * 0.15, -L, 0); sctx.lineTo(-L * 1.2, -L * 0.18); sctx.lineTo(-L * 1.15, 0); sctx.lineTo(-L * 1.2, L * 0.18); sctx.lineTo(-L, 0); sctx.quadraticCurveTo(-L * 0.2, L * 0.2, L * 0.7, L * 0.06); sctx.lineTo(L * 1.18, L * 0.02); sctx.closePath(); sctx.fill(); sctx.beginPath(); sctx.moveTo(-L * 0.05, -L * 0.19); sctx.lineTo(-L * 0.3, -L * 0.45); sctx.lineTo(-L * 0.35, -L * 0.17); sctx.fill(); sctx.restore(); } tag('Dolphins', dx0 + 50 * DPR, dy0 - 18 * DPR); }
+      /* sea turtle */
+      var ty0 = vis(32, 80 * DPR);
+      if (ty0 !== null) { var tx0 = swimX(SEA.tur, 0.1), fl = Math.sin(T * 2.2), s0 = 26 * DPR; sctx.fillStyle = 'rgba(60,90,70,0.95)'; sctx.beginPath(); sctx.ellipse(tx0 + s0 * 0.4, ty0 - s0 * 0.5, s0 * 0.6, s0 * 0.25, -0.6 - fl * 0.5, 0, 7); sctx.fill(); sctx.beginPath(); sctx.ellipse(tx0 + s0 * 0.4, ty0 + s0 * 0.5, s0 * 0.55, s0 * 0.22, 0.6 + fl * 0.5, 0, 7); sctx.fill(); sctx.beginPath(); sctx.ellipse(tx0 - s0 * 0.7, ty0 - s0 * 0.25, s0 * 0.25, s0 * 0.1, -0.4, 0, 7); sctx.fill(); sctx.beginPath(); sctx.ellipse(tx0 - s0 * 0.7, ty0 + s0 * 0.25, s0 * 0.25, s0 * 0.1, 0.4, 0, 7); sctx.fill(); sctx.beginPath(); sctx.ellipse(tx0 + s0 * 0.95, ty0, s0 * 0.22, s0 * 0.16, 0, 0, 7); sctx.fill(); var tg = sctx.createRadialGradient(tx0 - s0 * 0.1, ty0 - s0 * 0.2, 2, tx0, ty0, s0 * 0.75); tg.addColorStop(0, '#7f8f5a'); tg.addColorStop(1, '#3b4a33'); sctx.fillStyle = tg; sctx.beginPath(); sctx.ellipse(tx0, ty0, s0 * 0.75, s0 * 0.5, 0, 0, 7); sctx.fill(); sctx.strokeStyle = 'rgba(30,40,25,0.6)'; sctx.lineWidth = DPR; for (var q = -1; q <= 1; q++) { sctx.beginPath(); sctx.ellipse(tx0 + q * s0 * 0.35, ty0, s0 * 0.18, s0 * 0.3, 0, 0, 7); sctx.stroke(); } tag('Sea turtle', tx0 - s0, ty0 + s0 * 1.1); }
+      /* manta ray */
+      var my0 = vis(75, 140 * DPR);
+      if (my0 !== null) { var mx0 = swimX(SEA.man, 0.2), wf = Math.sin(T * 1.4) * 0.35, Wm = 90 * DPR; sctx.fillStyle = 'rgba(25,45,70,0.92)'; sctx.beginPath(); sctx.moveTo(mx0 - Wm * 0.45, my0); sctx.quadraticCurveTo(mx0 - Wm * 0.1, my0 - Wm * (0.9 + wf), mx0 + Wm * 0.15, my0 - Wm * (1.05 + wf)); sctx.quadraticCurveTo(mx0 + Wm * 0.2, my0 - Wm * 0.3, mx0 + Wm * 0.5, my0 - Wm * 0.08); sctx.lineTo(mx0 + Wm * 0.6, my0 - Wm * 0.05); sctx.lineTo(mx0 + Wm * 0.6, my0 + Wm * 0.05); sctx.lineTo(mx0 + Wm * 0.5, my0 + Wm * 0.08); sctx.quadraticCurveTo(mx0 + Wm * 0.2, my0 + Wm * 0.3, mx0 + Wm * 0.15, my0 + Wm * (1.05 + wf)); sctx.quadraticCurveTo(mx0 - Wm * 0.1, my0 + Wm * (0.9 + wf), mx0 - Wm * 0.45, my0); sctx.closePath(); sctx.fill(); sctx.strokeStyle = 'rgba(25,45,70,0.9)'; sctx.lineWidth = 2 * DPR; sctx.beginPath(); sctx.moveTo(mx0 - Wm * 0.45, my0); sctx.lineTo(mx0 - Wm * 1.1, my0 + Math.sin(T) * 6 * DPR); sctx.stroke(); tag('Manta ray', mx0 + Wm * 0.3, my0 + Wm * 1.2); }
+      /* reef shark */
+      var sy0 = vis(130, 120 * DPR);
+      if (sy0 !== null) { var sx0 = swimX(SEA.shk, 0.2), L = 80 * DPR, sw = Math.sin(T * 3) * 0.12; sctx.save(); sctx.translate(sx0, sy0); sctx.scale(-1, 1); sctx.fillStyle = 'rgba(60,80,100,0.95)'; sctx.beginPath(); sctx.moveTo(-L, 0); sctx.quadraticCurveTo(-L * 0.7, -L * 0.2, 0, -L * 0.18); sctx.quadraticCurveTo(L * 0.6, -L * 0.14, L * 0.85, -L * 0.03); sctx.lineTo(L * 1.15, -L * (0.32 + sw)); sctx.lineTo(L * 1.05, 0); sctx.lineTo(L * 1.12, L * (0.22 - sw)); sctx.lineTo(L * 0.85, L * 0.04); sctx.quadraticCurveTo(L * 0.3, L * 0.16, -L * 0.6, L * 0.12); sctx.quadraticCurveTo(-L * 0.9, L * 0.08, -L, 0); sctx.fill(); sctx.beginPath(); sctx.moveTo(-L * 0.15, -L * 0.17); sctx.lineTo(L * 0.05, -L * 0.48); sctx.lineTo(L * 0.2, -L * 0.15); sctx.fill(); sctx.beginPath(); sctx.moveTo(-L * 0.35, L * 0.1); sctx.lineTo(-L * 0.05, L * 0.42); sctx.lineTo(-L * 0.02, L * 0.12); sctx.fill(); sctx.fillStyle = 'rgba(190,205,215,0.35)'; sctx.beginPath(); sctx.moveTo(-L * 0.9, L * 0.04); sctx.quadraticCurveTo(-L * 0.2, L * 0.15, L * 0.6, L * 0.06); sctx.quadraticCurveTo(-L * 0.2, L * 0.06, -L * 0.9, L * 0.04); sctx.fill(); sctx.restore(); tag('Reef shark', sx0 - 40 * DPR, sy0 + 38 * DPR); }
+      /* swordfish */
+      var wy0 = vis(480, 80 * DPR);
+      if (wy0 !== null) { var wx0 = swimX(SEA.swd, 0.15), L = 55 * DPR; sctx.fillStyle = 'rgba(70,90,130,0.9)'; sctx.beginPath(); sctx.moveTo(wx0 + L * 2, wy0); sctx.lineTo(wx0 + L * 0.8, wy0 - L * 0.04); sctx.quadraticCurveTo(wx0 + L * 0.3, wy0 - L * 0.22, wx0 - L * 0.6, wy0 - L * 0.08); sctx.lineTo(wx0 - L * 0.95, wy0 - L * 0.4); sctx.lineTo(wx0 - L * 0.85, wy0); sctx.lineTo(wx0 - L * 0.95, wy0 + L * 0.4); sctx.lineTo(wx0 - L * 0.6, wy0 + L * 0.08); sctx.quadraticCurveTo(wx0 + L * 0.3, wy0 + L * 0.2, wx0 + L * 0.8, wy0 + L * 0.04); sctx.closePath(); sctx.fill(); sctx.beginPath(); sctx.moveTo(wx0 + L * 0.4, wy0 - L * 0.15); sctx.lineTo(wx0 + L * 0.1, wy0 - L * 0.55); sctx.lineTo(wx0 - L * 0.1, wy0 - L * 0.12); sctx.fill(); tag('Swordfish', wx0 - L * 0.4, wy0 + L * 0.6); }
+      /* giant squid */
+      var gy0 = vis(950, 200 * DPR);
+      if (gy0 !== null) { var gx0 = W * 0.22 + Math.sin(T * 0.25) * 30 * DPR, L = 70 * DPR, pul = 1 + Math.sin(T * 1.5) * 0.06; sctx.fillStyle = 'rgba(120,50,50,0.85)'; sctx.beginPath(); sctx.ellipse(gx0, gy0 - L * 0.6, L * 0.28 * pul, L * 0.75, 0, 0, 7); sctx.fill(); sctx.beginPath(); sctx.moveTo(gx0 - L * 0.28, gy0 - L * 1.2); sctx.lineTo(gx0, gy0 - L * 1.55); sctx.lineTo(gx0 + L * 0.28, gy0 - L * 1.2); sctx.fill(); sctx.strokeStyle = 'rgba(120,50,50,0.8)'; sctx.lineCap = 'round'; for (var q = -4; q <= 4; q++) { sctx.lineWidth = (q === -4 || q === 4 ? 1.4 : 3) * DPR; sctx.beginPath(); sctx.moveTo(gx0 + q * L * 0.05, gy0 + L * 0.1); var len = (q === -4 || q === 4) ? 3.2 : 1.6; for (var h = 1; h <= 10; h++) sctx.lineTo(gx0 + q * L * 0.05 + Math.sin(T * 1.8 + h * 0.5 + q) * h * 1.6 * DPR + q * h * 1.2 * DPR, gy0 + L * 0.1 + h * L * len * 0.1); sctx.stroke(); } sctx.fillStyle = 'rgba(255,240,200,0.9)'; sctx.beginPath(); sctx.arc(gx0 + L * 0.12, gy0 - L * 0.05, 5 * DPR, 0, 7); sctx.fill(); tag('Giant squid', gx0 + L * 0.5, gy0 - L * 0.4, 0.5); }
+      /* sperm whale diving to hunt */
+      var py0 = vis(1700, 200 * DPR);
+      if (py0 !== null) { var px0 = W * 0.6 + Math.sin(T * 0.1) * 40 * DPR, L = 170 * DPR, tw = Math.sin(T * 1.2) * 0.15; sctx.save(); sctx.translate(px0, py0); sctx.rotate(0.35); sctx.fillStyle = 'rgba(40,50,70,0.9)'; sctx.beginPath(); sctx.moveTo(L * 0.6, -L * 0.14); sctx.lineTo(L * 0.6, L * 0.1); sctx.quadraticCurveTo(L * 0.4, L * 0.16, L * 0.05, L * 0.12); sctx.quadraticCurveTo(-L * 0.4, L * 0.08, -L * 0.7, L * 0.02); sctx.lineTo(-L * 0.9, L * (0.18 + tw)); sctx.lineTo(-L * 0.82, 0); sctx.lineTo(-L * 0.9, -L * (0.18 - tw)); sctx.lineTo(-L * 0.7, -L * 0.03); sctx.quadraticCurveTo(-L * 0.2, -L * 0.12, L * 0.1, -L * 0.15); sctx.quadraticCurveTo(L * 0.5, -L * 0.17, L * 0.6, -L * 0.14); sctx.fill(); sctx.restore(); tag('Sperm whale, hunting giant squid', px0 - L * 0.5, py0 + L * 0.45, 0.5); }
+      /* RMS Titanic, resting at 3,800 m */
+      var ty1 = vis(3800, 320 * DPR);
+      if (ty1 !== null) {
+        var bx = W * (W > 900 * DPR ? 0.24 : 0.04), by = ty1 + 40 * DPR, BL = Math.min(W * (W > 900 * DPR ? 0.52 : 0.62), 720 * DPR), BH = BL * 0.16;
+        /* seabed ledge */
+        var sg = sctx.createLinearGradient(0, by, 0, by + 160 * DPR); sg.addColorStop(0, 'rgba(38,34,40,0.95)'); sg.addColorStop(1, 'rgba(10,9,12,0)'); sctx.fillStyle = sg; sctx.beginPath(); sctx.moveTo(bx - 120 * DPR, by + 10 * DPR); for (var q = 0; q <= 12; q++) sctx.lineTo(bx - 120 * DPR + q * (BL + 240 * DPR) / 12, by + Math.sin(q * 1.7) * 6 * DPR); sctx.lineTo(bx + BL + 120 * DPR, by + 170 * DPR); sctx.lineTo(bx - 120 * DPR, by + 170 * DPR); sctx.fill();
+        /* hull: bow section, pointing right, broken at the stern end */
+        var hg = sctx.createLinearGradient(0, by - BH, 0, by); hg.addColorStop(0, '#5a3424'); hg.addColorStop(0.5, '#3e2419'); hg.addColorStop(1, '#22140e'); sctx.fillStyle = hg;
+        sctx.beginPath(); sctx.moveTo(bx, by - BH * 0.55); for (var q = 0; q < 6; q++) sctx.lineTo(bx + (q % 2 ? 10 : -6) * DPR, by - BH * (0.55 - q * 0.09));
+        sctx.lineTo(bx, by + 4 * DPR); sctx.lineTo(bx + BL * 0.9, by + 4 * DPR); sctx.quadraticCurveTo(bx + BL * 0.98, by - BH * 0.3, bx + BL, by - BH); sctx.lineTo(bx + BL * 0.04, by - BH); sctx.closePath(); sctx.fill();
+        /* superstructure remains, railings, portholes */
+        sctx.fillStyle = '#4a2b1e'; sctx.fillRect(bx + BL * 0.18, by - BH * 1.32, BL * 0.42, BH * 0.32); sctx.fillRect(bx + BL * 0.62, by - BH * 1.18, BL * 0.12, BH * 0.18);
+        sctx.strokeStyle = 'rgba(140,90,60,0.7)'; sctx.lineWidth = DPR; sctx.beginPath(); sctx.moveTo(bx + BL * 0.05, by - BH * 1.1); sctx.lineTo(bx + BL * 0.97, by - BH * 1.1); for (var q = 0; q <= 40; q++) { var rx = bx + BL * (0.05 + q * 0.023); sctx.moveTo(rx, by - BH); sctx.lineTo(rx, by - BH * 1.1); } sctx.stroke();
+        sctx.fillStyle = 'rgba(15,8,5,0.9)'; for (var row = 0; row < 2; row++) for (var q = 0; q < 34; q++) { sctx.beginPath(); sctx.arc(bx + BL * (0.08 + q * 0.025), by - BH * (0.72 - row * 0.22), 1.6 * DPR, 0, 7); sctx.fill(); }
+        sctx.fillStyle = 'rgba(160,80,40,0.55)'; for (var q = 0; q < 26; q++) { var rx = bx + BL * (0.06 + q * 0.034), rl = (6 + (q * 7) % 11) * DPR; sctx.beginPath(); sctx.moveTo(rx, by - BH * 0.1); sctx.lineTo(rx + 2 * DPR, by - BH * 0.1 + rl); sctx.lineTo(rx + 4 * DPR, by - BH * 0.1); sctx.fill(); }
+        /* mast lying on the deck */
+        sctx.strokeStyle = '#5a3424'; sctx.lineWidth = 3 * DPR; sctx.beginPath(); sctx.moveTo(bx + BL * 0.66, by - BH * 1.05); sctx.lineTo(bx + BL * 0.86, by - BH * 1.25); sctx.stroke();
+        /* submersible with spotlights */
+        var subx = bx + BL * 0.72 + Math.sin(T * 0.4) * 20 * DPR, suby = by - BH * 2.6 + Math.sin(T * 0.7) * 8 * DPR;
+        sctx.save(); sctx.globalCompositeOperation = 'lighter';
+        [[-0.6, 0.9], [-0.25, 0.75]].forEach(function (b) { var lg = sctx.createRadialGradient(subx, suby, 0, subx, suby, BL * 0.7); lg.addColorStop(0, 'rgba(255,245,210,0.32)'); lg.addColorStop(1, 'rgba(255,245,210,0)'); sctx.fillStyle = lg; sctx.beginPath(); sctx.moveTo(subx, suby); sctx.arc(subx, suby, BL * 0.7, Math.PI / 2 + b[0] - 0.22, Math.PI / 2 + b[0] + 0.22); sctx.closePath(); sctx.fill(); });
+        sctx.restore();
+        sctx.fillStyle = '#e8e2d0'; sctx.beginPath(); sctx.ellipse(subx, suby, 26 * DPR, 12 * DPR, 0, 0, 7); sctx.fill(); sctx.fillStyle = '#ffb547'; sctx.fillRect(subx - 8 * DPR, suby - 18 * DPR, 16 * DPR, 7 * DPR); sctx.fillStyle = '#9fd0ff'; sctx.beginPath(); sctx.arc(subx - 18 * DPR, suby, 4 * DPR, 0, 7); sctx.fill();
+        sctx.font = '700 ' + 14 * DPR + 'px Sora, Manrope, sans-serif'; sctx.fillStyle = 'rgba(255,220,180,0.95)'; sctx.fillText('RMS Titanic', bx + BL * 0.2, by + 34 * DPR);
+        sctx.font = '500 ' + 11 * DPR + 'px Manrope, sans-serif'; sctx.fillStyle = 'rgba(230,210,190,0.8)'; sctx.fillText('Sank on 15 April 1912 · found in 1985 at about 3,800 m', bx + BL * 0.2, by + 52 * DPR);
+      }
+      /* dumbo octopus */
+      var oy0 = vis(4500, 80 * DPR);
+      if (oy0 !== null) { var ox0 = W * 0.34 + Math.sin(T * 0.3) * 40 * DPR, s0 = 22 * DPR, fp = Math.sin(T * 3) * 0.4, oy1 = oy0 + Math.sin(T * 1.2) * 8 * DPR; sctx.fillStyle = 'rgba(255,170,190,0.75)'; sctx.beginPath(); sctx.ellipse(ox0 - s0 * 0.85, oy1 - s0 * 0.5, s0 * 0.4, s0 * 0.18, -0.5 + fp, 0, 7); sctx.fill(); sctx.beginPath(); sctx.ellipse(ox0 + s0 * 0.85, oy1 - s0 * 0.5, s0 * 0.4, s0 * 0.18, 0.5 - fp, 0, 7); sctx.fill(); sctx.beginPath(); sctx.ellipse(ox0, oy1 - s0 * 0.4, s0 * 0.7, s0 * 0.8, 0, Math.PI, 0); sctx.lineTo(ox0 + s0 * 0.9, oy1 + s0 * 0.5); sctx.quadraticCurveTo(ox0, oy1 + s0 * (0.9 + fp * 0.3), ox0 - s0 * 0.9, oy1 + s0 * 0.5); sctx.closePath(); sctx.fill(); sctx.fillStyle = 'rgba(40,10,20,0.8)'; sctx.beginPath(); sctx.arc(ox0 - s0 * 0.25, oy1 - s0 * 0.35, 2.5 * DPR, 0, 7); sctx.arc(ox0 + s0 * 0.25, oy1 - s0 * 0.35, 2.5 * DPR, 0, 7); sctx.fill(); tag('Dumbo octopus', ox0 + s0 * 1.4, oy1 + 4 * DPR, 0.55); }
+      /* tripod fish and sea cucumbers on the abyssal plain */
+      var fy0 = vis(5300, 100 * DPR);
+      if (fy0 !== null) { var fx0 = W * 0.2, pg = sctx.createLinearGradient(0, fy0, 0, fy0 + 70 * DPR); pg.addColorStop(0, 'rgba(36,32,38,0.9)'); pg.addColorStop(1, 'rgba(10,9,12,0)'); sctx.fillStyle = pg; sctx.beginPath(); sctx.ellipse(fx0 + 60 * DPR, fy0 + 20 * DPR, 220 * DPR, 26 * DPR, 0, Math.PI, 0); sctx.fill(); sctx.fillRect(fx0 - 160 * DPR, fy0 + 20 * DPR, 440 * DPR, 50 * DPR); sctx.strokeStyle = 'rgba(200,200,215,0.6)'; sctx.lineWidth = 1.2 * DPR; var tb = fy0 - 30 * DPR; sctx.beginPath(); sctx.moveTo(fx0 - 14 * DPR, tb + 4 * DPR); sctx.lineTo(fx0 - 22 * DPR, fy0 + 2 * DPR); sctx.moveTo(fx0 + 10 * DPR, tb + 4 * DPR); sctx.lineTo(fx0 + 14 * DPR, fy0 + 2 * DPR); sctx.moveTo(fx0 - 30 * DPR, tb); sctx.lineTo(fx0 - 46 * DPR, fy0 + 2 * DPR); sctx.stroke(); sctx.fillStyle = 'rgba(200,200,215,0.7)'; sctx.beginPath(); sctx.ellipse(fx0, tb, 28 * DPR, 7 * DPR, 0, 0, 7); sctx.fill(); sctx.beginPath(); sctx.moveTo(fx0 + 26 * DPR, tb); sctx.lineTo(fx0 + 40 * DPR, tb - 8 * DPR); sctx.lineTo(fx0 + 40 * DPR, tb + 8 * DPR); sctx.fill(); tag('Tripod fish', fx0 - 40 * DPR, tb - 16 * DPR, 0.55); sctx.fillStyle = 'rgba(200,120,140,0.7)'; for (var q = 0; q < 3; q++) { sctx.beginPath(); sctx.ellipse(fx0 + (110 + q * 60) * DPR, fy0 + (10 + q * 4) * DPR, 18 * DPR, 6 * DPR, 0.1 * q, 0, 7); sctx.fill(); } tag('Sea cucumbers', fx0 + 110 * DPR, fy0 + 36 * DPR, 0.5); }
+      /* amphipods swarming near the bottom */
+      var ay0 = vis(10500, 100 * DPR);
+      if (ay0 !== null) { sctx.fillStyle = 'rgba(240,230,220,0.7)'; for (var q = 0; q < 30; q++) { var ax = W * (0.25 + 0.5 * ((q * 0.618) % 1)) + Math.sin(T * 2 + q) * 20 * DPR, ay = ay0 + Math.cos(T * 1.7 + q * 2) * 40 * DPR + (q % 5) * 12 * DPR; sctx.beginPath(); sctx.ellipse(ax, ay, 4 * DPR, 1.8 * DPR, Math.sin(q), 0, 7); sctx.fill(); } tag('Giant amphipods', W * 0.25, ay0 - 50 * DPR, 0.5); }
       sctx.save(); sctx.globalCompositeOperation = 'lighter';
       /* jellyfish */
       jelly.forEach(function (j) {
