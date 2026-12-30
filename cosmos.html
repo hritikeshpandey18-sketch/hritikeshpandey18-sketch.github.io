@@ -1389,6 +1389,157 @@ html, .page { overflow-x: clip; }
   .lc { padding: 14px; } .lc-row ol { gap: 8px; } .lc-row li { padding: 12px 6px; }
   .bhx { padding: 18px; }
 }
+
+/* ---------- Chapter IV: Life & us ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cpanel figcaption > b { display: block; font: 700 1.05rem var(--display); color: var(--fg); }
+.cpanel figcaption > span { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+figure.cpanel { margin: 0; }
+
+/* Population */
+.pop { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 0; overflow: hidden; }
+.pop-live { padding: clamp(20px, 3vw, 34px); border-right: 1px solid var(--line); display: grid; align-content: center; gap: 12px; background: radial-gradient(90% 70% at 0% 0%, rgba(143, 208, 255, 0.1), transparent 70%); }
+.pop-k { display: flex; align-items: center; gap: 8px; font: 700 .78rem var(--body); letter-spacing: .1em; text-transform: uppercase; color: #8fd0ff; }
+.pop-k span { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.pop-k .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4d5e; animation: livep 1.8s infinite; }
+.pop-n { font: 600 clamp(1.9rem, 3.4vw, 2.7rem)/1.05 var(--mono); color: #fff; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pop-rate { display: grid; gap: 6px; }
+.pop-rate li { font-size: .92rem; }
+.pop-rate b { color: var(--fg); margin-right: 4px; }
+.pop-chart { margin: 0; padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 10px; }
+.pc-wrap { position: relative; }
+.pc-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pc-wrap .grid line { stroke: rgba(160, 178, 255, 0.1); }
+.pc-wrap .axis text { fill: var(--muted); font: 500 11px var(--mono); }
+.pc-wrap .ln { fill: none; stroke: #8fd0ff; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pc-wrap .ln.proj { stroke-dasharray: 5 5; opacity: .75; }
+.pc-wrap .ar { fill: url(#popfill); }
+.pc-wrap .ms circle { fill: #8fd0ff; stroke: #0b1022; stroke-width: 2; }
+.pc-wrap .ms text { fill: var(--text); font: 600 11px var(--body); }
+.pc-wrap .ms text.y { fill: var(--muted); font: 500 10px var(--mono); }
+.pc-wrap .xh { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1; }
+.pc-wrap .xd { fill: #fff; stroke: #8fd0ff; stroke-width: 2; }
+.pc-tip { position: absolute; top: 0; pointer-events: none; padding: 7px 10px; border-radius: 10px; background: rgba(4, 8, 22, 0.94); border: 1px solid var(--line-hi); font-size: .8rem; color: var(--text); white-space: nowrap; transform: translate(-50%, -110%); opacity: 0; transition: opacity .15s; }
+.pc-tip b { color: #fff; font-family: var(--mono); }
+.pc-wrap .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.pop.in .pc-wrap .draw, html:not(.anim) .pc-wrap .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s cubic-bezier(.3, .7, .2, 1) .2s; }
+.pop-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.pop-facts li { padding: 16px 18px; border-radius: 16px; background: rgba(10, 16, 38, 0.75); border: 1px solid var(--line); border-left: 3px solid var(--c); display: grid; gap: 4px; }
+.pop-facts b { font: 700 1.3rem var(--display); color: var(--fg); }
+.pop-facts span { font-size: .86rem; line-height: 1.5; }
+
+/* Horizontal bars */
+.bars-fig { padding: clamp(18px, 2.6vw, 28px); display: grid; align-content: start; gap: 10px; }
+.bars-fig .mt { margin-top: 12px; }
+.hbars { display: grid; gap: 9px; }
+.hbars li { display: grid; grid-template-columns: minmax(120px, 38%) minmax(0, 1fr) 3.4em; align-items: center; gap: 10px; font-size: .88rem; border-radius: 6px; transition: background .2s; }
+.hbars li:hover { background: rgba(160, 178, 255, 0.05); }
+.hbars li span { color: var(--text); line-height: 1.3; }
+.hbars li i { position: relative; height: 12px; border-radius: 0 4px 4px 0; background: rgba(160, 178, 255, 0.07); overflow: hidden; }
+.hbars li i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); border-radius: 0 4px 4px 0; background: var(--c); transform-origin: 0 50%; transition: transform 1.3s cubic-bezier(.2, .8, .2, 1); }
+html.anim .reveal:not(.in) .hbars li i::after { transform: scaleX(0); }
+.hbars li:nth-child(2) i::after { transition-delay: .08s; } .hbars li:nth-child(3) i::after { transition-delay: .16s; } .hbars li:nth-child(4) i::after { transition-delay: .24s; } .hbars li:nth-child(5) i::after { transition-delay: .32s; } .hbars li:nth-child(6) i::after { transition-delay: .4s; }
+.hbars li b { font: 600 .86rem var(--mono); color: var(--fg); text-align: right; }
+
+/* Decline */
+.dec { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 14px; }
+.dec-hero { padding: clamp(20px, 3vw, 32px); display: grid; align-content: center; gap: 10px; background: radial-gradient(100% 80% at 0% 0%, rgba(255, 143, 107, 0.16), transparent 70%), linear-gradient(180deg, rgba(14, 22, 48, 0.86), rgba(7, 12, 30, 0.9)); }
+.dec-big { font: 700 clamp(4rem, 8vw, 6.5rem)/.9 var(--display); color: #ff8f6b; letter-spacing: -0.05em; }
+.dec-big b { color: inherit; }
+.dec-hero > p:nth-child(2) { font-size: 1.05rem; color: var(--fg); }
+.bio { padding: clamp(18px, 2.6vw, 28px); display: grid; align-content: start; gap: 8px; }
+.bio-h { margin-top: 10px !important; font: 700 .76rem var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.stack { display: flex; gap: 2px; height: 40px; border-radius: 6px; overflow: hidden; }
+.stack i { flex: 0 0 calc(var(--w) - 2px); background: var(--c); display: flex; align-items: center; padding-left: 10px; min-width: 6px; transform-origin: 0 50%; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+html.anim .reveal:not(.in) .stack i { transform: scaleX(0); }
+.stack i span { font: 700 .78rem var(--body); color: #0a0f22; white-space: nowrap; overflow: hidden; }
+.bio-note { font-size: .86rem; }
+.sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--c); }
+
+/* In danger */
+.danger { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: 14px; align-items: start; }
+.last { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.last li { position: relative; padding: 18px; border-radius: 18px; background: rgba(10, 16, 38, 0.78); border: 1px solid var(--line); overflow: hidden; transition: transform .3s, border-color .3s; }
+.last li:hover { transform: translateY(-4px); border-color: rgba(255, 106, 106, 0.45); }
+.last .st { display: inline-flex; align-items: center; gap: 6px; font: 700 .66rem var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.last .st.cr { color: #ffb3b3; background: rgba(255, 90, 90, 0.12); border: 1px solid rgba(255, 90, 90, 0.35); }
+.last .st.cr::before { content: "!"; display: grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: #ff6a6a; color: #1a0505; font-size: .6rem; }
+.last .ln { display: block; margin-top: 10px; font: 700 2rem var(--display); color: #fff; letter-spacing: -0.03em; }
+.last .ln::after { content: " left"; font: 600 .8rem var(--body); color: var(--muted); letter-spacing: 0; }
+.last h3 { font: 700 1.1rem var(--display); margin: 2px 0 6px; color: #ffcf5a; }
+.last p { font-size: .86rem; line-height: 1.55; }
+
+/* Gone forever */
+.gone { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gone li { position: relative; padding: 20px 18px 18px; border-radius: 18px; background: linear-gradient(180deg, rgba(207, 214, 234, 0.05), rgba(8, 12, 28, 0.85)); border: 1px solid var(--line); display: grid; align-content: start; gap: 4px; filter: grayscale(.4); transition: filter .4s, transform .3s, border-color .3s; }
+.gone li:hover { filter: none; transform: translateY(-4px); border-color: rgba(207, 214, 234, 0.35); }
+.gone li::after { content: "†"; position: absolute; right: 16px; top: 12px; font: 400 1.6rem var(--display); color: rgba(207, 214, 234, 0.25); }
+.gone .gy { font: 600 .82rem var(--mono); color: var(--muted); }
+.gone h3 { font: 700 1.2rem var(--display); color: var(--fg); }
+.gone .gp { font-size: .78rem; font-weight: 700; color: #cfd6ea; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px !important; }
+.gone p { font-size: .86rem; line-height: 1.55; }
+.gone .gc { margin-top: 8px !important; padding-top: 8px; border-top: 1px dashed var(--line-hi); font: 600 .74rem var(--mono); color: #ff9a8a; }
+.gone li.ind { border-color: rgba(255, 153, 51, 0.4); }
+.gone li.ind .gp { color: #ffb366; }
+
+/* Footprint */
+.dmg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dmg li { position: relative; padding: 20px 18px; border-radius: 18px; background: rgba(10, 16, 38, 0.78); border: 1px solid var(--line); overflow: hidden; transition: transform .3s, border-color .3s; }
+.dmg li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); box-shadow: 0 0 16px var(--c); }
+.dmg li:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.dmg b { display: block; font: 700 1.6rem/1.1 var(--display); color: var(--c); letter-spacing: -0.02em; }
+.dmg h3 { font: 700 .98rem var(--body); color: var(--fg); margin: 4px 0 8px; }
+.dmg p { font-size: .85rem; line-height: 1.55; }
+.dmg2 { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 14px; margin-top: 14px; }
+.ovs { padding: clamp(18px, 2.6vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: center; text-align: center; }
+.ovs-ring { max-width: 170px; }
+.ovs-ring { width: 100%; transform: rotate(-90deg); }
+.ovs-ring text { transform: rotate(90deg); transform-origin: 100px 100px; }
+.ovs-track { fill: none; stroke: rgba(126, 226, 168, 0.18); stroke-width: 14; }
+.ovs-arc { fill: none; stroke: #ff6a6a; stroke-width: 14; stroke-linecap: butt; stroke-dasharray: 56 100; stroke-dashoffset: 0; transition: stroke-dasharray 1.6s cubic-bezier(.2, .8, .2, 1) .2s; }
+html.anim .reveal:not(.in) .ovs-arc { stroke-dasharray: 0 100; }
+.ovs-d { fill: #fff; font: 700 22px var(--display); }
+.ovs-s { fill: var(--muted); font: 600 9.5px var(--body); }
+.ovs h3, .pb h3 { font: 700 1.25rem var(--display); margin-bottom: 8px; }
+.ovs p, .pb p { font-size: .9rem; }
+.pb { padding: clamp(18px, 2.6vw, 28px); display: grid; gap: 14px; }
+.pb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pb-grid li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; align-items: center; padding: 10px; border-radius: 12px; font-size: .82rem; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.pb-grid li i { grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: .8rem; font-weight: 800; }
+.pb-grid li span { font: 600 .7rem var(--mono); }
+.pb-grid li.x { background: rgba(255, 90, 90, 0.08); border: 1px solid rgba(255, 90, 90, 0.3); }
+.pb-grid li.x i { background: #ff6a6a; color: #1a0505; }
+.pb-grid li.x span { color: #ffb3b3; }
+.pb-grid li.ok { background: rgba(126, 226, 168, 0.08); border: 1px solid rgba(126, 226, 168, 0.3); }
+.pb-grid li.ok i { background: #7ee2a8; color: #04210f; }
+.pb-grid li.ok span { color: #a7f0c6; }
+
+/* What's working */
+.win { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.win li { position: relative; padding: 22px 20px; border-radius: 20px; background: linear-gradient(160deg, rgba(126, 226, 168, 0.1), rgba(8, 14, 34, 0.86) 55%); border: 1px solid rgba(126, 226, 168, 0.22); transition: transform .3s, border-color .3s; }
+.win li:hover { transform: translateY(-4px); border-color: rgba(126, 226, 168, 0.5); }
+.win b { display: block; font: 700 2rem/1.05 var(--display); color: #7ee2a8; letter-spacing: -0.03em; }
+.win h3 { font: 700 1rem var(--body); color: var(--fg); margin: 4px 0 8px; }
+.win p { font-size: .87rem; line-height: 1.55; }
+
+@media (max-width: 1100px) {
+  .dec { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dec-hero { grid-column: 1 / -1; }
+  .gone, .dmg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pop-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pop, .danger, .dmg2 { grid-template-columns: minmax(0, 1fr); }
+  .pop-live { border-right: 0; border-bottom: 1px solid var(--line); }
+  .gone, .dmg, .win { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .dec, .last, .gone, .dmg, .win, .pop-facts { grid-template-columns: minmax(0, 1fr); }
+  .ovs { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .ovs-ring { width: 170px; }
+  .pb-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hbars li { grid-template-columns: minmax(96px, 40%) minmax(0, 1fr) 3.2em; font-size: .8rem; }
+}
 </style>
 </head>
 <body>
@@ -1459,6 +1610,7 @@ html, .page { overflow-x: clip; }
           <a class="c-chip" href="#space" style="--c:#8fd0ff"><i>I</i>Space</a>
           <a class="c-chip" href="#earth-ch" style="--c:#7ee2a8"><i>II</i>Earth</a>
           <a class="c-chip" href="#ocean" style="--c:#4fb8ff"><i>III</i>Ocean</a>
+          <a class="c-chip" href="#life" style="--c:#ff8f6b"><i>IV</i>Life &amp; us</a>
         </div>
         <dl class="c-quick reveal">
           <div><dt><b data-count="13.8" data-dec="1">13.8</b> bn</dt><dd>years since the Big Bang</dd></div>
@@ -1913,6 +2065,193 @@ html, .page { overflow-x: clip; }
     </div>
   </section>
 
+  <!-- ============ Chapter IV: Life & us ============ -->
+  <section class="sec chap-sec" id="life" style="--c:#ff8f6b">
+    <div class="wrap">
+      <header class="chap reveal"><span class="chap-n" aria-hidden="true">04</span><div><p class="eyebrow">Chapter four</p><h2>Life &amp; us</h2><p>Earth is home to an estimated 8.7 million species. One of them now reshapes the whole planet: its land, its air, its oceans and every other living thing. Many scientists call this era the Anthropocene, the age of humans. Here is what that looks like, in numbers.</p></div></header>
+    </div>
+  </section>
+
+  <!-- Population -->
+  <section class="sec" id="people" style="--c:#8fd0ff">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="earth"></span>Population</p><h2>Eight billion of us, and counting</h2><p>For almost all of history there were fewer than a billion people. Then medicine, clean water and farming changed everything: it took 200,000 years to reach 1 billion, and just 12 years to go from 7 to 8 billion.</p></header>
+      <div class="pop cpanel reveal">
+        <div class="pop-live">
+          <p class="pop-k"><i class="dot"></i>People alive right now <span>(estimate)</span></p>
+          <p class="pop-n" id="pop-n">8,300,000,000</p>
+          <ul class="pop-rate">
+            <li><b>~4.2</b> births every second</li>
+            <li><b>~2</b> deaths every second</li>
+            <li><b>+70 million</b> people a year</li>
+          </ul>
+          <p class="fine">Estimated live from United Nations projections (World Population Prospects 2024).</p>
+        </div>
+        <figure class="pop-chart">
+          <figcaption><b>World population, 1800 – 2100</b><span>Billions of people · dashed line is the UN's projection</span></figcaption>
+          <div class="pc-wrap" id="pop-chart"></div>
+          <table class="sr-only" id="pop-table"><caption>World population in billions</caption><thead><tr><th>Year</th><th>Billions</th></tr></thead><tbody></tbody></table>
+        </figure>
+      </div>
+      <ul class="pop-facts reveal">
+        <li style="--c:#ff9933"><b>1.46 billion</b><span>people live in India, the world's most populous country since 2023, just ahead of China.</span></li>
+        <li style="--c:#8fd0ff"><b>57%</b><span>of humanity now lives in cities, rising to about two thirds by 2050.</span></li>
+        <li style="--c:#7ee2a8"><b>73 years</b><span>is the average life expectancy worldwide today. In 1900 it was about 32.</span></li>
+        <li style="--c:#ffcf5a"><b>2.2 children</b><span>per woman is the global average, down from 5 in the 1960s. Growth is slowing and should peak at about 10.3 billion in the 2080s.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Wildlife decline -->
+  <section class="sec" id="decline" style="--c:#ff8f6b">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mars"></span>Wildlife in decline</p><h2>The wild is shrinking</h2><p>While our numbers have soared, wild animal populations have collapsed. The Living Planet Index tracks almost 35,000 populations of mammals, birds, fish, reptiles and amphibians around the world.</p></header>
+      <div class="dec reveal">
+        <div class="dec-hero cpanel">
+          <p class="dec-big"><b data-count="73">73</b>%</p>
+          <p>average fall in the size of monitored wildlife populations since 1970.</p>
+          <p class="fine">Source: WWF Living Planet Report 2024. It measures the average change in population size, not the share of animals lost.</p>
+        </div>
+        <figure class="cpanel bars-fig">
+          <figcaption><b>Average decline since 1970, by habitat</b></figcaption>
+          <ul class="hbars" style="--c:#ff8f6b">
+            <li style="--v:85"><span>Freshwater</span><i></i><b>−85%</b></li>
+            <li style="--v:69"><span>On land</span><i></i><b>−69%</b></li>
+            <li style="--v:56"><span>Ocean</span><i></i><b>−56%</b></li>
+          </ul>
+          <figcaption class="mt"><b>By region</b></figcaption>
+          <ul class="hbars" style="--c:#ff8f6b">
+            <li style="--v:95"><span>Latin America &amp; Caribbean</span><i></i><b>−95%</b></li>
+            <li style="--v:76"><span>Africa</span><i></i><b>−76%</b></li>
+            <li style="--v:60"><span>Asia &amp; the Pacific</span><i></i><b>−60%</b></li>
+            <li style="--v:39"><span>North America</span><i></i><b>−39%</b></li>
+            <li style="--v:35"><span>Europe &amp; Central Asia</span><i></i><b>−35%</b></li>
+          </ul>
+        </figure>
+        <figure class="cpanel bio">
+          <figcaption><b>Who makes up the weight of life?</b><span>Share of total body mass, by weight</span></figcaption>
+          <p class="bio-h">Mammals</p>
+          <div class="stack" role="img" aria-label="Mammals by weight: livestock 60 percent, humans 36 percent, wild mammals 4 percent">
+            <i style="--w:60%;--c:#ff8f6b"><span>Livestock 60%</span></i><i style="--w:36%;--c:#ffcf5a"><span>Humans 36%</span></i><i style="--w:4%;--c:#7ee2a8"></i>
+          </div>
+          <p class="bio-note"><span class="sw" style="--c:#7ee2a8"></span>Wild mammals: just <b>4%</b>. Every elephant, whale, tiger and mouse together.</p>
+          <p class="bio-h">Birds</p>
+          <div class="stack" role="img" aria-label="Birds by weight: farmed poultry 70 percent, wild birds 30 percent">
+            <i style="--w:70%;--c:#ff8f6b"><span>Farmed poultry 70%</span></i><i style="--w:30%;--c:#7ee2a8"><span>Wild 30%</span></i>
+          </div>
+          <p class="fine">Source: Bar-On, Phillips &amp; Milo, PNAS 2018.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- In danger -->
+  <section class="sec" id="danger" style="--c:#ffcf5a">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="venus"></span>In danger</p><h2>A million species at risk</h2><p>The world's leading biodiversity panel, IPBES, estimates that around 1 million animal and plant species are threatened with extinction, many within decades. The IUCN Red List has assessed more than 170,000 species, and over 47,000 of them are threatened.</p></header>
+      <div class="danger reveal">
+        <figure class="cpanel bars-fig">
+          <figcaption><b>Share of species threatened with extinction</b><span>By group, of the species assessed by the IUCN</span></figcaption>
+          <ul class="hbars" style="--c:#ffcf5a">
+            <li style="--v:44"><span>Reef-building corals</span><i></i><b>44%</b></li>
+            <li style="--v:41"><span>Amphibians</span><i></i><b>41%</b></li>
+            <li style="--v:37"><span>Sharks &amp; rays</span><i></i><b>37%</b></li>
+            <li style="--v:34"><span>Conifers</span><i></i><b>34%</b></li>
+            <li style="--v:26"><span>Mammals</span><i></i><b>26%</b></li>
+            <li style="--v:11"><span>Birds</span><i></i><b>11%</b></li>
+          </ul>
+          <p class="fine">Main causes: habitat loss, overhunting and overfishing, climate change, pollution and invasive species.</p>
+        </figure>
+        <ul class="last">
+          <li><span class="st cr">Critically endangered</span><b class="ln">~10</b><h3>Vaquita</h3><p>The world's smallest porpoise, found only in Mexico's Gulf of California. Drowned in illegal fishing nets.</p></li>
+          <li><span class="st cr">Critically endangered</span><b class="ln">~50</b><h3>Javan rhino</h3><p>Every one left lives in a single national park in Indonesia. Poaching for horn is the biggest threat.</p></li>
+          <li><span class="st cr">Critically endangered</span><b class="ln">~150</b><h3>Great Indian bustard</h3><p>One of the world's heaviest flying birds, mostly in Rajasthan. Many die flying into power lines.</p></li>
+          <li><span class="st cr">Critically endangered</span><b class="ln">~100</b><h3>Amur leopard</h3><p>The rarest big cat, in the forests of Russia's far east and northeast China. Recovering slowly from about 30.</p></li>
+          <li><span class="st cr">Critically endangered</span><b class="ln">~240</b><h3>Kākāpō</h3><p>A flightless, night-active parrot from New Zealand. Every bird is named and tracked by conservationists.</p></li>
+          <li><span class="st cr">Critically endangered</span><b class="ln">~14,000</b><h3>Sumatran orangutan</h3><p>Its rainforest is being cleared for palm oil plantations, logging and roads.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gone forever -->
+  <section class="sec" id="extinct" style="--c:#cfd6ea">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mercury"></span>Gone forever</p><h2>Species we will never see again</h2><p>More than 900 species have been recorded as extinct since the year 1500, and many more vanished before anyone named them. Scientists estimate that species are now disappearing tens to hundreds of times faster than the natural rate. Extinction is the one change that can never be undone.</p></header>
+      <ol class="gone reveal">
+        <li><span class="gy">1662</span><h3>Dodo</h3><p class="gp">Mauritius</p><p>A flightless pigeon that had never met predators. Sailors hunted it, and the rats, pigs and monkeys they brought ate its eggs. Gone within a century of its discovery.</p><p class="gc">Hunting · invasive species</p></li>
+        <li><span class="gy">1768</span><h3>Steller's sea cow</h3><p class="gp">Bering Sea</p><p>A gentle, 8-metre relative of the manatee. Hunted to extinction just 27 years after scientists first described it.</p><p class="gc">Hunting</p></li>
+        <li><span class="gy">1844</span><h3>Great auk</h3><p class="gp">North Atlantic</p><p>A penguin-like seabird killed for feathers, meat and oil. The last known pair was killed on an Icelandic island in 1844.</p><p class="gc">Hunting · collectors</p></li>
+        <li><span class="gy">1883</span><h3>Quagga</h3><p class="gp">South Africa</p><p>A half-striped zebra hunted for meat and hides. The last one died in Amsterdam Zoo, before anyone realised it was the last.</p><p class="gc">Hunting</p></li>
+        <li><span class="gy">1914</span><h3>Passenger pigeon</h3><p class="gp">North America</p><p>Once perhaps the most numerous bird on Earth, with flocks of billions that darkened the sky for hours. Martha, the last one, died at Cincinnati Zoo.</p><p class="gc">Mass hunting · forest loss</p></li>
+        <li><span class="gy">1936</span><h3>Thylacine</h3><p class="gp">Tasmania, Australia</p><p>The "Tasmanian tiger", a striped marsupial predator. Farmers were paid a bounty for each one killed. The last known animal died in a zoo in Hobart.</p><p class="gc">Bounty hunting · habitat loss</p></li>
+        <li class="ind"><span class="gy">1952</span><h3>Cheetah, in India</h3><p class="gp">India</p><p>India's last known cheetahs were shot in 1947, and the species was declared extinct in the country in 1952. Since 2022, Project Cheetah has been bringing African cheetahs to Kuno National Park.</p><p class="gc">Hunting · habitat loss</p></li>
+        <li><span class="gy">1989</span><h3>Golden toad</h3><p class="gp">Costa Rica</p><p>A bright orange toad from a single cloud forest. Last seen in 1989, it is linked to climate change and a deadly fungal disease that is still killing amphibians worldwide.</p><p class="gc">Climate · disease</p></li>
+        <li><span class="gy">2006</span><h3>Baiji</h3><p class="gp">Yangtze River, China</p><p>The Yangtze river dolphin, 20 million years old as a lineage. A 2006 survey found none, and it was declared functionally extinct.</p><p class="gc">Fishing nets · dams · boat traffic</p></li>
+        <li><span class="gy">2011</span><h3>Western black rhino</h3><p class="gp">Cameroon</p><p>Declared extinct after years of poaching for its horn, which is made of the same material as fingernails.</p><p class="gc">Poaching</p></li>
+        <li><span class="gy">2012</span><h3>Pinta Island tortoise</h3><p class="gp">Galápagos</p><p>Lonesome George lived alone for 40 years as the last of his kind. When he died, his species died with him.</p><p class="gc">Hunting · invasive goats</p></li>
+        <li><span class="gy">2016</span><h3>Bramble Cay melomys</h3><p class="gp">Great Barrier Reef, Australia</p><p>A small rodent from one tiny island. Rising seas and storm surges destroyed its home, making it the first mammal known to be wiped out by climate change.</p><p class="gc">Climate change</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Our footprint -->
+  <section class="sec" id="damage" style="--c:#ff6a6a">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="mars"></span>Our footprint</p><h2>What humans have done to the planet</h2><p>No other species has changed Earth this much, this fast. These are the measurements scientists track.</p></header>
+      <ul class="dmg reveal">
+        <li style="--c:#ff8f6b"><b>75%</b><h3>of land altered</h3><p>Three quarters of Earth's ice-free land has been significantly changed by people. About half of all habitable land is now used for farming.</p></li>
+        <li style="--c:#7ee2a8"><b>6.7 million ha</b><h3>of rainforest lost in 2024</h3><p>A record loss of tropical primary forest, much of it from fires: about 18 football pitches every minute.</p></li>
+        <li style="--c:#ffcf5a"><b>37 billion t</b><h3>of CO₂ a year</h3><p>Carbon dioxide from burning fossil fuels hit another record in 2024. It stays in the air for centuries, warming the planet.</p></li>
+        <li style="--c:#8fd0ff"><b>270 billion t</b><h3>of glacier ice lost a year</h3><p>The world's glaciers are melting faster than at any time on record, raising sea levels and threatening water supplies for billions.</p></li>
+        <li style="--c:#ff8fb1"><b>400 million t</b><h3>of plastic made a year</h3><p>Less than 10% of it is ever recycled. Microplastics are now found from Everest to the deepest trenches, and inside our own blood.</p></li>
+        <li style="--c:#a78bfa"><b>~7 million</b><h3>early deaths a year</h3><p>Air pollution, from traffic, industry and household fires, is one of the world's biggest health risks, according to the WHO.</p></li>
+        <li style="--c:#4fb8ff"><b>35%</b><h3>of wetlands gone since 1970</h3><p>Wetlands filter water, store carbon and protect against floods, and they are disappearing three times faster than forests.</p></li>
+        <li style="--c:#4fd6d0"><b>~50%</b><h3>of coral cover lost</h3><p>Half of the world's living coral has disappeared since the 1950s, from heat, pollution and overfishing.</p></li>
+      </ul>
+      <div class="dmg2 reveal">
+        <figure class="cpanel ovs">
+          <svg viewBox="0 0 200 200" class="ovs-ring" role="img" aria-label="Earth Overshoot Day 2025 fell on 24 July, 56 percent of the way through the year">
+            <circle cx="100" cy="100" r="80" class="ovs-track"/>
+            <circle cx="100" cy="100" r="80" class="ovs-arc" pathLength="100"/>
+            <text x="100" y="95" text-anchor="middle" class="ovs-d">24 July</text>
+            <text x="100" y="117" text-anchor="middle" class="ovs-s">Overshoot Day 2025</text>
+          </svg>
+          <figcaption><h3>Earth Overshoot Day</h3><p>Each year, Global Footprint Network works out the day when humanity has used up all the resources nature can renew in that year. In 2025 it fell on <b>24 July</b>. For the rest of the year we live on credit: overfishing, cutting forests faster than they grow and piling CO₂ into the air. We use nature as if we had <b>1.8 Earths</b>.</p></figcaption>
+        </figure>
+        <figure class="cpanel pb">
+          <figcaption><h3>Planetary boundaries</h3><p>Scientists define nine limits that keep Earth stable and safe for humanity. The 2025 Planetary Health Check found that <b>seven of the nine have been crossed</b>.</p></figcaption>
+          <ul class="pb-grid">
+            <li class="x"><i aria-hidden="true">✕</i>Climate change<span>Crossed</span></li>
+            <li class="x"><i aria-hidden="true">✕</i>Loss of biodiversity<span>Crossed</span></li>
+            <li class="x"><i aria-hidden="true">✕</i>Land use change<span>Crossed</span></li>
+            <li class="x"><i aria-hidden="true">✕</i>Freshwater change<span>Crossed</span></li>
+            <li class="x"><i aria-hidden="true">✕</i>Nitrogen &amp; phosphorus pollution<span>Crossed</span></li>
+            <li class="x"><i aria-hidden="true">✕</i>Novel chemicals &amp; plastics<span>Crossed</span></li>
+            <li class="x"><i aria-hidden="true">✕</i>Ocean acidification<span>Crossed</span></li>
+            <li class="ok"><i aria-hidden="true">✓</i>Ozone layer<span>Safe</span></li>
+            <li class="ok"><i aria-hidden="true">✓</i>Aerosols in the air<span>Safe</span></li>
+          </ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's working -->
+  <section class="sec" id="working" style="--c:#7ee2a8">
+    <div class="wrap">
+      <header class="sec-head reveal"><p class="eyebrow"><span class="globe" data-g="earth"></span>What's working</p><h2>We can turn this around. We already have.</h2><p>When people act together, nature recovers faster than most expect. These are real comebacks.</p></header>
+      <ul class="win reveal">
+        <li><b><span data-count="3682" data-sep="1">3,682</span></b><h3>wild tigers in India</h3><p>Up from 1,411 in 2006. India is now home to about three quarters of the world's wild tigers, thanks to Project Tiger and protected reserves.</p></li>
+        <li><b>2066</b><h3>ozone hole healed</h3><p>After the world banned ozone-destroying chemicals in 1987, the ozone layer is on track to recover over Antarctica by around 2066.</p></li>
+        <li><b>~25,000</b><h3>humpback whales</h3><p>In the South Atlantic, humpbacks recovered from about 450 to around 25,000 after commercial whaling was banned.</p></li>
+        <li><b>1,000+</b><h3>mountain gorillas</h3><p>Fewer than 300 were left in the 1980s. Protection and eco-tourism brought them back, and they are no longer critically endangered.</p></li>
+        <li><b>32%</b><h3>of electricity is renewable</h3><p>Solar, wind and hydropower made about a third of the world's electricity in 2024, and solar is growing faster than any energy source in history.</p></li>
+        <li><b>Vulnerable</b><h3>giant panda, upgraded</h3><p>In 2016 the panda moved from Endangered to Vulnerable after decades of forest protection in China.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Outro -->
   <section class="sec" id="outro">
     <div class="wrap">
@@ -1924,7 +2263,7 @@ html, .page { overflow-x: clip; }
       </div>
       <details class="sources reveal">
         <summary>Sources and image credits</summary>
-        <p>Facts are drawn from NASA, ESA, ISRO, NOAA, USGS, the IPCC, the World Meteorological Organization, the UN Food and Agriculture Organization, the Seabed 2030 project and the Event Horizon Telescope collaboration. Figures are rounded and some, such as moon counts, change as new discoveries are made.</p>
+        <p>Facts are drawn from NASA, ESA, ISRO, NOAA, USGS, the IPCC, the World Meteorological Organization, the UN Food and Agriculture Organization, the Seabed 2030 project, the Event Horizon Telescope collaboration, the UN World Population Prospects 2024, the WWF Living Planet Report 2024, the IUCN Red List, IPBES, Global Forest Watch, the Global Carbon Project, Global Footprint Network, the Planetary Health Check 2025 and India's National Tiger Conservation Authority. Figures are rounded and some, such as moon counts, change as new discoveries are made.</p>
         <p>Globe texture: NASA Goddard Space Flight Center, image by Reto Stöckli, enhancements by Robert Simmon, via <a href="https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. City lights: NASA Earth Observatory (public domain). Live data: <a href="https://wheretheiss.at/" target="_blank" rel="noopener">Where the ISS at?</a> and <a href="https://apod.nasa.gov/" target="_blank" rel="noopener">NASA APOD</a>. All other visuals are drawn live in your browser.</p>
       </details>
     </div>
@@ -1935,6 +2274,7 @@ html, .page { overflow-x: clip; }
   <a href="#space" style="--c:#8fd0ff"><i></i>Space</a>
   <a href="#earth-ch" style="--c:#7ee2a8"><i></i>Earth</a>
   <a href="#ocean" style="--c:#4fb8ff"><i></i>Ocean</a>
+  <a href="#life" style="--c:#ff8f6b"><i></i>Life</a>
 </nav>
 
 
@@ -2715,10 +3055,57 @@ html, .page { overflow-x: clip; }
     requestAnimationFrame(frame);
   })();
 
+
+  /* ---------- Population: live estimate and chart ---------- */
+  (function () {
+    var nEl = $('pop-n'), host = $('pop-chart'); if (!host) return;
+    /* UN WPP 2024 medium variant: ~8.23 billion on 1 July 2025, growing by roughly 69 million a year */
+    var BASE = 8.232e9, T0 = Date.UTC(2025, 6, 1), RATE = 69e6 / (365.25 * 86400000);
+    function tick() { if (nEl) nEl.textContent = Math.round(BASE + (Date.now() - T0) * RATE).toLocaleString('en-US'); }
+    tick(); setInterval(tick, 250);
+    var D = [[1800, 0.98], [1804, 1], [1850, 1.26], [1900, 1.65], [1927, 2], [1950, 2.5], [1960, 3], [1974, 4], [1987, 5], [1999, 6], [2011, 7], [2022, 8], [2025, 8.23]];
+    var P = [[2025, 8.23], [2030, 8.57], [2040, 9.19], [2050, 9.66], [2060, 9.98], [2070, 10.2], [2084, 10.29], [2100, 10.18]];
+    var VW = 760, VH = 330, L = 40, R = 16, Tp = 18, B = 34, x0 = 1800, x1 = 2100, ymax = 11;
+    function X(y) { return L + (y - x0) / (x1 - x0) * (VW - L - R); }
+    function Y(v) { return Tp + (1 - v / ymax) * (VH - Tp - B); }
+    function path(a) { return a.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' '); }
+    var s = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" aria-hidden="true"><defs><linearGradient id="popfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".28"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></linearGradient></defs>';
+    s += '<g class="grid">'; for (var g = 2; g <= 10; g += 2) s += '<line x1="' + L + '" x2="' + (VW - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/>'; s += '</g>';
+    s += '<g class="axis">'; for (g = 0; g <= 10; g += 2) s += '<text x="' + (L - 8) + '" y="' + (Y(g) + 4) + '" text-anchor="end">' + g + '</text>';
+    [1800, 1850, 1900, 1950, 2000, 2050, 2100].forEach(function (yr) { s += '<text x="' + X(yr) + '" y="' + (VH - 10) + '" text-anchor="middle">' + yr + '</text>'; }); s += '</g>';
+    var all = D.concat(P.slice(1));
+    s += '<path class="ar" d="' + path(all) + ' L' + X(2100) + ' ' + Y(0) + ' L' + X(1800) + ' ' + Y(0) + ' Z"/>';
+    s += '<path class="ln draw" d="' + path(D) + '"/><path class="ln proj" d="' + path(P) + '"/>';
+    s += '<g class="ms">';
+    [[1804, 1, '1 bn', 'start'], [1927, 2, '2 bn', 'end'], [1974, 4, '4 bn', 'end'], [1999, 6, '6 bn', 'end'], [2022, 8, '8 bn, 2022', 'end'], [2084, 10.29, 'Peak ~10.3 bn', 'middle']].forEach(function (m) {
+      var cx = X(m[0]), cy = Y(m[1]), dx = m[3] === 'end' ? -8 : m[3] === 'start' ? 8 : 0, dy = m[3] === 'middle' ? -12 : -6;
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="4"/><text x="' + (cx + dx) + '" y="' + (cy + dy) + '" text-anchor="' + m[3] + '">' + m[2] + '</text>';
+      if (m[3] !== 'middle') s += '<text class="y" x="' + (cx + dx) + '" y="' + (cy + dy + 12) + '" text-anchor="' + m[3] + '">' + m[0] + '</text>';
+    });
+    s += '</g><line class="xh" y1="' + Tp + '" y2="' + (VH - B) + '" x1="-10" x2="-10" opacity="0"/><circle class="xd" r="5" cx="-10" cy="-10" opacity="0"/>';
+    s += '<rect x="' + L + '" y="0" width="' + (VW - L - R) + '" height="' + VH + '" fill="transparent" class="hit"/></svg><div class="pc-tip"></div>';
+    host.innerHTML = s;
+    var svg = host.querySelector('svg'), ln = host.querySelector('.ln.draw'), xh = host.querySelector('.xh'), xd = host.querySelector('.xd'), tip = host.querySelector('.pc-tip'), hit = host.querySelector('.hit');
+    try { ln.style.setProperty('--len', Math.ceil(ln.getTotalLength())); } catch (e) {}
+    var pop = host.closest('.pop');
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { pop.classList.add('in'); io.disconnect(); } }, { threshold: 0.3 }); io.observe(pop); } else pop.classList.add('in');
+    function valAt(yr) { for (var i = 1; i < all.length; i++) if (yr <= all[i][0]) { var a = all[i - 1], b = all[i]; return a[1] + (b[1] - a[1]) * (yr - a[0]) / (b[0] - a[0]); } return all[all.length - 1][1]; }
+    function move(e) {
+      var r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * VW, yr = Math.round(Math.max(x0, Math.min(x1, x0 + (vx - L) / (VW - L - R) * (x1 - x0)))), v = valAt(yr);
+      var px = X(yr), py = Y(v);
+      xh.setAttribute('x1', px); xh.setAttribute('x2', px); xh.setAttribute('opacity', 1); xd.setAttribute('cx', px); xd.setAttribute('cy', py); xd.setAttribute('opacity', 1);
+      tip.innerHTML = '<b>' + yr + '</b> · ' + v.toFixed(2) + ' billion' + (yr > 2025 ? ' (projected)' : '');
+      tip.style.left = (px / VW * 100) + '%'; tip.style.top = (py / VH * r.height) + 'px'; tip.style.opacity = 1;
+    }
+    function out() { xh.setAttribute('opacity', 0); xd.setAttribute('opacity', 0); tip.style.opacity = 0; }
+    hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move); hit.addEventListener('pointerleave', out);
+    var tb = document.querySelector('#pop-table tbody'); if (tb) tb.innerHTML = all.map(function (p) { return '<tr><td>' + p[0] + (p[0] > 2025 ? ' (projected)' : '') + '</td><td>' + p[1] + '</td></tr>'; }).join('');
+  })();
+
   /* ---------- Chapter dock ---------- */
   (function () {
     var dock = $('dock'); if (!dock) return;
-    var links = [].slice.call(dock.querySelectorAll('a')), ids = ['space', 'earth-ch', 'ocean'], ends = ['earth-ch', 'ocean', 'outro'];
+    var links = [].slice.call(dock.querySelectorAll('a')), ids = ['space', 'earth-ch', 'ocean', 'life'], ends = ['earth-ch', 'ocean', 'life', 'outro'];
     function upd() {
       var y = scrollY + innerHeight * 0.4, hero = innerHeight * 0.7, foot = document.querySelector('footer');
       dock.classList.toggle('show', scrollY > hero && (!foot || foot.getBoundingClientRect().top > innerHeight - 40));
@@ -2740,7 +3127,7 @@ html, .page { overflow-x: clip; }
   var state = 'idle', cv, ctx, off, octx, glow, gctx, msg, W, H, D, cx, cy, RM, items = [], parts = [], flares = [], near = [], texIn, texOut, raf = 0, last = 0, spin = 0, rotIn = 0, rotOut = 0, pulse = 0;
   var TILT = -0.12, K = 0.17, RIN = 2.15, ROUT = 7.8, bgc, bgA = 0, debris = [];
   var T_SPARK = reduced ? 200 : 1100, T_OPEN = reduced ? 300 : 1600, T_EAT = reduced ? 900 : 4400, T_BACK = reduced ? 600 : 2400;
-  var tSpark = 0, tOpen = 0, tEat = 0, tBack = 0, holdR = 0, tSelf = 0, voidEl = null, fromVoid = false, T_SELF = reduced ? 500 : 2800;
+  var wantBack = false, tSpark = 0, tOpen = 0, tEat = 0, tBack = 0, holdR = 0, tSelf = 0, voidEl = null, fromVoid = false, T_SELF = reduced ? 500 : 2800;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function eo(t) { return 1 - Math.pow(1 - t, 3); }
   function eob(t) { var c = 1.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
@@ -2757,6 +3144,12 @@ html, .page { overflow-x: clip; }
     var ct = getComputedStyle(el).transform, base = el.style.transform || (ct && ct !== 'none' ? ct : '');
     return { el: el, btn: btn, base: base, ox: r.left + r.width / 2 - cx, oy: r.top + r.height / 2 - cy, st: { t: el.style.transform, o: el.style.opacity, tr: el.style.transition, f: el.style.filter, w: el.style.willChange } };
   }
+  function paints(c, cs) {
+    if (cs.backgroundImage !== 'none') return true;
+    var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return true;
+    for (var k = 0; k < 2; k++) { var ps = getComputedStyle(c, k ? '::after' : '::before'); if (ps.content !== 'none' && ps.content !== 'normal' && (ps.backgroundImage !== 'none' || !/rgba\(.*,\s*0\)$|transparent/.test(ps.backgroundColor))) return true; }
+    return false;
+  }
   function collect() {
     var sysItems = [], rest = [], A = innerWidth * innerHeight, sys = document.getElementById('system');
     function vis(c) { var r = c.getBoundingClientRect(); return !(r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth); }
@@ -2771,7 +3164,7 @@ html, .page { overflow-x: clip; }
         if (c === sys || !vis(c)) continue;
         var cs = getComputedStyle(c); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
         var r = c.getBoundingClientRect(), area = Math.min(r.width, innerWidth) * Math.min(r.height, innerHeight);
-        if (c.tagName !== 'svg' && c.tagName !== 'CANVAS' && (area > A * 0.14 || c.contains(sys)) && c.children.length) walk(c);
+        if (c.tagName !== 'svg' && c.tagName !== 'CANVAS' && (area > A * 0.14 || c.contains(sys)) && c.children.length && (c.contains(sys) || !paints(c, cs))) walk(c);
         else rest.push(mk(c));
       }
     })(page);
@@ -2841,8 +3234,11 @@ html, .page { overflow-x: clip; }
   function backdrop() {
     var c = document.createElement('canvas'); c.id = 'bh-bg'; c.width = W * D; c.height = H * D;
     var g = c.getContext('2d'); g.setTransform(D, 0, 0, D, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    var band = g.createLinearGradient(0, H, W, 0); band.addColorStop(0, 'rgba(0,0,0,0)'); band.addColorStop(0.45, 'rgba(70,80,140,0.07)'); band.addColorStop(0.55, 'rgba(120,90,150,0.06)'); band.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = band; g.fillRect(0, 0, W, H);
+    for (var bi = 0; bi < 70; bi++) {
+      var bt = Math.random(), bx = bt * W * 1.2 - W * 0.1, by = H * 1.05 - bt * H * 1.1 + (Math.random() - 0.5) * H * 0.22, br = (0.06 + Math.random() * 0.12) * Math.max(W, H);
+      var bgr = g.createRadialGradient(bx, by, 0, bx, by, br), bc = Math.random() > 0.5 ? '90,100,170' : '130,100,160';
+      bgr.addColorStop(0, 'rgba(' + bc + ',0.035)'); bgr.addColorStop(1, 'rgba(' + bc + ',0)'); g.fillStyle = bgr; g.fillRect(bx - br, by - br, br * 2, br * 2);
+    }
     for (var i = 0; i < 2200; i++) {
       var x = Math.random() * W, y = Math.random() * H, b = Math.pow(Math.random(), 3), rnd = Math.random();
       g.fillStyle = 'rgba(' + (rnd < 0.15 ? '255,215,180' : rnd < 0.35 ? '180,205,255' : '235,240,255') + ',' + (0.15 + b * 0.85).toFixed(2) + ')';
@@ -2914,7 +3310,7 @@ html, .page { overflow-x: clip; }
     document.body.appendChild(msg); msg.querySelector('.bh-back').addEventListener('click', back);
     document.documentElement.style.overflow = 'hidden';
   }
-  function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); if (voidEl) voidEl.remove(); voidEl = null; fromVoid = false; if (bgc) bgc.remove(); bgc = null; debris = []; texIn = texOut = null; document.documentElement.style.overflow = ''; state = 'idle'; }
+  function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); if (voidEl) voidEl.remove(); voidEl = null; fromVoid = false; if (bgc) bgc.remove(); bgc = null; debris = []; texIn = texOut = null; document.documentElement.style.overflow = ''; state = 'idle'; wantBack = false; }
 
   /* ---------- drawing ---------- */
   function halfClip(g, half) { g.beginPath(); if (half === 'back') g.rect(-W * 2, -H * 2, W * 4, H * 2); else g.rect(-W * 2, 0, W * 4, H * 2); g.clip(); }
@@ -3038,7 +3434,7 @@ html, .page { overflow-x: clip; }
       var P = state === 'opening' ? 0 : clamp((now - tEat) / T_EAT); pose(P, state === 'eating');
       spin = 0.5 + 1.2 * (1 - o) + 0.5 * sstep(0, 0.6, P) * (1 - sstep(0.85, 1, P)); dark = 0.3 + 0.25 * sstep(0.4, 1, P); lensA = sstep(0.2, 1, o);
       sp = 0.7 * (1 - sstep(0, 0.35, o));
-      if (state === 'eating' && P >= 1) { state = 'gone'; msg.classList.add('show'); }
+      if (state === 'eating' && P >= 1) { state = 'gone'; if (wantBack) { wantBack = false; back(); } else msg.classList.add('show'); }
       if (state === 'opening' && o >= 1) { state = 'eating'; tEat = now; }
       holdR = R;
     } else if (state === 'selfeat' || state === 'void') {
@@ -3119,7 +3515,7 @@ html, .page { overflow-x: clip; }
       e.preventDefault(); go();
     } else {
       if (e.key === 'Delete' && !e.repeat) { e.preventDefault(); selfEat(); }
-      else if (e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); back(); }
+      else if (e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); if (state === 'gone' || state === 'void') back(); else if (state !== 'back' && state !== 'selfeat') { wantBack = true; if (msg) { msg.textContent = 'Coming back…'; msg.classList.add('show'); } } }
       else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
     }
   });

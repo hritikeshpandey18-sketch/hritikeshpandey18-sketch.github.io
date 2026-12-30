@@ -1265,7 +1265,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
   var state = 'idle', cv, ctx, off, octx, glow, gctx, msg, W, H, D, cx, cy, RM, items = [], parts = [], flares = [], near = [], texIn, texOut, raf = 0, last = 0, spin = 0, rotIn = 0, rotOut = 0, pulse = 0;
   var TILT = -0.12, K = 0.17, RIN = 2.15, ROUT = 7.8, bgc, bgA = 0, debris = [];
   var T_SPARK = reduced ? 200 : 1100, T_OPEN = reduced ? 300 : 1600, T_EAT = reduced ? 900 : 4400, T_BACK = reduced ? 600 : 2400;
-  var tSpark = 0, tOpen = 0, tEat = 0, tBack = 0, holdR = 0, tSelf = 0, voidEl = null, fromVoid = false, T_SELF = reduced ? 500 : 2800;
+  var wantBack = false, tSpark = 0, tOpen = 0, tEat = 0, tBack = 0, holdR = 0, tSelf = 0, voidEl = null, fromVoid = false, T_SELF = reduced ? 500 : 2800;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function eo(t) { return 1 - Math.pow(1 - t, 3); }
   function eob(t) { var c = 1.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
@@ -1282,6 +1282,12 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
     var ct = getComputedStyle(el).transform, base = el.style.transform || (ct && ct !== 'none' ? ct : '');
     return { el: el, btn: btn, base: base, ox: r.left + r.width / 2 - cx, oy: r.top + r.height / 2 - cy, st: { t: el.style.transform, o: el.style.opacity, tr: el.style.transition, f: el.style.filter, w: el.style.willChange } };
   }
+  function paints(c, cs) {
+    if (cs.backgroundImage !== 'none') return true;
+    var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return true;
+    for (var k = 0; k < 2; k++) { var ps = getComputedStyle(c, k ? '::after' : '::before'); if (ps.content !== 'none' && ps.content !== 'normal' && (ps.backgroundImage !== 'none' || !/rgba\(.*,\s*0\)$|transparent/.test(ps.backgroundColor))) return true; }
+    return false;
+  }
   function collect() {
     var sysItems = [], rest = [], A = innerWidth * innerHeight, sys = document.getElementById('system');
     function vis(c) { var r = c.getBoundingClientRect(); return !(r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth); }
@@ -1296,7 +1302,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
         if (c === sys || !vis(c)) continue;
         var cs = getComputedStyle(c); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
         var r = c.getBoundingClientRect(), area = Math.min(r.width, innerWidth) * Math.min(r.height, innerHeight);
-        if (c.tagName !== 'svg' && c.tagName !== 'CANVAS' && (area > A * 0.14 || c.contains(sys)) && c.children.length) walk(c);
+        if (c.tagName !== 'svg' && c.tagName !== 'CANVAS' && (area > A * 0.14 || c.contains(sys)) && c.children.length && (c.contains(sys) || !paints(c, cs))) walk(c);
         else rest.push(mk(c));
       }
     })(page);
@@ -1366,8 +1372,11 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
   function backdrop() {
     var c = document.createElement('canvas'); c.id = 'bh-bg'; c.width = W * D; c.height = H * D;
     var g = c.getContext('2d'); g.setTransform(D, 0, 0, D, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    var band = g.createLinearGradient(0, H, W, 0); band.addColorStop(0, 'rgba(0,0,0,0)'); band.addColorStop(0.45, 'rgba(70,80,140,0.07)'); band.addColorStop(0.55, 'rgba(120,90,150,0.06)'); band.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = band; g.fillRect(0, 0, W, H);
+    for (var bi = 0; bi < 70; bi++) {
+      var bt = Math.random(), bx = bt * W * 1.2 - W * 0.1, by = H * 1.05 - bt * H * 1.1 + (Math.random() - 0.5) * H * 0.22, br = (0.06 + Math.random() * 0.12) * Math.max(W, H);
+      var bgr = g.createRadialGradient(bx, by, 0, bx, by, br), bc = Math.random() > 0.5 ? '90,100,170' : '130,100,160';
+      bgr.addColorStop(0, 'rgba(' + bc + ',0.035)'); bgr.addColorStop(1, 'rgba(' + bc + ',0)'); g.fillStyle = bgr; g.fillRect(bx - br, by - br, br * 2, br * 2);
+    }
     for (var i = 0; i < 2200; i++) {
       var x = Math.random() * W, y = Math.random() * H, b = Math.pow(Math.random(), 3), rnd = Math.random();
       g.fillStyle = 'rgba(' + (rnd < 0.15 ? '255,215,180' : rnd < 0.35 ? '180,205,255' : '235,240,255') + ',' + (0.15 + b * 0.85).toFixed(2) + ')';
@@ -1439,7 +1448,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
     document.body.appendChild(msg); msg.querySelector('.bh-back').addEventListener('click', back);
     document.documentElement.style.overflow = 'hidden';
   }
-  function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); if (voidEl) voidEl.remove(); voidEl = null; fromVoid = false; if (bgc) bgc.remove(); bgc = null; debris = []; texIn = texOut = null; document.documentElement.style.overflow = ''; state = 'idle'; }
+  function teardown() { cancelAnimationFrame(raf); cv.remove(); msg.remove(); if (voidEl) voidEl.remove(); voidEl = null; fromVoid = false; if (bgc) bgc.remove(); bgc = null; debris = []; texIn = texOut = null; document.documentElement.style.overflow = ''; state = 'idle'; wantBack = false; }
 
   /* ---------- drawing ---------- */
   function halfClip(g, half) { g.beginPath(); if (half === 'back') g.rect(-W * 2, -H * 2, W * 4, H * 2); else g.rect(-W * 2, 0, W * 4, H * 2); g.clip(); }
@@ -1563,7 +1572,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
       var P = state === 'opening' ? 0 : clamp((now - tEat) / T_EAT); pose(P, state === 'eating');
       spin = 0.5 + 1.2 * (1 - o) + 0.5 * sstep(0, 0.6, P) * (1 - sstep(0.85, 1, P)); dark = 0.3 + 0.25 * sstep(0.4, 1, P); lensA = sstep(0.2, 1, o);
       sp = 0.7 * (1 - sstep(0, 0.35, o));
-      if (state === 'eating' && P >= 1) { state = 'gone'; msg.classList.add('show'); }
+      if (state === 'eating' && P >= 1) { state = 'gone'; if (wantBack) { wantBack = false; back(); } else msg.classList.add('show'); }
       if (state === 'opening' && o >= 1) { state = 'eating'; tEat = now; }
       holdR = R;
     } else if (state === 'selfeat' || state === 'void') {
@@ -1644,7 +1653,7 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
       e.preventDefault(); go();
     } else {
       if (e.key === 'Delete' && !e.repeat) { e.preventDefault(); selfEat(); }
-      else if (e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); back(); }
+      else if (e.key === ' ' || e.code === 'Space' || e.key === 'Escape') { e.preventDefault(); if (state === 'gone' || state === 'void') back(); else if (state !== 'back' && state !== 'selfeat') { wantBack = true; if (msg) { msg.textContent = 'Coming back…'; msg.classList.add('show'); } } }
       else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].indexOf(e.key) > -1) e.preventDefault();
     }
   });
